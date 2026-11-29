@@ -23,7 +23,7 @@
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
 
-var CACHE_NAME = "xuyiheng-tools-9929ef3b00";
+var CACHE_NAME = "xuyiheng-tools-6f68b36e90";
 var CACHE_PREFIX = 'xuyiheng-tools-';
 var PRECACHE_URLS = [
   "/",
@@ -63,7 +63,7 @@ var PRECACHE_URLS = [
   "/assets/js/pages/random.min.js?v=17d5fd2f2c",
   "/assets/js/pages/vision.min.js?v=6928222152",
   "/assets/js/site-shell.js?v=fd06aea34c",
-  "/assets/js/slot-loader.js?v=6ec09e3533",
+  "/assets/js/slot-loader.js?v=2c9700cdd2",
   "/assets/js/sw-register.min.js?v=ceca254e6e",
   "/assets/js/tool-core.min.js?v=ad51a822f6",
   "/assets/js/tool-state.min.js?v=9688bfe2ef",
