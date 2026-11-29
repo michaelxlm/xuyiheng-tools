@@ -3,9 +3,8 @@
 /* ==========================================================================
    build-sitemap.js · 生成 sitemap.xml（零依赖，单一事实源）
    --------------------------------------------------------------------------
-   收敛 store-web（过滤 r.sitemap）与 xuyiheng-tools（过滤 r.indexable!==false）
-   两谱系的差异，通过 data/site.json 的 site.build.sitemapMode 切换：
-     - "explicit"（默认）：仅收录显式标记 sitemap 的路由（store-web 口径）
+   收敛显式路由与可索引路由两谱系的差异，通过 data/site.json 的 site.build.sitemapMode 切换：
+     - "explicit"（默认）：仅收录显式标记 sitemap 的路由
      - "indexable"        ：收录所有 indexable!==false 的路由（xuyiheng 口径）
    priority 兼容两谱系：explicit 优先取 r.sitemap.priority，否则按类型/默认。
    依赖同目录 prerender.js 的 urlPathOf（prerender 仍为各站自管，不纳入 kit）。
