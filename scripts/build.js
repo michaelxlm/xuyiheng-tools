@@ -30,6 +30,27 @@ function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
 
+// prerender 引用 slot-loader.js 时，先由 packages 单源物化，再进入 minify/fingerprint。
+function ensureSlotLoader() {
+  const source = fs.readFileSync(path.join(ROOT, 'scripts/prerender.js'), 'utf8');
+  if (!source.includes('slot-loader.js')) return;
+  const sync = [
+    path.resolve(ROOT, '../packages/site-sdk/sync.js'),
+    path.resolve(ROOT, 'node_modules/@xuyiheng/site-sdk/sync.js'),
+  ].find(file => fs.existsSync(file));
+  if (!sync) {
+    console.warn('[build] slot-loader 自愈跳过：找不到 site-sdk 单源');
+    return;
+  }
+  const result = require('child_process').spawnSync(process.execPath,
+    [ sync, '--site=' + ROOT, '--only=slot-loader.js' ],
+    { cwd: ROOT, stdio: [ 'ignore', 'pipe', 'pipe' ] });
+  if (result.status !== 0) {
+    const message = String(result.stderr || '').trim().split('\n').pop();
+    throw new Error('slot-loader 单源物化失败：' + (message || ('exit=' + result.status)));
+  }
+}
+
 function writeRoute(route, site, ctx) {
   const html = renderRoute(site, route, ctx);
   const out = route.output || (route.path === 'index' ? 'index.html' : route.path + '.html');
@@ -85,6 +106,7 @@ async function main() {
     console.warn('  aggregate-popularity 跳过：' + (e && e.message ? e.message : e));
   }
 
+  ensureSlotLoader();
   minify.run();
   const manifest = fingerprint.run();
   const ctx = { manifest };

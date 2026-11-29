@@ -1,7 +1,7 @@
 {
   "version": "2026.11",
   "generatedBy": "scripts/build-offline-manifest.js",
-  "cacheName": "xuyiheng-tools-290bc5775b",
+  "cacheName": "xuyiheng-tools-9929ef3b00",
   "pages": [
     "/",
     "/index.html",
@@ -82,7 +82,7 @@
     "/assets/js/pages/random.min.js?v=17d5fd2f2c",
     "/assets/js/pages/vision.min.js?v=6928222152",
     "/assets/js/site-shell.js?v=fd06aea34c",
-    "/assets/js/slot-loader.js?v=fb0c14eec5",
+    "/assets/js/slot-loader.js?v=6ec09e3533",
     "/assets/js/sw-register.min.js?v=ceca254e6e",
     "/assets/js/tool-core.min.js?v=ad51a822f6",
     "/assets/js/tool-state.min.js?v=9688bfe2ef",
