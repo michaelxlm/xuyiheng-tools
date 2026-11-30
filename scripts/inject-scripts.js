@@ -29,8 +29,7 @@ const REQUIRED = [
   'assets/js/tracker.min.js',
   // WO-210：4 个 slot 外部脚本（ad-slots / coupon-slot / img-slot / mp-slot）合并为单一
   // slot-loader.js（单源由 site-sdk/sync.js 的 buildSlotLoader 拼接）。原三个 .min 依赖不再
-  // 单独下发，改为校验合并加载器；substring 同时匹配 manifest 站「slot-loader.js?v=<token>」
-  // 与 rename 站「slot-loader.<hash>.js」两种形态。
+  // 单独下发，改为校验合并加载器；依赖匹配同时接受裸文件名与内容哈希文件名。
   'assets/js/slot-loader.js',
   'assets/js/wx-h5.min.js',
   'assets/js/utils.min.js',
@@ -51,20 +50,28 @@ function walk(dir, out) {
   return out;
 }
 
+// WO-358：依赖守卫不再用裸字符串，避免文件名哈希后出现假阴性。
+function depPattern(dep) {
+  const escaped = dep.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(escaped.replace(/\\\.(css|js)$/, '(?:\\.[A-Za-z0-9_-]{8,12})?\\.$1'));
+}
+
 function run() {
   const files = walk(ROOT, []);
+  const patterns = new Map(REQUIRED.map(dep => [dep, depPattern(dep)]));
   // 先读全部页面，据此判定「本站实际启用」的依赖：某依赖只要被至少一页引用，
   // 即视为本站启用、要求每页都引用（防手写整页漏引）；被 0 页引用的组件不激活，
   // 从而同一份单源守卫能适配挂载不同 slot 组件的各站（mp-slot 型站点不再被 wx-h5 误红）。
   // sites.html 等站群导航页由 apply-site-shell.js 生成（带 data-site-shell-hub 标记），
   // 是只引 site-shell.css 的独立轻量页、不挂载公共组件；排除之，避免误判「整页漏引」打断部署。
+  // 500 品牌错误页同样保持轻量，不能因为缺业务脚本而阻断整站发布。
   const pages = files
     .map((f) => ({ f, html: fs.readFileSync(f, 'utf8') }))
-    .filter((p) => p.html.indexOf('data-site-shell-hub') === -1);
-  const active = REQUIRED.filter((dep) => pages.some((p) => p.html.indexOf(dep) !== -1));
+    .filter((p) => p.html.indexOf('data-site-shell-hub') === -1 && p.html.indexOf('data-site-shell-error') === -1);
+  const active = REQUIRED.filter((dep) => pages.some((p) => patterns.get(dep).test(p.html)));
   let bad = 0;
   pages.forEach((p) => {
-    const missing = active.filter((dep) => p.html.indexOf(dep) === -1);
+    const missing = active.filter((dep) => !patterns.get(dep).test(p.html));
     if (missing.length) {
       bad++;
       console.log('  ✗ ' + path.relative(ROOT, p.f).replace(/\\/g, '/') + '  缺：' + missing.join(', '));

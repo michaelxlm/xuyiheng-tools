@@ -60,16 +60,17 @@ test('离线清单只含站点入口、可离线工具页与其引用的版本�
     assert.ok(!/^[a-z]+:\/\//i.test(url), url + ' 不得是外链');
     assert.ok(url.indexOf('/api/') !== 0, url + ' 不得缓存接口');
     assert.ok(url.indexOf('/data/') !== 0, url + ' 不得暴露源数据目录');
-    const pathname = url.split('?')[0];
+    const pathname = url.split(/[?#]/)[0];
     const onDisk = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     assert.ok(fs.existsSync(path.join(ROOT, onDisk)), url + ' 指向缺失产物');
-    // 资源必须带内容哈希令牌，否则 cache-first 会把更新钉死在旧版本上
+    // 资源必须带文件名内容哈希，否则 cache-first 会把更新钉死在旧版本上。
     if (pathname.indexOf(offline.ASSET_PREFIX) === 0 && pathname !== '/assets/img/favicon.svg') {
-      assert.ok(/[?&]v=/.test(url), url + ' 缺少版本令牌，不应 cache-first');
+      assert.match(pathname, /\.[A-Za-z0-9_-]{8,12}\.[A-Za-z0-9]+$/, url + ' 缺少文件名内容哈希，不应 cache-first');
     }
   }
   const manifestAsset = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/manifest.json'), 'utf8'));
-  assert.ok(manifest.urls.includes('/assets/js/sw-register.min.js?v=' + manifestAsset['/assets/js/sw-register.min.js']));
+  assert.ok(manifest.urls.includes(manifestAsset['/assets/js/sw-register.min.js']));
+  assert.ok(!manifest.urls.some((url) => url.includes('?v=')), 'WO-358：离线资源不得使用查询串版本');
 });
 
 test('缓存名由清单内容决定且可复现（无时间戳，重建逐字节一致）', () => {
@@ -139,12 +140,14 @@ test('模板缺少注入点或残留占位符时直接报错，不产出半成�
 
 test('全站页面都注册离线 Service Worker 且注册脚本已纳入资源指纹', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/manifest.json'), 'utf8'));
-  assert.ok(manifest['/assets/js/sw-register.min.js'], 'sw-register.min.js 未纳入指纹令牌');
+  const registerUrl = manifest['/assets/js/sw-register.min.js'];
+  const comboUrl = manifest['/assets/js/combo-popularity.js'];
+  assert.ok(registerUrl, 'sw-register.min.js 未纳入文件名指纹');
   const ctx = { manifest };
   for (const route of [ pages.routes.find((r) => r.path === 'index'), pages.routes.find((r) => r.type === 'tool') ]) {
     const html = renderRoute(site, route, ctx);
-    assert.match(html, /<script src="\/assets\/js\/sw-register\.min\.js\?v=[0-9a-f]{10}" defer><\/script>/);
-    assert.ok(html.indexOf('sw-register.min.js') > html.indexOf('combo-popularity.js'), '注册脚本应排在业务脚本之后');
+    assert.ok(html.includes('<script src="' + registerUrl + '" defer></script>'));
+    assert.ok(html.indexOf(registerUrl) > html.indexOf(comboUrl), '注册脚本应排在业务脚本之后');
   }
 });
 

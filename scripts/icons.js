@@ -66,10 +66,15 @@ function symbol(id, inner) {
   return '<symbol id="i-' + id + '" viewBox="0 0 24 24">' + inner + '</symbol>';
 }
 
-/** 全量雪碧图（每页注入一次；纯几何无文字，UTF-8 安全，体积数 KB） */
-function fullSprite() {
+/** 外置雪碧图文档：由构建期写入 assets/img/icons.svg，页面通过 <use> 引用。 */
+function spriteDocument() {
   const syms = Object.keys(ICONS).map((k) => symbol(k, ICONS[k])).join('');
-  return '<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + syms + '</svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg">' + syms + '</svg>';
+}
+
+/** 兼容旧调用；新构建不再把全量 symbol 内联进每个页面。 */
+function fullSprite() {
+  return spriteDocument().replace('<svg ', '<svg class="svg-sprite" aria-hidden="true" focusable="false" ');
 }
 
 /** 引用某图标 → <svg class="ico"><use href="#i-name"/></svg>；缺省回退 grid */
@@ -79,4 +84,4 @@ function iconRef(name, extraClass) {
   return '<svg class="' + cls + '" aria-hidden="true" focusable="false"><use href="#i-' + key + '"></use></svg>';
 }
 
-module.exports = { ICONS, fullSprite, iconRef };
+module.exports = { ICONS, fullSprite, spriteDocument, iconRef };

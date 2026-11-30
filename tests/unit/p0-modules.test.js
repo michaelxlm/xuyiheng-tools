@@ -157,8 +157,9 @@ test('统一结果契约包含全部必备字段', () => {
 
 test('模板资源版本统一由 manifest 重写', () => {
   const html = '<script src="/assets/js/slot-loader.js?v=stale"></script><link href="/assets/img/favicon.svg">';
-  const rendered = versionTemplateAssets(html, { '/assets/js/slot-loader.js': 'current' });
-  assert.match(rendered, /<script src="\/assets\/js\/slot-loader\.js\?v=current"><\/script>/);
+  const rendered = versionTemplateAssets(html, { '/assets/js/slot-loader.js': '/assets/js/slot-loader.AbCd1234Ef.js' });
+  assert.match(rendered, /<script src="\/assets\/js\/slot-loader\.AbCd1234Ef\.js"><\/script>/);
+  assert.doesNotMatch(rendered, /\?v=/);
   assert.match(rendered, /favicon\.svg/);
   assert.doesNotMatch(rendered, /stale/);
 });

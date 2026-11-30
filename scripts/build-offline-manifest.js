@@ -12,7 +12,7 @@
      1. 免一次网络往返，断网首装也能拿到白名单；
      2. 清单落进 sw.js 就是可 review、可门禁的产物，避免「手写第二份离线名单」
         与注册表漂移（同 localStorage 键名双清单的历史教训）；
-     3. 资源 URL 带 ?v=<内容哈希>，只有构建后才存在，运行期无从推导。
+     3. 资源 URL 带文件名内容哈希，只有构建后才存在，运行期无从推导。
 
    确定性：缓存名取清单内容哈希，不含时间戳 —— 同一份源码重复构建逐字节一致。
    用法：node scripts/build-offline-manifest.js（build.js 在 apply-site-shell 之后调用）
@@ -32,7 +32,7 @@ const SW_REL = 'sw.js';
    两者是同一文件的两个缓存键（用户从哪个入口进都能离线打开）。 */
 const ENTRY_PAGES = [ '/', '/index.html' ];
 
-/* 允许进入预缓存的引用前缀：只有带版本令牌的同源静态资源与安装清单。
+/* 允许进入预缓存的引用前缀：只有带文件名内容哈希的同源静态资源与安装清单。
    其余绝对路径（/api/、/data/、/reports/、/sitemap.xml 等）一律不进——
    要么内容随时变化，要么本就不该被离线副本暴露。 */
 const ASSET_PREFIX = '/assets/';
@@ -64,7 +64,7 @@ function offlinePages(registry) {
   return pages;
 }
 
-/** 抽取页面实际引用的同源静态资源（含 ?v= 令牌原文，逐字与 HTML 引用一致） */
+/** 抽取页面实际引用的同源静态资源（逐字与 HTML 的文件名哈希引用一致） */
 function assetsOfPage(html) {
   const found = [];
   let match;

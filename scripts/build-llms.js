@@ -51,14 +51,23 @@ function run() {
   // 约定 AI 搜索爬虫 UA（GEO / LLM-SEO · WO-96 全网放行，与 main-api config.siteGeo.aiBots 一致）
   const AI_BOTS = [ 'GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'anthropic-ai', 'PerplexityBot', 'Google-Extended', 'CCBot' ];
 
-  // robots.txt：通用放行 + 显式列出 AI 爬虫 UA 段（收录观测看板逐条校验其存在）
+  // robots.txt：通用放行 + 私有路径策略 + 显式 AI 爬虫 UA 段。
+  // 具名分组会覆盖 User-agent: *，因此两组必须重复相同 Disallow。
+  const privateRules = [
+    'Disallow: /scripts/',
+    'Disallow: /data/',
+    'Disallow: /reports/',
+    'Disallow: /package.json',
+  ];
   const robots = [
     'User-agent: *',
     'Allow: /',
+    ...privateRules,
     '',
     '# AI 搜索爬虫（GEO / LLM-SEO · WO-96 全网放行）：允许读取公共内容页',
     ...AI_BOTS.map((ua) => 'User-agent: ' + ua),
     'Allow: /',
+    ...privateRules,
     '',
     'Sitemap: ' + origin + '/sitemap.xml',
     '',

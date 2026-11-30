@@ -32,7 +32,9 @@ function walkSourceFiles(dir, out = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, ent.name);
     if (ent.isDirectory()) walkSourceFiles(full, out);
-    else if (/\.(css|js)$/i.test(ent.name) && !/\.min\.(css|js)$/i.test(ent.name)) out.push(full);
+    // WO-358：文件名哈希产物不是源文件，避免二次 minify/fingerprint 层层套娃。
+    else if (/\.(css|js)$/i.test(ent.name) && !/\.min\.(css|js)$/i.test(ent.name)
+      && !/\.[A-Za-z0-9_-]{8,12}\.(css|js)$/i.test(ent.name)) out.push(full);
   }
   return out;
 }

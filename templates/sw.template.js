@@ -18,7 +18,7 @@
  * 拦截边界（宁可不接管，也不错缓存）
  *   - 跨域请求全部透传：api.xuyiheng.com 接口、/public/ai-widget.js、广告券位；
  *   - 同源 /api/ 前缀一律透传（当前站内没有同源接口，留作前向保护）；
- *   - /assets/ 且带 ?v=<内容哈希> 的资源不可变 → cache-first；不带 ?v= 不缓存；
+ *   - /assets/ 且文件名带内容哈希的资源不可变 → cache-first；裸文件名不缓存；
  *   - 文档与导航请求网络优先：在线永远拿最新，断网才回落预缓存副本；
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
@@ -82,10 +82,11 @@ function handlePage(request, pathname) {
 
 /* 版本化静态资源：cache-first（URL 已含内容哈希令牌，同名即同内容，不会陈旧）。 */
 function handleAsset(request, url) {
+  if (!/\.[A-Za-z0-9_-]{8,12}\.[A-Za-z0-9]+$/.test(url.pathname)) return fetch(request);
   return caches.match(request).then(function (cached) {
     if (cached) return cached;
     return fetch(request).then(function (response) {
-      if (response && response.ok && url.searchParams.get('v')) {
+      if (response && response.ok) {
         var copy = response.clone();
         caches.open(CACHE_NAME).then(function (cache) {
           cache.put(request, copy);

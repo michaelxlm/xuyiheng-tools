@@ -44,19 +44,23 @@ function urlPathOf(route) {
   return '/' + p.replace(/^\/+|\/+$/g, '') + '.html';
 }
 
-/** 资源引用：绝对路径 + fingerprint 版本 token（若有） */
-function assetUrl(rel, manifest) {
-  const clean = rel.replace(/^\/+/, '');
-  const href = '/' + clean;
-  const token = manifest && manifest['/' + clean];
-  return token ? href + '?v=' + token : href;
+/** WO-358：资源引用直接使用 manifest 中的文件名内容哈希 URL。 */
+function sourceAssetUrl(rel) {
+  return String(rel || '')
+    .replace(/[?#].*$/, '')
+    .replace(/(\.[A-Za-z0-9_-]{8,12})(\.[A-Za-z0-9]+)$/, '$2');
 }
 
-/** 模板内遗留的带版本资源引用统一按当前 manifest 重写，避免手写 token 过期。 */
+function assetUrl(rel, manifest) {
+  const href = '/' + String(rel || '').replace(/^\/+/, '').replace(/[?#].*$/, '');
+  return (manifest && manifest[sourceAssetUrl(href)]) || href;
+}
+
+/** 模板内遗留的裸名、旧哈希名或查询串统一按当前 manifest 重写。 */
 function versionTemplateAssets(html, manifest) {
   return String(html || '').replace(
-    /((?:src|href)=(["'])(\/assets\/[^"'?]+))\?v=[^"']*\2/gi,
-    (match, prefix, quote, pathname) => prefix.replace(pathname, assetUrl(pathname, manifest)) + quote
+    /((?:src|href)=)(["'])(\/assets\/[^"'?#]+)(?:\?v=[^"']*)?\2/gi,
+    (match, attr, quote, pathname) => attr + quote + assetUrl(pathname, manifest) + quote
   );
 }
 
@@ -154,7 +158,60 @@ function buildJsonLd(site, route) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
+/* WO-370：JSON-LD 与 SVG symbol 外置为可缓存资源，避免每个页面重复携带。 */
+function authorEntity(site) {
+  const origin = site.url.replace(/\/+$/, '');
+  return {
+    '@type': 'Person',
+    '@id': origin + '/about.html#author',
+    name: 'Michaelxlm',
+    url: origin + '/about.html',
+    jobTitle: '独立开发者',
+    description: 'Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。',
+    sameAs: [ 'https://2002cs.com/about.html#author', 'https://xuliming.com/#author', 'https://antucao.com' ],
+  };
+}
 
+function jsonLdDocument(site, route) {
+  const doc = JSON.parse(buildJsonLd(site, route));
+  doc['@graph'].push(authorEntity(site));
+  return JSON.stringify(doc).replace(/</g, '\\u003c');
+}
+
+function writeJsonLd(site, route) {
+  const body = jsonLdDocument(site, route);
+  const hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 12);
+  const rel = 'assets/jsonld/' + hash + '.json';
+  const file = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, body + '\n');
+  return rel;
+}
+
+function prepareJsonLd(site, routes) {
+  const dir = path.join(ROOT, 'assets', 'jsonld');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const files = {};
+  (routes || []).forEach((route) => { files[urlPathOf(route)] = writeJsonLd(site, route); });
+  return files;
+}
+
+function buildJsonLdScript(route, ctx) {
+  const rel = (ctx.jsonLdFiles && ctx.jsonLdFiles[urlPathOf(route)]) || writeJsonLd(ctx.site || requireJsonSite(), route);
+  return '<script type="application/ld+json" src="' + assetUrl(rel, ctx.manifest) + '"></script>';
+}
+
+let _siteForJsonLd = null;
+function requireJsonSite() {
+  if (!_siteForJsonLd) _siteForJsonLd = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site.json'), 'utf8'));
+  return _siteForJsonLd;
+}
+
+function externalizeIconRefs(html, manifest) {
+  const sprite = assetUrl('assets/img/icons.svg', manifest);
+  return String(html || '').replace(/(<use\s+href=["'])#i-/gi, (match, prefix) => prefix + sprite + '#i-');
+}
 
 /* 工具页「相关工具」静态区块：构建期生成，无 JS 也完整，利于 SEO 与健壮性 */
 function relatedToolsSection(route, site) {
@@ -410,7 +467,7 @@ function buildHomeContent(site) {
 /* ---------------------------- 工具注册表（供前端动态拼卡片） ----------------------------
    输出 window.__TOOLS__（全量工具 {url,label,icon,cat,key,desc}）与 window.__ENT__（娱乐向 URL 列表），
    供 layout.js 渲染「最近使用 / 相关工具」、并支持无后端即时拼卡。 */
-function buildToolsRegistryScript(site) {
+function prepareToolsRegistry(site) {
   const idx = routesIndex();
   const items = [];
   (site.sidebar_categories || []).forEach(function (cat) {
@@ -425,9 +482,21 @@ function buildToolsRegistryScript(site) {
   });
   // WO-191：注入决策页 next 位的站内自营库存与硬配额（供 combo-popularity.js 择优、限量渲染）
   const invJson = JSON.stringify(affiliateInventory()).replace(/</g, '\\u003c');
-  return '<script>window.__TOOLS__=' + JSON.stringify(items) + ';window.__ENT__=' + JSON.stringify(ENTERTAINMENT)
+  // WO-370：全站共用注册表外置为可缓存脚本，避免每个 HTML 重复携带大块数据。
+  const body = 'window.__TOOLS__=' + JSON.stringify(items) + ';window.__ENT__=' + JSON.stringify(ENTERTAINMENT)
     + ';window.__AFFILIATE_INVENTORY__=' + invJson
-    + ';window.__NEXT_QUOTA__=' + JSON.stringify(nextQuota()) + ';</script>';
+    + ';window.__NEXT_QUOTA__=' + JSON.stringify(nextQuota()) + ';';
+  const file = path.join(ROOT, 'assets', 'js', 'site-registry.js');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, body);
+  const sprite = path.join(ROOT, 'assets', 'img', 'icons.svg');
+  fs.mkdirSync(path.dirname(sprite), { recursive: true });
+  fs.writeFileSync(sprite, I.spriteDocument());
+}
+
+function buildToolsRegistryScript(site, manifest) {
+  // 保持同步加载，确保 defer 的 layout / combo-popularity 执行前全局注册表已就绪。
+  return '<script src="' + assetUrl('assets/js/site-registry.js', manifest) + '"></script>';
 }
 
 /* 源产物指纹：模板、路由元数据、注册表与公共脚本变化都会要求重新构建。 */
@@ -541,19 +610,6 @@ function renderRoute(site, route, ctx) {
   scriptTags.push('    <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>');
 
   const robots = indexable ? 'index, follow' : 'noindex, nofollow';
-  const ldJson = buildJsonLd(site, route);
-
-  // E-E-A-T 作者实体（Michaelxlm）：与全站 about 页统一，sameAs 归一化到已落地的三站作者实体
-  const authorLd = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': origin + '/about.html#author',
-    name: 'Michaelxlm',
-    url: origin + '/about.html',
-    jobTitle: '独立开发者',
-    description: 'Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。',
-    sameAs: [ 'https://2002cs.com/about.html#author', 'https://xuliming.com/#author', 'https://antucao.com' ],
-  });
 
   const head = [
     '  <meta charset="utf-8">',
@@ -587,10 +643,9 @@ function renderRoute(site, route, ctx) {
     '  <link rel="apple-touch-icon" href="' + BRAND_ICON_URI + '">',
     '  <link rel="manifest" href="/site.webmanifest">',
     '  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>',
-    buildToolsRegistryScript(site),
+    buildToolsRegistryScript(site, manifest),
     cssLinks.join('\n'),
-    '  <script type="application/ld+json">' + ldJson + '</script>',
-    '  <script type="application/ld+json">' + authorLd + '</script>',
+    buildJsonLdScript(route, { site, manifest, jsonLdFiles: ctx.jsonLdFiles }),
   ].filter(Boolean).join('\n');
 
   // body 内容
@@ -611,7 +666,6 @@ function renderRoute(site, route, ctx) {
 
   const body = [
     '<body data-page="' + P.escapeHtml(slug) + '" data-page-id="' + P.escapeHtml(slug) + '">',
-    I.fullSprite(),
     '<a class="skip-link" href="#main">跳至内容</a>',
     header,
     '<div class="site-body">',
@@ -629,7 +683,8 @@ function renderRoute(site, route, ctx) {
     '</body>',
   ].join('\n');
 
-  return '<!doctype html>\n<html lang="' + (site.lang || 'zh-CN') + '">\n<head>\n' + head + '\n</head>\n' + body + '\n';
+  const html = '<!doctype html>\n<html lang="' + (site.lang || 'zh-CN') + '">\n<head>\n' + head + '\n</head>\n' + body + '\n';
+  return externalizeIconRefs(html, manifest);
 }
 
-module.exports = { renderRoute, slugOf, urlPathOf, assetUrl, versionTemplateAssets, sourceDigest };
+module.exports = { renderRoute, slugOf, urlPathOf, assetUrl, versionTemplateAssets, sourceDigest, prepareToolsRegistry, prepareJsonLd };

@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /reports/
+Disallow: /package.json
 
 # AI 搜索爬虫（GEO / LLM-SEO · WO-96 全网放行）：允许读取公共内容页
 User-agent: GPTBot
@@ -11,5 +15,9 @@ User-agent: PerplexityBot
 User-agent: Google-Extended
 User-agent: CCBot
 Allow: /
+Disallow: /scripts/
+Disallow: /data/
+Disallow: /reports/
+Disallow: /package.json
 
 Sitemap: https://xuyiheng.com/sitemap.xml

@@ -6,7 +6,7 @@
    流程（对齐方案 D1）：
      1. 读 data/site.json + data/pages.json
      2. minify    → 生成 assets 下各 .min 压缩产物
-     3. fingerprint → 生成 assets/manifest.json（资源版本 token）
+     3. fingerprint → 生成 assets/manifest.json（资源名 → 文件名哈希 URL）
      4. prerender → 逐路由渲染静态 HTML，写入 ROOT/<output>（根级 index.html + 显式 .html 页）
      5. build-sitemap → sitemap.xml
      6. build-offline-manifest → data/offline-manifest.json + 根级 sw.js（离线白名单）
@@ -107,9 +107,13 @@ async function main() {
   }
 
   ensureSlotLoader();
+  // WO-370：注册表、SVG 与 JSON-LD 必须先于 fingerprint 物化，才能进入内容哈希。
+  const prerender = require('./prerender');
+  prerender.prepareToolsRegistry(site);
+  const jsonLdFiles = prerender.prepareJsonLd(site, routes);
   minify.run();
   const manifest = fingerprint.run();
-  const ctx = { manifest };
+  const ctx = { manifest, jsonLdFiles };
 
   cleanLegacyOutputs(routes);
 
@@ -125,7 +129,7 @@ async function main() {
   require('./apply-site-shell').run();
 
   // 离线 PWA 清单：必须在 prerender 与 apply-site-shell 之后运行（要读已渲染、已套壳的
-  // 根级 HTML 才能拿到带 ?v= 令牌的真实资源 URL），且必须在门禁之前（清单本身要被校验）。
+  // 根级 HTML 才能拿到文件名内容哈希的真实资源 URL），且必须在门禁之前（清单本身要被校验）。
   const offlineResult = require('./build-offline-manifest').run();
   if (offlineResult.errors.length) throw new Error('离线清单生成失败，已停止后续检查');
 

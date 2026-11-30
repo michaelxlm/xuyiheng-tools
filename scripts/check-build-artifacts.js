@@ -8,18 +8,15 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const minify = require('@xuyiheng/static-build-kit/minify');
 
-function hashFile(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 10);
+function contentHash(file) {
+  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('base64url').slice(0, 10);
 }
 
-function shellToken() {
-  const hash = crypto.createHash('sha256');
-  for (const rel of ['assets/css/site-shell.css', 'assets/js/site-shell.js']) {
-    const file = path.join(ROOT, rel);
-    if (fs.existsSync(file)) hash.update(fs.readFileSync(file));
-  }
-  return hash.digest('hex').slice(0, 10);
-}
+const SHELL_URLS = [
+  '/assets/css/site-shell.css',
+  '/assets/css/ui-baseline.css',
+  '/assets/js/site-shell.js',
+];
 
 function run() {
   const errors = [];
@@ -48,21 +45,29 @@ function run() {
 
   const manifestPath = path.join(ROOT, 'assets/manifest.json');
   let manifest = {};
+  const hashedUrls = new Map();
   if (!fs.existsSync(manifestPath)) errors.push('缺少 assets/manifest.json');
   else {
     manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    for (const [url, token] of Object.entries(manifest)) {
-      const file = path.join(ROOT, url.replace(/^\/+/, ''));
-      if (!fs.existsSync(file)) errors.push('manifest 指向缺失资源：' + url);
-      else if (hashFile(file) !== token) errors.push('manifest 版本过期：' + url);
+    for (const [source, hashed] of Object.entries(manifest)) {
+      const sourceFile = path.join(ROOT, source.replace(/^\/+/, ''));
+      const hashedFile = path.join(ROOT, hashed.replace(/^\/+/, ''));
+      if (!fs.existsSync(sourceFile)) errors.push('manifest 源资源缺失：' + source);
+      else if (!fs.existsSync(hashedFile)) errors.push('manifest 指向缺失哈希资源：' + hashed);
+      else if (!fs.readFileSync(sourceFile).equals(fs.readFileSync(hashedFile))) {
+        errors.push('manifest 哈希资源与源文件不一致：' + source + ' → ' + hashed);
+      } else if (!new RegExp('\\.[A-Za-z0-9_-]{8,12}\\.[A-Za-z0-9]+$').test(hashed)
+        || hashed !== source.replace(/(\.[A-Za-z0-9]+)$/, '.' + contentHash(sourceFile) + '$1')) {
+        errors.push('manifest 哈希文件名过期：' + source + ' → ' + hashed);
+      }
+      hashedUrls.set(hashed, source);
     }
-    for (const url of expectedManifestUrls) {
+    for (const url of [...expectedManifestUrls, ...SHELL_URLS]) {
       if (!Object.prototype.hasOwnProperty.call(manifest, url)) errors.push('manifest 缺少资源版本：' + url);
     }
   }
 
-  const shellUrls = new Set(['/assets/css/site-shell.css', '/assets/js/site-shell.js']);
-  const expectedShellToken = shellToken();
+  const shellUrls = new Set(SHELL_URLS);
   const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/pages.json'), 'utf8'));
   const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
   const { sourceDigest } = require('./prerender');
@@ -80,16 +85,21 @@ function run() {
         if (checkedRefs.has(ref)) continue;
         checkedRefs.add(ref);
         const parsed = new URL(ref, 'https://local.invalid');
-        const expected = manifest[parsed.pathname];
-        const version = parsed.searchParams.get('v');
-        if (shellUrls.has(parsed.pathname)) {
-          if (version !== expectedShellToken) errors.push('HTML 共享外壳资源版本过期：' + output + ' → ' + ref);
-        } else if (expected) {
-          if (version !== expected) errors.push('HTML 资源版本过期：' + output + ' → ' + ref);
-        } else if (version) {
-          errors.push('HTML 引用未登记资源：' + output + ' → ' + parsed.pathname);
-        } else if (!fs.existsSync(path.join(ROOT, parsed.pathname.replace(/^\/+/, '')))) {
-          errors.push('HTML 引用缺失资源：' + output + ' → ' + parsed.pathname);
+        if (parsed.search) {
+          errors.push('HTML 资源引用禁止查询串版本（WO-358）：' + output + ' → ' + ref);
+        } else if (manifest[parsed.pathname]) {
+          errors.push('HTML 已登记资源仍使用裸文件名：' + output + ' → ' + ref);
+        } else {
+          const source = hashedUrls.get(parsed.pathname);
+          if (source) {
+            if (shellUrls.has(source) && manifest[source] !== parsed.pathname) {
+              errors.push('HTML 共享外壳资源版本过期：' + output + ' → ' + ref);
+            }
+          } else if (/\.min\.(?:css|js)$/.test(parsed.pathname) || /\.min\.[A-Za-z0-9_-]{8,12}\.(?:css|js)$/.test(parsed.pathname) || shellUrls.has(parsed.pathname)) {
+            errors.push('HTML 引用未登记资源：' + output + ' → ' + parsed.pathname);
+          } else if (!fs.existsSync(path.join(ROOT, parsed.pathname.replace(/^\/+/, '')))) {
+            errors.push('HTML 引用缺失资源：' + output + ' → ' + parsed.pathname);
+          }
         }
       }
     }
