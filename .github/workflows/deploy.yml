@@ -107,7 +107,18 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          tar cf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=node_modules --exclude=package-lock.json . | ssh -i /root/.ssh/admin.xuyiheng.com_id_ed25519 -o StrictHostKeyChecking=accept-new root@39.107.225.222 "mkdir -p /www/wwwroot/uni-web ; cd /www/wwwroot/uni-web ; tar xmf -"
+          tar cf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=node_modules --exclude=package-lock.json --exclude=tests --exclude=templates --exclude=scripts --exclude=deploy --exclude=assets/js/slot-loader.js --exclude=assets/css/theme.css --exclude=data/pages.json . | ssh -i /root/.ssh/admin.xuyiheng.com_id_ed25519 -o StrictHostKeyChecking=accept-new root@39.107.225.222 "mkdir -p /www/wwwroot/uni-web ; cd /www/wwwroot/uni-web ; tar xmf -"
+      - name: Prune stale hashed assets on target
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOP="$(dirname "$GITHUB_WORKSPACE")"
+          KEY=/root/.ssh/admin.xuyiheng.com_id_ed25519
+          scp -i "$KEY" -o StrictHostKeyChecking=accept-new \
+            "$TOP/packages/static-build-kit/src/remote-prune-assets.sh" \
+            root@39.107.225.222:/tmp/remote-prune-assets.sh
+          ssh -i "$KEY" -o StrictHostKeyChecking=accept-new root@39.107.225.222 \
+            'PRUNE_ROOT=/www/wwwroot/uni-web PRUNE_DIRS="assets ." PRUNE_HOST=xuyiheng.com PRUNE_KEEP_CHECK=/assets/js/slot-loader.brvQ-SnrH8.js PRUNE_REMOVE_DIRS="tests templates scripts deploy" PRUNE_REMOVE_FILES="assets/js/slot-loader.js assets/css/theme.css data/pages.json" bash /tmp/remote-prune-assets.sh'
       - name: Apply nginx 403 hardening (fail-safe)
         continue-on-error: true
         shell: bash
