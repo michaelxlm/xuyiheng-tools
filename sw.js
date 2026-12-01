@@ -23,7 +23,7 @@
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
 
-var CACHE_NAME = "xuyiheng-tools-28b6bb18b8";
+var CACHE_NAME = "xuyiheng-tools-67627956a1";
 var CACHE_PREFIX = 'xuyiheng-tools-';
 var PRECACHE_URLS = [
   "/",
@@ -108,25 +108,6 @@ var PRECACHE_URLS = [
   "/assets/js/tools/vision.min.I_dGKv8dPf.js",
   "/assets/js/tracker.min.6Vw4wT1y8h.js",
   "/assets/js/utils.min.Mt4tK_CGyu.js",
-  "/assets/jsonld/01a798129d8c.OJpusqnTWZ.json",
-  "/assets/jsonld/03eb6675f78a.Dqi5039_p3.json",
-  "/assets/jsonld/05a89a81e315.fX4cPvW0EF.json",
-  "/assets/jsonld/2237bcf9f45b.eVCV7_i1ak.json",
-  "/assets/jsonld/239ec9a25d13.XZiuSP9A_-.json",
-  "/assets/jsonld/3f6ecb8c4ca3.3eX0YxYusu.json",
-  "/assets/jsonld/426cee604586.zAUaV-jp7I.json",
-  "/assets/jsonld/4a1425c3058f.Ky1pEV71IL.json",
-  "/assets/jsonld/5a4f63b31a13.O41EKamZry.json",
-  "/assets/jsonld/84619c025f1d.sC8k60Ja50.json",
-  "/assets/jsonld/8dbf367aa4a0.q0TrrLrB6h.json",
-  "/assets/jsonld/a652c715c532.vV1fsiHbTd.json",
-  "/assets/jsonld/d4cc0b89f770.0vsb4X0M6A.json",
-  "/assets/jsonld/d8fdb781373c.M5gwEPzftn.json",
-  "/assets/jsonld/df33058c59fd.9v9IXIRCxF.json",
-  "/assets/jsonld/e0ff27262e39.WOCRifLsTn.json",
-  "/assets/jsonld/ef80ecc0a209.UEIwAYuS5i.json",
-  "/assets/jsonld/f469529c78e0.RSLl5AtAfY.json",
-  "/assets/jsonld/f72eb52fba12.SvnSjpni58.json",
   "/site.webmanifest"
 ];
 var OFFLINE_PAGES = [

@@ -158,7 +158,8 @@ function buildJsonLd(site, route) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
-/* WO-370：JSON-LD 与 SVG symbol 外置为可缓存资源，避免每个页面重复携带。 */
+/* JSON-LD 必须内联：<script type="application/ld+json" src="..."> 是数据块，
+   浏览器不会按 src 取文件，搜索引擎也读不到结构化数据。原 WO-370 外置方案已废弃。 */
 function authorEntity(site) {
   const origin = site.url.replace(/\/+$/, '');
   return {
@@ -178,28 +179,9 @@ function jsonLdDocument(site, route) {
   return JSON.stringify(doc).replace(/</g, '\\u003c');
 }
 
-function writeJsonLd(site, route) {
-  const body = jsonLdDocument(site, route);
-  const hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 12);
-  const rel = 'assets/jsonld/' + hash + '.json';
-  const file = path.join(ROOT, rel);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, body + '\n');
-  return rel;
-}
-
-function prepareJsonLd(site, routes) {
-  const dir = path.join(ROOT, 'assets', 'jsonld');
-  fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(dir, { recursive: true });
-  const files = {};
-  (routes || []).forEach((route) => { files[urlPathOf(route)] = writeJsonLd(site, route); });
-  return files;
-}
-
 function buildJsonLdScript(route, ctx) {
-  const rel = (ctx.jsonLdFiles && ctx.jsonLdFiles[urlPathOf(route)]) || writeJsonLd(ctx.site || requireJsonSite(), route);
-  return '<script type="application/ld+json" src="' + assetUrl(rel, ctx.manifest) + '"></script>';
+  const site = ctx.site || requireJsonSite();
+  return '<script type="application/ld+json">' + jsonLdDocument(site, route) + '</script>';
 }
 
 let _siteForJsonLd = null;
@@ -495,8 +477,9 @@ function prepareToolsRegistry(site) {
 }
 
 function buildToolsRegistryScript(site, manifest) {
-  // 保持同步加载，确保 defer 的 layout / combo-popularity 执行前全局注册表已就绪。
-  return '<script src="' + assetUrl('assets/js/site-registry.js', manifest) + '"></script>';
+  // defer 脚本按文档顺序执行：头部先声明、底部各 defer 脚本仍在其后执行；
+  // 列表页在 DOMContentLoaded 里读 window.__TOOLS__，时机同样安全。
+  return '<script src="' + assetUrl('assets/js/site-registry.js', manifest) + '" defer></script>';
 }
 
 /* 源产物指纹：模板、路由元数据、注册表与公共脚本变化都会要求重新构建。 */
@@ -645,7 +628,7 @@ function renderRoute(site, route, ctx) {
     '  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>',
     buildToolsRegistryScript(site, manifest),
     cssLinks.join('\n'),
-    buildJsonLdScript(route, { site, manifest, jsonLdFiles: ctx.jsonLdFiles }),
+    buildJsonLdScript(route, { site }),
   ].filter(Boolean).join('\n');
 
   // body 内容
@@ -687,4 +670,4 @@ function renderRoute(site, route, ctx) {
   return externalizeIconRefs(html, manifest);
 }
 
-module.exports = { renderRoute, slugOf, urlPathOf, assetUrl, versionTemplateAssets, sourceDigest, prepareToolsRegistry, prepareJsonLd };
+module.exports = { renderRoute, slugOf, urlPathOf, assetUrl, versionTemplateAssets, sourceDigest, prepareToolsRegistry };

@@ -60,6 +60,12 @@ function writeRoute(route, site, ctx) {
   return out;
 }
 
+/** 清理 WO-370 遗留的外置 JSON-LD 文件：script src 不被浏览器取用，内联后这些文件全是死产物 */
+function cleanLegacyJsonLd() {
+  const dir = path.join(ROOT, 'assets', 'jsonld');
+  if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true });
+}
+
 /** 清理旧版目录路由产物（<path>/index.html），避免新旧 URL 双份内容 */
 function cleanLegacyOutputs(routes) {
   const removeEmpty = (dir) => {
@@ -107,13 +113,13 @@ async function main() {
   }
 
   ensureSlotLoader();
-  // WO-370：注册表、SVG 与 JSON-LD 必须先于 fingerprint 物化，才能进入内容哈希。
+  // WO-370：注册表与 SVG 先于 fingerprint 物化，才能进入内容哈希；JSON-LD 改为内联。
   const prerender = require('./prerender');
   prerender.prepareToolsRegistry(site);
-  const jsonLdFiles = prerender.prepareJsonLd(site, routes);
+  cleanLegacyJsonLd();
   minify.run();
   const manifest = fingerprint.run();
-  const ctx = { manifest, jsonLdFiles };
+  const ctx = { manifest };
 
   cleanLegacyOutputs(routes);
 

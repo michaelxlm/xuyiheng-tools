@@ -73,12 +73,36 @@ function run() {
   const { sourceDigest } = require('./prerender');
   for (const route of pages.routes || []) {
     const output = route.output || (route.path === 'index' ? 'index.html' : route.path + '.html');
+    const isErrorPage = /^(?:404|500)\.html$/.test(output);
     const file = path.join(ROOT, output);
     if (!fs.existsSync(file)) errors.push('缺少页面产物：' + output);
     else {
       const html = fs.readFileSync(file, 'utf8');
       const digest = sourceDigest(site, route);
       if (!html.includes('name="xuyiheng-source-digest" content="' + digest + '"')) errors.push('页面产物与源文件不一致：' + output);
+      // 404/500 是刻意保持轻量的安全壳页，不走 prerender，也不参与结构化数据/注册表门禁。
+      if (!isErrorPage) {
+        const ldJson = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+        if (!ldJson) errors.push('页面缺少内联 JSON-LD：' + output);
+        else {
+          try {
+            const doc = JSON.parse(ldJson[1]);
+            if (doc['@context'] !== 'https://schema.org' || !Array.isArray(doc['@graph'])) {
+              errors.push('内联 JSON-LD 结构不完整：' + output);
+            }
+          } catch (error) {
+            errors.push('内联 JSON-LD 不是合法 JSON：' + output + '（' + error.message + '）');
+          }
+        }
+        if (/<script\b[^>]*\btype="application\/ld\+json"[^>]*\bsrc=/.test(html)
+          || /<script\b[^>]*\bsrc=[^>]*\btype="application\/ld\+json"/.test(html)) {
+          errors.push('JSON-LD 禁止外置 src（浏览器不会取用）：' + output);
+        }
+        if (html.includes('/assets/jsonld/')) errors.push('页面仍引用已废弃的 /assets/jsonld/：' + output);
+        for (const tag of html.matchAll(/<script\b[^>]*\bsrc="\/assets\/js\/site-registry[^"]*"[^>]*>/g)) {
+          if (!/\bdefer\b/.test(tag[0])) errors.push('site-registry.js 必须 defer，避免首屏阻塞：' + output);
+        }
+      }
       const checkedRefs = new Set();
       for (const match of html.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)) {
         const ref = match[1];

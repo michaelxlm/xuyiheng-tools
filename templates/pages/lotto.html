@@ -137,7 +137,7 @@
           </div>
           <div class="card" id="lt-ai-fidelity-card" hidden>
             <h2 class="lt-h2">形态贴合度（与真实开奖分布的距离）</h2>
-            <p class="lt-note">用当前策略与参数模拟 2000 注，与全部历史开奖的九项形态特征分布做总变差距离（TV）比较：<strong>数值越小越贴近真实开奖形态，0 为完全一致</strong>。有限样本本身存在波动，2000 注样本下纯随机基准通常约 0.03–0.04。该指标只衡量「号码长得像不像历史」，<strong>不代表中奖概率更高</strong>。</p>
+            <p class="lt-note">用当前策略与参数模拟 2000 注，与全部历史开奖的九项形态特征分布做总变差距离（TV）比较：<strong>数值越小越贴近真实开奖形态，0 为完全一致</strong>。同时用独立随机流生成同注数「纯随机基准」，以 <strong>策略 TV ÷ 基准 TV</strong> 判定偏离：≈1 表示与均匀采样无系统差异，抵消样本量对 TV 绝对值的影响。该指标只衡量「号码长得像不像历史」，<strong>不代表中奖概率更高</strong>。</p>
             <div id="lt-ai-fidelity"></div>
           </div>
           <div class="card" id="lt-dantuo-card" hidden>
@@ -870,17 +870,30 @@
           function renderFidelity(P) {
             var el = $('lt-ai-fidelity');
             if (!el || !STATE.draws || !STATE.draws.length) return;
-            var rnd = makeRng(hashSeed([ STATE.draws.length, STATE.draws[0].code, P.strategy, P.win ].join('|')));
-            var gen = blankFidModel(), i;
-            for (i = 0; i < 2000; i++) addFidSample(gen, pickTicket(P, rnd).reds);
-            var f = fidelityScore(gen, buildFidModel(STATE.draws));
-            if (!f) return;
-            function grade(v) { return v <= 0.035 ? '贴合' : (v <= 0.08 ? '轻微偏离' : '明显偏离'); }
-            var html = '<div class="lt-bt-row lt-bt-row4 lt-bt-head"><span>形态特征</span><span>TV 距离</span><span>基准</span><span>判定</span></div>';
+            var seedBase = [ STATE.draws.length, STATE.draws[0].code, P.strategy, P.win ].join('|');
+            var rnd = makeRng(hashSeed(seedBase));
+            var baseRnd = makeRng(hashSeed('uniform|' + seedBase));
+            var gen = blankFidModel(), base = blankFidModel(), i;
+            var SAMPLES = 2000;
+            for (i = 0; i < SAMPLES; i++) {
+              addFidSample(gen, pickTicket(P, rnd).reds);
+              addFidSample(base, uniformPick(33, 6, baseRnd));
+            }
+            var real = buildFidModel(STATE.draws);
+            var f = fidelityScore(gen, real), fb = fidelityScore(base, real);
+            if (!f || !fb) return;
+            function ratioOf(v, bv) { return bv > 0 ? v / bv : (v > 0 ? 99 : 1); }
+            function grade(v, bv) {
+              var r = ratioOf(v, bv);
+              return r <= 1.25 ? '贴合' : (r <= 2 ? '轻微偏离' : '明显偏离');
+            }
+            var html = '<div class="lt-bt-row lt-bt-row4 lt-bt-head"><span>形态特征</span><span>策略 TV</span><span>随机基准 TV</span><span>判定</span></div>';
             FID_KEYS.forEach(function (k) {
-              html += '<div class="lt-bt-row lt-bt-row4"><span>' + FID_NAMES[k] + '</span><span>' + f[k].toFixed(4) + '</span><span>0 为完全一致</span><span>' + grade(f[k]) + '</span></div>';
+              html += '<div class="lt-bt-row lt-bt-row4"><span>' + FID_NAMES[k] + '</span><span>' + f[k].toFixed(4) + '</span><span>' + fb[k].toFixed(4) + '</span><span>' + grade(f[k], fb[k]) + '</span></div>';
             });
-            html += '<div class="lt-bt-row lt-bt-row4 lt-cmp-theo"><span>综合（9 项均值）</span><span>' + f.avg.toFixed(4) + '</span><span>纯随机约 0.03–0.04</span><span>' + (f.avg <= 0.04 ? '贴近真实分布' : '已偏离真实分布（娱乐偏好）') + '</span></div>';
+            var overall = ratioOf(f.avg, fb.avg);
+            html += '<div class="lt-bt-row lt-bt-row4 lt-cmp-theo"><span>综合（9 项均值）</span><span>' + f.avg.toFixed(4) + '</span><span>' + fb.avg.toFixed(4) + '</span><span>' + overall.toFixed(2) + '× · ' + (overall <= 1.25 ? '贴近真实分布' : '娱乐偏好偏离') + '</span></div>';
+            html += '<p class="lt-note">判定基准为同注数（' + SAMPLES + ' 注）、同一历史窗口下的独立均匀采样；「策略 TV ÷ 基准 TV」≈1 即无系统偏差，&gt;2 表示形态分布明显偏离真实开奖。TV 绝对值随样本量变化，跨配置比较请看比值。形态像不像与中奖机会无关。</p>';
             el.innerHTML = html;
           }
           function renderDanTuo(el, list) {
@@ -1304,7 +1317,7 @@
           </details>
           <details>
             <summary>智能选号的算法是什么？</summary>
-            <p>默认「仿真贴合」策略按真实开奖的随机过程做均匀无放回采样，不施加频率/遗漏/形态偏置，使生成号码的和值、奇偶、三区比、连号、AC 等九项形态特征分布最接近历史开奖；面板中的「形态贴合度 TV」会给出量化距离。热号、冷号、均衡与「奖级概率加权」是保留的娱乐偏好策略，会改变号码偏好并偏离真实分布。所有策略都对生成注去重，且不会改变每一期各号码真实的随机机会，生成结果仅供娱乐；回测验证模块可在同一条件下对照检验各策略。</p>
+            <p>默认「仿真贴合」策略按真实开奖的随机过程做均匀无放回采样，不施加频率/遗漏/形态偏置，使生成号码的和值、奇偶、三区比、连号、AC 等九项形态特征分布最接近历史开奖；面板中的「形态贴合度 TV」会给出量化距离，并同时给出同注数纯随机基准 TV 与「策略 TV ÷ 基准 TV」比值（≈1 表示无系统偏差，避免 TV 绝对值受样本量影响造成误读）。热号、冷号、均衡与「奖级概率加权」是保留的娱乐偏好策略，会改变号码偏好并偏离真实分布。所有策略都对生成注去重，且不会改变每一期各号码真实的随机机会，生成结果仅供娱乐；回测验证模块可在同一条件下对照检验各策略。</p>
           </details>
           <details>
             <summary>为什么「仿真贴合」用均匀采样，而不是热号/冷号算法？</summary>
