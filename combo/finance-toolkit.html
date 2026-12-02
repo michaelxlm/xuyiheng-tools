@@ -168,7 +168,7 @@
           </div>
         </section>
 
-        <div class="info-box mt-4"><span>ℹ️</span><div>复利终值 = 本金×(1+r)ⁿ + 年投入×((1+r)ⁿ−1)/r；定期利息按单利；通胀反映同额资金的未来购买力。汇率数据经中台接口实时获取，若不可达会提示。</div></div>
+        <div class="info-box mt-4"><span>ℹ️</span><div>复利终值 = 本金×(1+r)ⁿ + 年投入×((1+r)ⁿ−1)/r；定期利息按单利；通胀反映同额资金的未来购买力。汇率数据实时获取，若不可达会提示。</div></div>
 
         <script>
         (function () {
@@ -210,7 +210,7 @@
             $('fxForm').addEventListener('submit', function (e) { e.preventDefault();
               var amt = U.numInput($('fx-amt')) || 0, from = $('fx-from').value.trim().toUpperCase(), to = $('fx-to').value.trim().toUpperCase();
               if (!from || !to) { alert('请填写币种'); return; }
-              show('换算中…', '请稍候', row('说明', '正在向中台请求 ' + from + '→' + to + ' 汇率'));
+              show('换算中…', '请稍候', row('说明', '正在获取 ' + from + '→' + to + ' 汇率'));
               var API = window.API; if (!API) { show('不可用', '接口未就绪', ''); return; }
               API.get(API.endpoints.exchange, { from: from, to: to, amount: amt }).then(function (res) {
                 var d = (res && res.data) || res || {};
