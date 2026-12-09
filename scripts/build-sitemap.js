@@ -11,12 +11,17 @@
    重建 sitemap.xml 时保留既有 DYNAMIC-SITEMAP（API 动态详情）与
    ENTITY-PAGES-SITEMAP（build-entity-pages.js 静态实体页）标记块，避免上游步骤
    因接口不可达/快照缺省失败时丢失上次有效的 URL。
-   用法：node scripts/build-sitemap.js
+
+   WO-402：lastmod 单源——优先取路由数据的 updated / lastmod（YYYY-MM-DD），
+   否则取页面产物文件的 mtime；禁止全站统一常量日期。/sites.html 由
+   apply-site-shell.js 单独注入并使用该文件自身 mtime，不在这里重复生成。
+   生成后断言 distinct lastmod ≥2：普通构建记警告，--check 只读门禁退出码 1。
+
+   用法：node scripts/build-sitemap.js [--check]
    ========================================================================== */
 
 const fs = require('fs');
 const path = require('path');
-const { urlPathOf } = require('./prerender');
 
 // 与 build-sitemap-dynamic.js / build-entity-pages.js 约定的标记块，重建时保留
 const DYN_START = '<!-- DYNAMIC-SITEMAP:START -->';
@@ -25,24 +30,98 @@ const ENT_START = '<!-- ENTITY-PAGES-SITEMAP:START -->';
 const ENT_END = '<!-- ENTITY-PAGES-SITEMAP:END -->';
 
 const ROOT = path.resolve(__dirname, '..');
-const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site.json'), 'utf8'));
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'pages.json'), 'utf8'));
+
+function defaultUrlPathOf(route) {
+  const p = String((route && route.path) || '');
+  if (!p || p === 'index') return '/';
+  return '/' + p.replace(/^\/+|\/+$/g, '') + '.html';
+}
+
+function loadUrlPathOf() {
+  try {
+    return require('./prerender').urlPathOf || defaultUrlPathOf;
+  } catch (e) {
+    return defaultUrlPathOf;
+  }
+}
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function run() {
+/** 取 YYYY-MM-DD 日期部分；非日期值返回空串。 */
+function datePart(value) {
+  const m = String(value == null ? '' : value).match(/^\d{4}-\d{2}-\d{2}/);
+  return m ? m[0] : '';
+}
+
+/**
+ * WO-402 lastmod 单源：数据 updated > 文件 mtime > 构建日兜底。
+ * @param {string} root 站点根目录
+ * @param {string} relPath 页面产物相对路径（如 'calculator/tax.html' 或 'index.html'）
+ * @param {*} updated 路由数据中的 updated / lastmod 字段
+ * @param {string} fallback 文件缺失时的兜底日期
+ * @returns {string} YYYY-MM-DD
+ */
+function lastmodFor(root, relPath, updated, fallback) {
+  const fromData = datePart(updated);
+  if (fromData) return fromData;
+  try {
+    return fs.statSync(path.join(root, relPath)).mtime.toISOString().slice(0, 10);
+  } catch (e) {
+    return datePart(fallback) || new Date().toISOString().slice(0, 10);
+  }
+}
+
+/** 抽取 xml 内所有 lastmod 文本（含保留标记块）。 */
+function collectLastmods(xml) {
+  const out = [];
+  const re = /<lastmod\b[^>]*>\s*([^<]+?)\s*<\/lastmod>/gi;
+  let m;
+  while ((m = re.exec(String(xml || ''))) !== null) out.push(m[1].trim());
+  return out;
+}
+
+function distinctLastmods(xml) {
+  return new Set(collectLastmods(xml)).size;
+}
+
+function run(argv) {
+  const args = Array.isArray(argv) ? argv : process.argv.slice(2);
+  const check = args.includes('--check');
+  // --check 是只读门禁：校验完整构建链产出的 sitemap.xml（apply-site-shell 已注入
+  // /sites.html 独立 mtime），不在内存中重建，避免把未注入 hub 的中间态误判为全站同日。
+  if (check) {
+    let xml = '';
+    try { xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'); }
+    catch (e) { console.error('✗ build-sitemap --check：缺 sitemap.xml'); process.exitCode = 1; return 0; }
+    const distinct = distinctLastmods(xml);
+    if (distinct < 2) {
+      console.error('✗ build-sitemap --check：distinct lastmod=' + distinct +
+        '（全站同一日期，检查数据 updated 或页面产物 mtime）');
+      process.exitCode = 1;
+    } else {
+      console.log('build-sitemap --check：distinct lastmod=' + distinct + ' ✓');
+    }
+    return distinct;
+  }
+  const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site.json'), 'utf8'));
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'pages.json'), 'utf8'));
   const mode = (site.build && site.build.sitemapMode) || 'explicit';
   const origin = site.url.replace(/\/+$/, '');
   const today = new Date().toISOString().slice(0, 10);
+  const urlPathOf = loadUrlPathOf();
 
   const routes = (data.routes || []).filter((r) =>
     mode === 'explicit' ? !!r.sitemap : r.indexable !== false
   );
 
   const urls = routes.map((r) => {
-    const loc = esc(origin + urlPathOf(r));
+    const urlPath = urlPathOf(r);
+    const loc = esc(origin + urlPath);
+    // /sites.html 由 apply-site-shell.js 注入并带自身 mtime；主索引不得重复生成
+    const relPath = urlPath === '/' ? 'index.html' : String(urlPath).replace(/^\/+/, '');
+    const lastmod = lastmodFor(ROOT, relPath, r.updated || r.lastmod || r.date, today);
     let pri = '0.6';
     let freq = 'weekly';
     if (mode === 'explicit') {
@@ -53,7 +132,7 @@ function run() {
       pri = r.path === 'index' ? '1.0' : r.type === 'tool' ? '0.8' : '0.6';
     }
     return (
-      '  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>' + today +
+      '  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>' + lastmod +
       '</lastmod>\n    <changefreq>' + freq + '</changefreq>\n    <priority>' + pri + '</priority>\n  </url>'
     );
   }).join('\n');
@@ -80,10 +159,19 @@ function run() {
       xml = xml.replace(/<\/urlset>/i, joined + '\n</urlset>');
     }
   } catch (e) { /* 首次生成无旧 sitemap.xml，忽略 */ }
+
+  const distinct = distinctLastmods(xml);
+  if (distinct < 2) {
+    console.warn('⚠ build-sitemap[' + mode + ']：本轮静态 URL distinct lastmod=' + distinct +
+      '（apply-site-shell 注入 /sites.html 独立 mtime 后应满足 ≥2，可在构建后跑 --check 验证）');
+  } else {
+    console.log('build-sitemap[' + mode + ']：distinct lastmod=' + distinct);
+  }
+
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
   console.log('build-sitemap[' + mode + ']：写入 sitemap.xml（' + routes.length + ' 条静态 URL）');
   return routes.length;
 }
 
 if (require.main === module) run();
-module.exports = { run };
+module.exports = { run, lastmodFor, collectLastmods, distinctLastmods, datePart };

@@ -15,7 +15,8 @@
   --color-surface-2: #f1f2f6;
   --color-text: #16181d;
   --color-muted: #636a76;
-  --color-faint: #9aa1ad;
+  /* WO-399：搜索 placeholder 原 #9aa1ad 对白底仅 2.60:1（审计 P2-05），改 #6B7280 = 4.83:1。 */
+  --color-faint: #6B7280;
   --color-border: #e7e8ee;
   --color-border-strong: #d6d8e0;
 
