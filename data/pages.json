@@ -1401,6 +1401,17 @@
       "updated": "2026-12-01"
     },
     {
+      "path": "fortune/share",
+      "title": "命理分享快照 - 一珩成长笔记",
+      "description": "只读查看他人在 24 小时内分享的命理结果快照；不含出生日期、时间、坐标或问题文字。",
+      "keywords": "命理分享,分享快照,八字,紫微,星盘,星座,生肖配对,塔罗",
+      "type": "content",
+      "category": "fortune",
+      "indexable": false,
+      "output": "fortune/share.html",
+      "updated": "2026-12-09"
+    },
+    {
       "path": "404",
       "title": "页面不存在 - 一珩成长笔记",
       "description": "你访问的页面不存在或已迁移，可从返回首页、浏览全部工具或搜索入口继续。",

@@ -233,7 +233,13 @@ function loadContent(route, site) {
   const slug = slugOf(route);
   const file = path.join(TPL_DIR, slug + '.html');
   if (fs.existsSync(file)) {
-    return fs.readFileSync(file, 'utf8').trim();
+    let html = fs.readFileSync(file, 'utf8').trim();
+    // WO-384：节气名称唯一事实源 data/solar-terms.json，构建期注入模板，避免页面与色卡各存一份。
+    if (html.indexOf('/*SOLAR_TERMS_JSON*/') >= 0) {
+      const solarTerms = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/solar-terms.json'), 'utf8'));
+      html = html.replace('/*SOLAR_TERMS_JSON*/', JSON.stringify(solarTerms.groups));
+    }
+    return html;
   }
   // 未迁移页占位
   return [

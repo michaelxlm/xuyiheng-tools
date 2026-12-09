@@ -126,8 +126,101 @@
     el.hidden = false;
   }
 
+  var SHARE_ID_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+  var SHARE_TOOLS = [ 'bazi', 'ziwei', 'natal', 'horoscope', 'zodiacMatch', 'tarot' ];
+
+  /** WO-383：分享落地页 URL；只接受服务端签发的 43 位分享 ID。 */
+  function shareUrl(tool, shareId) {
+    if (SHARE_TOOLS.indexOf(tool) < 0 || !SHARE_ID_PATTERN.test(String(shareId || ''))) return '';
+    return '/fortune/share.html?tool=' + encodeURIComponent(tool) + '&id=' + encodeURIComponent(shareId);
+  }
+
+  /** WO-383：服务端 SVG OG 卡 URL（1200×630，按工具色板渲染，不含原始输入）。 */
+  function shareCardUrl(tool, shareId) {
+    if (SHARE_TOOLS.indexOf(tool) < 0 || !SHARE_ID_PATTERN.test(String(shareId || ''))) return '';
+    return 'https://api.xuyiheng.com/api/v1/public/fortune/share/' + encodeURIComponent(shareId) + '.svg';
+  }
+
+  /** WO-383：读取已存分享快照；只读、不重算，过期返回失败。 */
+  function loadShared(tool, shareId) {
+    var url = shareUrl(tool, shareId);
+    var API = global.API;
+    if (!url || !API || typeof API.get !== 'function') return Promise.reject(new Error('分享链接无效或接口未加载'));
+    return API.get(API.endpoints.fortuneSharedTarot + encodeURIComponent(shareId)).then(function (res) {
+      if (!res || String(res.code) !== '0' || !res.data) throw new Error('分享已过期、已删除或不存在');
+      if (res.data.tool && res.data.tool !== tool) throw new Error('分享工具与链接不匹配');
+      return res.data;
+    });
+  }
+
+  /**
+   * WO-383：为五款命理工具挂接通用分享链接。
+   * 不改动各工具页的业务控制器：包装一次 API.post，识别 calculate 响应里的 shareId，
+   * 把只读分享链接写入页面中的 [data-fortune-share] 容器。只在留痕响应出现 shareId 时展示。
+   */
+  function attachFortuneShare(tool, hostId) {
+    var API = global.API;
+    var host = document.getElementById(hostId || 'fortune-share');
+    if (!API || typeof API.post !== 'function' || !host || SHARE_TOOLS.indexOf(tool) < 0) return;
+    if (API.__fortuneShareWrapped) return;
+    var originalPost = API.post;
+    API.post = function (endpoint) {
+      var args = Array.prototype.slice.call(arguments);
+      return originalPost.apply(API, args).then(function (response) {
+        try {
+          var path = String(endpoint || '');
+          var data = response && response.data;
+          var responseTool = data && data.tool;
+          if (path.indexOf('/fortune/calculate') >= 0 && response && String(response.code) === '0'
+            && SHARE_TOOLS.indexOf(responseTool) >= 0 && data.shareId) {
+            var url = shareUrl(responseTool, data.shareId);
+            if (url) {
+              host.hidden = false;
+              host.innerHTML = '';
+              var label = document.createElement('span');
+              label.className = 'text-sm';
+              label.textContent = '分享链接（24 小时内有效，不含出生信息与问题）：';
+              var link = document.createElement('a');
+              link.href = url;
+              link.textContent = url;
+              link.setAttribute('data-track', 'next_step_click');
+              link.setAttribute('data-track-props', JSON.stringify({ tool: responseTool, step: 'fortune_share' }));
+              host.appendChild(label);
+              host.appendChild(link);
+            }
+          }
+        } catch (error) { /* 分享链接展示失败不影响结果渲染 */ }
+        return response;
+      });
+    };
+    API.__fortuneShareWrapped = true;
+  }
+
+  // 页面路径 → 工具标识；自动挂接通用分享卡容器，避免五套页面控制器各自重复接线。
+  var PAGE_TOOLS = {
+    'fortune/bazi.html': 'bazi',
+    'fortune/ziwei.html': 'ziwei',
+    'fortune/natal.html': 'natal',
+    'fortune/horoscope.html': 'horoscope',
+    'fortune/zodiac-match.html': 'zodiacMatch',
+  };
+  function autoAttachShare() {
+    var path = global.location && global.location.pathname ? global.location.pathname.replace(/^\/+/, '') : '';
+    var tool = PAGE_TOOLS[path];
+    if (tool) attachFortuneShare(tool, 'fortune-share');
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoAttachShare);
+    else autoAttachShare();
+  }
+
   global.FortuneAPI = {
     calculate: calculate,
+    attachFortuneShare: attachFortuneShare,
+    shareUrl: shareUrl,
+    shareCardUrl: shareCardUrl,
+    loadShared: loadShared,
+    SHARE_TOOLS: SHARE_TOOLS,
     renderPlainGuide: renderPlainGuide,
     run: run,
     GAN: GAN,
