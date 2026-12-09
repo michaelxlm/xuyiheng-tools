@@ -103,6 +103,13 @@ jobs:
           $NODE scripts/apply-site-shell.js
           $NODE scripts/apply-site-shell.js --check
 
+      - name: Verify sitemap lastmod diversity (WO-402)
+        shell: bash
+        run: |
+          NODE=/www/server/nodejs/v20.18.3/bin/node
+          [ -x "$NODE" ] || NODE=node
+          $NODE scripts/build-sitemap.js --check
+
       - name: "Sync to /www/wwwroot/uni-web"
         shell: bash
         run: |

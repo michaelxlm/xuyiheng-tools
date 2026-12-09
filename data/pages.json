@@ -8,7 +8,8 @@
       "type": "content",
       "category": "core",
       "indexable": true,
-      "output": "index.html"
+      "output": "index.html",
+      "updated": "2026-12-01"
     },
     {
       "path": "discover",
@@ -18,7 +19,8 @@
       "type": "content",
       "category": "core",
       "indexable": true,
-      "output": "discover.html"
+      "output": "discover.html",
+      "updated": "2026-12-01"
     },
     {
       "path": "search",
@@ -28,7 +30,8 @@
       "type": "content",
       "category": "core",
       "indexable": true,
-      "output": "search.html"
+      "output": "search.html",
+      "updated": "2026-12-01"
     },
     {
       "path": "about",
@@ -38,7 +41,8 @@
       "type": "content",
       "category": "info",
       "indexable": true,
-      "output": "about.html"
+      "output": "about.html",
+      "updated": "2026-12-01"
     },
     {
       "path": "privacy",
@@ -48,7 +52,8 @@
       "type": "content",
       "category": "info",
       "indexable": true,
-      "output": "privacy.html"
+      "output": "privacy.html",
+      "updated": "2026-12-01"
     },
     {
       "path": "calculator/tax",
@@ -59,6 +64,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/tax.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "计算方式是什么？",
@@ -87,6 +93,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/unit.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "换算系数精确吗？",
@@ -115,6 +122,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/pension.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "是怎么估算的？",
@@ -143,6 +151,7 @@
       "category": "calculator",
       "indexable": false,
       "output": "calculator/word-count.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "字数和字符数有何区别？",
@@ -171,6 +180,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/timezone.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "会考虑夏令时吗？",
@@ -199,6 +209,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/decoration.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "估算是怎么算的？",
@@ -227,6 +238,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/baby-name.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "这些名字有讲究或保证好吗？",
@@ -255,6 +267,7 @@
       "category": "calculator",
       "indexable": false,
       "output": "calculator/ip-query.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "定位准吗？",
@@ -283,6 +296,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/secret-message.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "别人怎么看到我的内容？",
@@ -311,6 +325,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/size.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "这些换算可靠吗？",
@@ -339,6 +354,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/body-fat.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "用的是哪些公式？",
@@ -367,6 +383,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/scientific.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "三角函数用角度还是弧度？",
@@ -391,6 +408,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/discount.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "“折上折”和“满减叠加”有什么区别？",
@@ -419,6 +437,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/date-calc.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "计算按什么历法？",
@@ -447,6 +466,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/prepay.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "支持哪两种还款方式？",
@@ -475,6 +495,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/social-insurance.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "是怎么算的？",
@@ -503,6 +524,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/due-date.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "用的是什么算法？",
@@ -531,6 +553,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/pace.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "三种模式分别算什么？",
@@ -559,6 +582,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/pet-age.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "换算有科学依据吗？",
@@ -587,6 +611,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/percentage.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "增长率怎么算？",
@@ -615,6 +640,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/overtime.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "倍率是怎么来的？",
@@ -643,6 +669,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/height-predict.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "用的是哪个公式？",
@@ -671,6 +698,7 @@
       "category": "calculator",
       "indexable": true,
       "output": "calculator/fuel-cost.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "百公里油耗怎么算？",
@@ -699,6 +727,7 @@
       "category": "calendar",
       "indexable": true,
       "output": "calendar/solar-term.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "节气日期每年都一样吗？",
@@ -723,6 +752,7 @@
       "category": "calendar",
       "indexable": true,
       "output": "calendar.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "万年历和老黄历有什么区别？",
@@ -751,6 +781,7 @@
       "category": "calendar",
       "indexable": true,
       "output": "calendar/daily-guide.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "宜忌和运势可信吗？",
@@ -779,6 +810,7 @@
       "category": "calendar",
       "indexable": true,
       "output": "calendar/countdown.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "支持哪些类型？",
@@ -807,6 +839,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/buy-house.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "契税的 140㎡ 分界如何计算？",
@@ -843,6 +876,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/buy-car.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "为什么新能源购置税不是零？",
@@ -879,6 +913,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/health-check.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "BMI 怎么算、准吗？",
@@ -915,6 +950,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/fun-test.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "这些测试准吗？",
@@ -943,6 +979,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/finance-toolkit.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "包含哪些工具？",
@@ -971,6 +1008,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/life-plan.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "资产预测和达成时间使用同一口径吗？",
@@ -1003,6 +1041,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/color-lab.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "颜色性格测试准吗？",
@@ -1027,6 +1066,7 @@
       "category": "combo",
       "indexable": true,
       "output": "combo/index.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "场景组合是什么？",
@@ -1047,6 +1087,7 @@
       "category": "tools",
       "indexable": true,
       "output": "probability.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "概率是怎么定义的？",
@@ -1075,6 +1116,7 @@
       "category": "tools",
       "indexable": true,
       "output": "random.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "生成的是真随机数吗？",
@@ -1103,6 +1145,7 @@
       "category": "tools",
       "indexable": true,
       "output": "vision.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "这个视力测试准确吗？",
@@ -1131,6 +1174,7 @@
       "category": "tools",
       "indexable": true,
       "output": "tool/air-quality.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "AQI 数值代表什么？", "a": "AQI 是综合多种污染物的无量纲指数：0~50 优、51~100 良、101~150 轻度污染，数值越高对健康影响越大。" },
         { "q": "小城市为什么查不到自己的监测点？", "a": "接口覆盖全国三百多个城市，较小地区通常返回其上级城市的监测数据，结果会标明实际监测地区。" },
@@ -1146,6 +1190,7 @@
       "category": "tools",
       "indexable": true,
       "output": "tool/idiom.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "查不到某个成语怎么办？", "a": "请确认成语写法是否为四字标准形式，部分生僻成语或变体写法可能未被词库收录。" },
         { "q": "释义和出处有什么区别？", "a": "释义说明成语含义与用法，出处标注其文献来源与典故背景，两者结合能更完整理解成语。" }
@@ -1160,6 +1205,7 @@
       "category": "tools",
       "indexable": true,
       "output": "tool/polyphone.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "一次能查几个字？", "a": "建议一次输入单个汉字，多音字读音依赖具体词语，逐字查询能得到最清晰的示例。" },
         { "q": "结果里的括号是什么？", "a": "括号内标注该词语中这个汉字的实际读音，例如「银行（háng）」表示「行」在「银行」中读 háng。" }
@@ -1174,6 +1220,7 @@
       "category": "tools",
       "indexable": true,
       "output": "lotto.html",
+      "updated": "2026-12-01",
       "faq": [
         {
           "q": "这个工具能提前知道开奖号码吗？",
@@ -1234,6 +1281,7 @@
       "category": "fortune",
       "indexable": true,
       "output": "fortune/bazi.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "年柱按春节还是立春换年？", "a": "本工具按命理常用的立春（约 2 月 4 日）换年，与按农历春节换年的口径在立春前后出生者会有一天到数天的差异。" },
         { "q": "节气边界有多精确？", "a": "年柱与月柱使用 lunar-javascript 1.7.3 的带时刻节气表，交节精确到秒；出生输入精确到分钟。若出生分钟可能跨越交节，或时辰未知且当天存在交节，会列出交节前后候选，不宣称唯一。" },
@@ -1252,6 +1300,7 @@
       "category": "fortune",
       "indexable": true,
       "output": "fortune/ziwei.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "需要农历生日吗？", "a": "只需填公历生日，中台用农历表（1900–2050）换算农历月日与时辰后再排盘。" },
         { "q": "命宫和身宫怎么定？", "a": "从寅宫起正月顺数至生月，命宫自该宫起子时逆数至生时，身宫则顺数；此为本页采用的通行口径。" },
@@ -1270,6 +1319,7 @@
       "category": "fortune",
       "indexable": true,
       "output": "fortune/natal.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "需要哪些信息？", "a": "出生年月日、具体时间、出生地经纬度与 IANA 时区（如 Asia/Shanghai）。时间越准确，上升与月亮位置越可靠；时间未知时只排日期级行星，不生成上升与宫位。" },
         { "q": "时区和夏令时怎么处理？", "a": "当地时间按 IANA 时区历史规则解析为 UTC。若当地时间在夏令时跳时中不存在，会给出跳时前后的候选；若同一时间出现两次，会让你确认第一次或第二次。" },
@@ -1290,6 +1340,7 @@
       "category": "fortune",
       "indexable": true,
       "output": "fortune/horoscope.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "运势数据来自哪里？", "a": "由所选日期十星的近似黄经与你太阳星座中点的相位（合、六合、刑、拱、冲）按固定规则表推导，同一天同一星座结果稳定；点击查询后才会发起请求，默认不留痕。" },
         { "q": "换一天结果会变吗？", "a": "会。行星过境每天变化，月亮每天移动约 13°，不同日期对应不同的相位组合与星级。" },
@@ -1308,6 +1359,7 @@
       "category": "fortune",
       "indexable": true,
       "output": "fortune/zodiac-match.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "按农历年还是公历年算生肖？", "a": "中台按农历年干支的地支取生肖，用年份干支直接换算；立春或春节前后出生者请以当年农历为准。" },
         { "q": "分数代表什么？", "a": "分数只是对传统合冲关系的量化展示，并非匹配度测算，也没有科学依据。" },
@@ -1326,6 +1378,7 @@
       "category": "fortune",
       "indexable": true,
       "output": "fortune/tarot.html",
+      "updated": "2026-12-01",
       "faq": [
         { "q": "抽牌是随机的吗？", "a": "是安全随机：中台用 crypto 生成 256 位种子，再以 SHA-256 计数流对完整 78 张牌池洗牌；同一种子与牌阵必得同一组牌，留痕后可复现核对。" },
         { "q": "正位逆位有什么区别？", "a": "同一张牌的正逆位对应不同关键词倾向，具体含义以页面展示为准，属娱乐化解读。" },
@@ -1344,7 +1397,8 @@
       "type": "content",
       "category": "tools",
       "indexable": true,
-      "output": "tools.html"
+      "output": "tools.html",
+      "updated": "2026-12-01"
     },
     {
       "path": "404",
@@ -1353,7 +1407,8 @@
       "type": "content",
       "category": "core",
       "indexable": false,
-      "output": "404.html"
+      "output": "404.html",
+      "updated": "2026-12-01"
     }
   ]
 }
