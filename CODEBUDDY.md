@@ -5,7 +5,7 @@
 # xuyiheng-tools · 热记忆片段（自动生成，勿手改）
 
 > 由 `knowledge/scripts/build-hotmem.js` 从库内 `hot: true` 条目编译，事实源是知识库仓。
-> 生成时间：2026-12-09 01:51Z　条数：4
+> 生成时间：2026-12-09 09:50Z　条数：4
 - **架构口径：HTML 为构建产物，是唯一被 Web parity 门禁覆盖的站**（2026-12-09）
   xuyiheng-tools（一珩成长笔记 · xuyiheng.com）承载 main-tool 移除 H5 后的 **Web 端**；HTML 是构建产物，内联配置与 `?v=` 都不能手改。它是家族里**唯一被 Web parity 门禁覆盖**的站——CI 若不克隆本站，门禁会整体跳过（静默漏检）。
   出处：`10-projects/xuyiheng-tools/decisions.md:16`
