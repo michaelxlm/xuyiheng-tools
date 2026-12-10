@@ -15,16 +15,38 @@
   function clear(node) {
     if (!node) return;
     while (node.firstChild) node.removeChild(node.firstChild);
+    if (node.classList) {
+      node.classList.remove('ui-state');
+      node.removeAttribute('data-state');
+    }
   }
 
   function textNode(value) {
     return String(value == null ? '' : value);
   }
 
+  /* WO-375 数据区五态标记：与共享 ui-baseline.css 的 .ui-state[data-state] 契约对齐。
+     幂等：仅增删 ui-state / data-state，不触碰调用方的文本、显隐与既有业务类。
+     本站结果为同步计算，实际出现的态为 error（校验失败）/ empty（无明细），
+     loading/offline 预留但不触发。 */
+  var STATE_KINDS = { loading: 1, empty: 1, error: 1, offline: 1 };
+  function markState(node, kind) {
+    if (!node || !node.classList) return node;
+    if (kind && STATE_KINDS[kind]) {
+      node.classList.add('ui-state');
+      node.setAttribute('data-state', kind);
+    } else {
+      node.classList.remove('ui-state');
+      node.removeAttribute('data-state');
+    }
+    return node;
+  }
+
   function renderDetails(list, details) {
     if (!list) return;
     clear(list);
-    (details || []).forEach(function (item) {
+    var rows = details || [];
+    rows.forEach(function (item) {
       var row = document.createElement('div');
       row.className = 'result-detail-row';
       var dt = document.createElement('dt');
@@ -35,6 +57,7 @@
       row.appendChild(dd);
       list.appendChild(row);
     });
+    markState(list, rows.length ? '' : 'empty');
   }
 
   function sourceText(source) {
@@ -89,11 +112,14 @@
     clear(host);
     var errors = result && Array.isArray(result.errors) ? result.errors : [];
     host.textContent = errors.join('；');
-    host.hidden = errors.length === 0;
+    var hasErr = errors.length > 0;
+    host.hidden = !hasErr;
+    markState(host, hasErr ? 'error' : '');
   }
 
   return {
     clear: clear,
+    markState: markState,
     renderDetails: renderDetails,
     renderExplanation: renderExplanation,
     renderError: renderError,
