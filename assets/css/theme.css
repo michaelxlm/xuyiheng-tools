@@ -476,11 +476,6 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 
 /* 目录卡（tool.html 等仅含标题的紧凑型卡片）：与全站卡片统一视觉语言，
    用分类色点 + 居中对齐，避免单标题在大卡内左侧空荡 */
-.tool-card--slim {
-  flex-direction: row; align-items: center; justify-content: center;
-  min-height: 56px; padding: var(--space-3) var(--space-4);
-  text-align: center; font-weight: var(--weight-semibold, 600);
-}
 .tool-card--slim .tool-card-title { font-size: var(--text-sm); }
 .tool-card--slim .tool-card-title::before {
   content: ""; display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-full, 50%);
@@ -492,8 +487,6 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 [data-cat="other"] .tool-card--slim .tool-card-title::before { background: var(--cat-other-ink); }
 [data-cat="fortune"] .tool-card--slim .tool-card-title::before { background: var(--cat-fortune-ink); }
 /* 悬停箭头改为右中，配合居中标题 */
-.tool-card--slim::before { top: 50%; right: 14px; transform: translateY(-50%) translateX(-6px); }
-.tool-card--slim:hover::before { transform: translateY(-50%) translateX(0); }
 
 /* 分类着色（图标块）：分类软底 + 同色微渐变，暗色下由令牌自适应 */
 [data-cat="calc"]  .tool-card-icon { background-color: var(--cat-calc-bg);  background-image: linear-gradient(135deg, color-mix(in srgb, var(--cat-calc-ink) 18%, transparent), transparent 72%); color: var(--cat-calc-ink); }
@@ -528,7 +521,6 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 .recent-clear:hover { color: var(--color-danger); text-decoration: none; }
 
 /* 分类筛选：隐藏非匹配区块 */
-.is-filtered-out { display: none !important; }
 
 /* 分类色点（侧栏标题 / 首页分类标题 / Hero 快捷） */
 [data-cat="calc"]  .dot { background: var(--cat-calc-ink); }
@@ -690,7 +682,6 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 }
 .breadcrumb a { color: var(--color-muted); }
 .breadcrumb a:hover { color: var(--color-text); text-decoration: none; }
-.breadcrumb-sep { color: var(--color-border-strong); }
 
 /* ---------- 计算器通用布局 ---------- */
 .form-row { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
@@ -824,7 +815,6 @@ html.reveal-on .reveal.d3 { transition-delay: 180ms; }
   /* 回到顶部移至左下，避免与右下 AI 气泡重叠 */
   .back-to-top { right: auto !important; left: 16px !important; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px) !important; }
   /* 目录卡在窄屏两列即可，避免标题过挤 */
-  .tool-grid--slim { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
 
 /* ---------- 响应式：768px+ ---------- */
@@ -847,7 +837,6 @@ html.reveal-on .reveal.d3 { transition-delay: 180ms; }
 /* ---------- 响应式：900px+ 头部搜索 ---------- */
 @media (min-width: 900px) {
   .header-search { display: flex; }
-  .search-toggle { display: none; }
   .header-actions { margin-left: var(--space-1); }
 }
 
