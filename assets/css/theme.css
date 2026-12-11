@@ -115,7 +115,9 @@
 
   --brand-glow: radial-gradient(60% 120% at 50% 0%, rgba(99, 102, 241, 0.20), transparent 70%);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  /* 暗色档的 --shadow-card 与平台 --shadow-sm 严格等值，改为消费令牌；
+     亮色档为双层投影（0.05 + 0.04）不等值，保持字面量 */
+  --shadow-card: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.4));
   --shadow-hover: 0 12px 32px -10px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
   --shadow-pop: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
 
@@ -781,11 +783,13 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 .search-empty .empty-ico { width: 30px; height: 30px; color: var(--color-faint); margin: 0 auto var(--space-3); }
 .search-empty p { margin: 0; }
 
-/* ---------- 回到顶部（布局脚本生成） ---------- */
+/* ---------- 回到顶部（布局脚本生成） ----------
+   尺寸走 --float-size 令牌；bottom 由下方两个断点档全覆盖（≤767.98px 走底部导航叠加、≥768px 走 --corner-stack），
+   此处的基础 bottom 为不生效的兼容声明，保持字面量不改 */
 .back-to-top {
-  position: fixed; right: 20px; bottom: calc(var(--bottom-nav-h) + 18px);
+  position: fixed; right: var(--float-inset, 24px); bottom: calc(var(--bottom-nav-h) + 18px);
   z-index: var(--z-fixed);
-  width: 46px; height: 46px; border-radius: var(--radius-full, 50%);
+  width: var(--float-size, 44px); height: var(--float-size, 44px); border-radius: var(--radius-full, 50%);
   display: grid; place-items: center; cursor: pointer;
   background: var(--color-surface); color: var(--color-primary);
   border: 1px solid var(--color-border); box-shadow: var(--shadow-pop);
@@ -812,7 +816,8 @@ html.reveal-on .reveal.d3 { transition-delay: 180ms; }
   .aiw-b { right: 16px !important; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px) !important; }
   .aiw-p { right: 12px !important; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 72px) !important; max-width: calc(100vw - 24px) !important; }
 
-  /* 回到顶部移至左下，避免与右下 AI 气泡重叠 */
+  /* 回到顶部移至左下，避免与右下 AI 气泡重叠。
+     此档为「底部导航 + 安全区」逐组件特例（非右下角浮层栈），保持字面量不套 --float-* */
   .back-to-top { right: auto !important; left: 16px !important; bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px) !important; }
   /* 目录卡在窄屏两列即可，避免标题过挤 */
 }
@@ -822,8 +827,8 @@ html.reveal-on .reveal.d3 { transition-delay: 180ms; }
   .site-nav { display: flex; }
   .bottom-nav { display: none; }
   .site-main { padding-bottom: var(--space-8); }
-  /* 桌面态无底部导航：有 AI 气泡时（--corner-stack:84px）抬到其上方，无则保持 28px */
-  .back-to-top { bottom: var(--corner-stack, 28px); }
+  /* 桌面态无底部导航：有 AI 气泡时（--corner-stack:84px）抬到其上方，无则回落 --float-inset */
+  .back-to-top { bottom: var(--corner-stack, var(--float-inset, 24px)); }
   .footer-inner { grid-template-columns: repeat(2, 1fr); }
   .footer-brand { grid-column: 1 / -1; }
 }
