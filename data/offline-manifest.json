@@ -1,7 +1,7 @@
 {
   "version": "2026.11",
   "generatedBy": "scripts/build-offline-manifest.js",
-  "cacheName": "xuyiheng-tools-59172222d4",
+  "cacheName": "xuyiheng-tools-ad0034c084",
   "pages": [
     "/",
     "/index.html",
@@ -65,7 +65,8 @@
     "/random.html",
     "/vision.html",
     "/lotto.html",
-    "/assets/css/site-shell.DTQ3D8hXLC.css",
+    "/assets/css/editorial-grid.3rplYgU7wS.css",
+    "/assets/css/site-shell.FHMAi1NimP.css",
     "/assets/css/theme.min.PSyBi6_nK0.css",
     "/assets/css/tokens.min.4vnO1ciN_V.css",
     "/assets/css/ui-baseline.jeRegAWpk1.css",
