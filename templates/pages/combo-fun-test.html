@@ -129,7 +129,7 @@
               var a = parts($('lv-a').value), b = parts($('lv-b').value);
               var sa = sign(a.m, a.d), sb = sign(b.m, b.d);
               var score = FLOW[sa.element][sb.element] - (sa.name === sb.name ? -3 : 0);
-              var rating = score >= 88 ? '天作之合 ✨' : score >= 75 ? '相当合拍 😊' : score >= 65 ? '需要磨合 🤝' : '个性差异大 😅';
+              var rating = score >= 88 ? '天作之合' : score >= 75 ? '相当合拍' : score >= 65 ? '需要磨合' : '个性差异大';
               setResult(sa.name + ' ♥ ' + sb.name, '契合度 ' + score + '%',
                 '<b>' + score + '%</b><span>' + esc(rating) + '</span><span>' + sa.name + '（' + sa.element + '象）× ' + sb.name + '（' + sb.element + '象）</span>',
                 row('缘分评级', rating) + row('元素', sa.element + '象 与 ' + sb.element + '象') + row('生肖', zodiac(a.y) + ' 与 ' + zodiac(b.y)),

@@ -6,7 +6,7 @@
   <title>空气质量查询 - AQI指数与PM2.5实时查询</title>
   <meta name="description" content="按城市查询实时空气质量指数 AQI、等级、首要污染物及 PM2.5、PM10 等分项浓度，数据来自天行数据接口。">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="9752b1296d9ea7e1">
+  <meta name="xuyiheng-source-digest" content="12ee6ca501dff731">
   <meta name="keywords" content="空气质量,AQI查询,PM2.5,空气污染指数,空气质量指数,一珩成长笔记">
   <link rel="canonical" href="https://xuyiheng.com/tool/air-quality.html">
   <meta name="robots" content="index, follow">
@@ -33,12 +33,12 @@
   <link rel="manifest" href="/site.webmanifest">
   <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
 <script src="/assets/js/site-registry.DEMB5u5rzi.js" defer></script>
-    <link rel="stylesheet" href="/assets/css/tokens.min.h0LPLE_RBq.css">
-    <link rel="stylesheet" href="/assets/css/theme.min._9dG7F_7HQ.css">
+    <link rel="stylesheet" href="/assets/css/tokens.min.4vnO1ciN_V.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.08VYTrHEBi.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"空气质量查询 - AQI指数与PM2.5实时查询","url":"https://xuyiheng.com/tool/air-quality.html","description":"按城市查询实时空气质量指数 AQI、等级、首要污染物及 PM2.5、PM10 等分项浓度，数据来自天行数据接口。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xuyiheng.com/"},{"@type":"ListItem","position":2,"name":"空气质量查询","item":"https://xuyiheng.com/tool/air-quality.html"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"AQI 数值代表什么？","acceptedAnswer":{"@type":"Answer","text":"AQI 是综合多种污染物的无量纲指数：0~50 优、51~100 良、101~150 轻度污染，数值越高对健康影响越大。"}},{"@type":"Question","name":"小城市为什么查不到自己的监测点？","acceptedAnswer":{"@type":"Answer","text":"接口覆盖全国三百多个城市，较小地区通常返回其上级城市的监测数据，结果会标明实际监测地区。"}},{"@type":"Question","name":"数据多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"监测数据按站点实际频率刷新，结果中标注了数据时间；工具对查询结果做 30 分钟缓存。"}}]},{"@type":"Person","@id":"https://xuyiheng.com/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
-<link rel="stylesheet" href="/assets/css/site-shell.vrqO04Tvur.css" data-site-shell="css">
-<link rel="stylesheet" href="/assets/css/ui-baseline.48H1dcK_d2.css" data-ui-baseline="css">
+<link rel="stylesheet" href="/assets/css/site-shell.BhaFSiFh7I.css" data-site-shell="css">
+<link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
 <!-- SITE-SHELL:CSS:END -->
 </head>
 <body data-page="tool-air-quality" data-page-id="tool-air-quality">
@@ -216,13 +216,13 @@
 <!-- SITE-SHELL:FOOTER:END -->
     <script>window.AdSlotsConfig={site:"xuyiheng-tools",fallbackSrc:"/assets/js/ad-slots.json"};window.TrackerConfig={project:'xuyiheng-tools'};</script>
     <script src="/assets/js/tracker.min.6Vw4wT1y8h.js" defer></script>
-    <script src="/assets/js/slot-loader.brvQ-SnrH8.js" defer></script>
+    <script src="/assets/js/slot-loader.dOpE5NA8z3.js" defer></script>
     <script src="/assets/js/utils.min.Mt4tK_CGyu.js" defer></script>
     <script src="/assets/js/tool-core.min.rVGoIvbW5F.js" defer></script>
     <script src="/assets/js/http-api.min.o4BEWsjTre.js" defer></script>
     <script src="/assets/js/layout.min.oqBwG03Qtz.js" defer></script>
     <script src="/assets/js/core/result.min.iKzMR7wFAt.js" defer></script>
-    <script src="/assets/js/core/result-view.min.oH5PsVjom9.js" defer></script>
+    <script src="/assets/js/core/result-view.min.usyoABjs1d.js" defer></script>
     <script>window.__TOOL_POLICIES__={"aqi":{"id":"aqi","title":"环境空气质量指数（AQI）技术规定","standard":"HJ 633—2026","jurisdiction":"中国内地","publishedDate":"2026-02-14","effectiveDate":"2026-03-01","version":"2026.11","replaces":"HJ 633—2012","levels":[{"min":0,"max":50,"label":"优"},{"min":51,"max":100,"label":"良"},{"min":101,"max":150,"label":"轻度污染"},{"min":151,"max":200,"label":"中度污染"},{"min":201,"max":300,"label":"重度污染"},{"min":301,"max":null,"label":"严重污染"}],"rules":{"aqiZeroIsValid":true,"primaryPollutantWhenExcellent":"无","healthAdviceRequiresPollutantsAndSensitiveGroups":true},"sources":[{"title":"生态环境部：HJ 633—2026 发布信息","url":"https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260224_1144403.html"},{"title":"生态环境部：HJ 633—2026 标准页","url":"https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml"}],"limitations":["页面等级按 AQI 数值映射，不替代标准中的污染物浓度与健康建议判定","第三方接口的数据时间、监测地区与首要污染物以原始结果为准"]}};</script>
     <script src="/assets/js/tools/air-quality.min.5W0TajH48a.js" defer></script>
     <script src="/assets/js/pages/tool-air-quality.min.lSk7POElow.js" defer></script>
@@ -233,6 +233,6 @@
 <!-- SITE-SHELL:RUNTIME:START -->
 <script id="site-shell-config" type="application/json">{"version":"1.0.2","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"一珩成长笔记","tagline":"生活计算、成长记录与实用工具","brand":"#4338ca","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"明先生日常 · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"cs调色盘 · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"访客小站 · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"小满美图 · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"小满手记 · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"实测手记 · 585.ink","url":"https://585.ink/?src=hub"},{"label":"年表拾遗 · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"小满券仓 · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"cs调色盘","domain":"2002cs.com","tagline":"免费在线配色、取色与色彩工具","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"访客小站","domain":"fangkelianmeng.com","tagline":"纯静态、免登录的在线小工具集合","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"明先生日常","domain":"xuliming.com","tagline":"AI 建站教程与日常实操笔记","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools"};</script>
-<script src="/assets/js/site-shell.F2h_-KiTgB.js" data-site-shell="js" defer></script>
+<script src="/assets/js/site-shell.AFw5mhDSAa.js" data-site-shell="js" defer></script>
 <!-- SITE-SHELL:RUNTIME:END -->
 </body>
