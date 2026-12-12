@@ -1012,9 +1012,11 @@ body[data-page="home"] .header-search { display: none; }
 }
 .cat-bar a.cat-bar-all::before { content: none; }
 @media (max-width: 560px) {
-  .cat-bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 12px var(--space-3, 12px); gap: 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .cat-bar::-webkit-scrollbar { display: none; }
-  .cat-bar a { flex: 0 0 auto; }
+  /* 分类改为可换行栅格：原先单行横向滚动会把后半段入口完全藏掉，用户看不到还有哪些分类。 */
+  .cat-bar { flex-wrap: wrap; justify-content: flex-start; overflow: visible; padding: 12px var(--space-3, 12px); gap: 8px; }
+  .cat-bar a { flex: 1 1 auto; justify-content: center; padding: 8px 12px; font-size: 13px; }
+  .home-hero .hero-search { width: 100%; }
+  .home-hero .hero-search input { width: 100%; }
 }
 
 /* ---------- 工具页：居中收束，工具为主角 ---------- */

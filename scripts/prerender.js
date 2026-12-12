@@ -367,7 +367,7 @@ function buildHomeContent(site) {
     '          <p class="hero-sub">' + P.escapeHtml(site.description) + '</p>',
     '          <form class="hero-search" action="/search.html" method="get" role="search">',
     '            ' + SEARCH_ICON,
-    '            <input type="search" name="q" placeholder="搜索：个税、房贷、万年历、BMI…" aria-label="搜索工具" autocomplete="off">',
+    '            <input type="search" name="q" placeholder="搜索工具" aria-label="搜索工具" autocomplete="off">',
     '            <button class="btn btn-primary" type="submit">搜索</button>',
     '          </form>',
     '        </section>',
