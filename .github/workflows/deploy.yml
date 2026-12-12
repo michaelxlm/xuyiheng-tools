@@ -133,8 +133,12 @@ jobs:
           scp -i "$KEY" -o StrictHostKeyChecking=accept-new \
             "$TOP/packages/static-build-kit/src/remote-prune-assets.sh" \
             root@39.107.225.222:/tmp/remote-prune-assets.sh
+          # 指纹每次构建都会换槽位哈希，探活路径必须从本次 HTML 的实际引用派生；
+          # 写死旧 hash 会在下一轮 prune 后把仍被页面引用的资源当成 404，误判部署失败。
+          KEEP_JS=$(grep -rhoE 'slot-loader\.[A-Za-z0-9_-]+\.js' --include='*.html' . | sort -u | head -n 1)
+          if [ -z "$KEEP_JS" ]; then echo "::error::找不到本次构建引用的 slot-loader 指纹文件"; exit 1; fi
           ssh -i "$KEY" -o StrictHostKeyChecking=accept-new root@39.107.225.222 \
-            'PRUNE_ROOT=/www/wwwroot/uni-web PRUNE_DIRS="assets ." PRUNE_HOST=xuyiheng.com PRUNE_KEEP_CHECK=/assets/js/slot-loader.brvQ-SnrH8.js PRUNE_REMOVE_DIRS="tests templates scripts deploy" PRUNE_REMOVE_FILES="assets/js/slot-loader.js assets/css/theme.css data/pages.json" bash /tmp/remote-prune-assets.sh'
+            "PRUNE_ROOT=/www/wwwroot/uni-web PRUNE_DIRS='assets .' PRUNE_HOST=xuyiheng.com PRUNE_KEEP_CHECK=/assets/js/$KEEP_JS PRUNE_REMOVE_DIRS='tests templates scripts deploy' PRUNE_REMOVE_FILES='assets/js/slot-loader.js assets/css/theme.css data/pages.json' bash /tmp/remote-prune-assets.sh"
       - name: Apply nginx 403 hardening (fail-safe)
         continue-on-error: true
         shell: bash
