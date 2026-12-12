@@ -18,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
+const { counts: toolCounts } = require('./tool-count');
 
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -45,8 +46,9 @@ function run() {
     routes.filter((r) => r.type === 'tool' && r.indexable !== false).map(urlOf)
   );
   const toolUrls = new Set([...pageUrls].filter((url) => url !== '/combo/index.html'));
-  if (pageUrls.size !== 46 || toolUrls.size !== 45) {
-    errors.push('工具口径应为 45 个独立工具 + 1 个 combo/index 汇总页，实际为 ' + toolUrls.size + ' + ' + (pageUrls.size - toolUrls.size));
+  const expected = toolCounts(); // 源自 data/tool-registry.json
+  if (pageUrls.size !== expected.pages || toolUrls.size !== expected.tools) {
+    errors.push('工具口径应为 ' + expected.tools + ' 个独立工具 + 1 个 combo/index 汇总页，实际为 ' + toolUrls.size + ' + ' + (pageUrls.size - toolUrls.size));
   }
 
   pageUrls.forEach((u) => { if (!nav.has(u)) errors.push('工具或汇总页未在任何侧栏分类列出（pages.json 已收录但 UI 不可见）: ' + u); });

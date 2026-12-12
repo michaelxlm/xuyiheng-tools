@@ -13,7 +13,7 @@ tags: [xuyiheng-tools, 静态站]
 
 ## 定位
 
-- 35 个在线工具：计算器 / 日历工具 / 场景组合 / 其他工具（个税、房贷、单位换算、万年历老黄历、买房买车攻略、概率、随机数、视力测试等）。
+- 45 个在线工具 + 1 个场景组合总览（计数单一源为 `data/tool-registry.json`，由 `scripts/tool-count.js` 派生）：计算器 / 日历工具 / 场景组合 / 其他工具（个税、房贷、单位换算、万年历老黄历、买房买车攻略、概率、随机数、视力测试等）。
 - 构建期预渲染为完整 HTML，运行时不依赖任何框架；页面脚本为原生 JS。
 - 复用旧 `main-tool` 的同域与广告分片键（`ad_site_key` = `main-tool`，广告/券位分片键不改，改了会取不到分片）；埋点自 WO-219 起改用本站独立代号 `tracker_project` = `xuyiheng-tools`（旧代号 `main-tool` 与 uni-app 小程序共用，性能腿无法把本站 cwv 归因），中台 `seoPerfAudit.PROJECT_SITE_MAP` 已登记本代号。sourceGuard 按域名匹配，与埋点代号无关。
 

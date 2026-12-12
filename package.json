@@ -15,14 +15,15 @@
     "registry": "node scripts/generate-tool-registry.js",
     "offline": "node scripts/build-offline-manifest.js",
     "test": "node --test tests/unit/*.test.js && npm run check",
-    "check": "node scripts/check-encoding.js && node scripts/check-tool-registry.js && node scripts/check-build-artifacts.js && node scripts/check-error-pages.js && node scripts/check-robots.js && node scripts/check-tools-sync.js && node scripts/check-links.js && node scripts/check-wcag.js",
+    "check": "node scripts/check-encoding.js && node scripts/tool-count.js --check && node scripts/check-tool-registry.js && node scripts/check-build-artifacts.js && node scripts/check-error-pages.js && node scripts/check-robots.js && node scripts/check-tools-sync.js && node scripts/check-links.js && node scripts/check-wcag.js",
     "check:encoding": "node scripts/check-encoding.js",
     "check:errors": "node scripts/check-error-pages.js",
     "check:robots": "node scripts/check-robots.js",
     "check:wcag": "node scripts/check-wcag.js",
     "check:registry": "node scripts/check-tool-registry.js",
     "check:artifacts": "node scripts/check-build-artifacts.js",
-    "deploy": "npm run build && npm run check"
+    "deploy": "npm run build && npm run check",
+    "check:tool-count": "node scripts/tool-count.js --check"
   },
   "engines": {
     "node": ">=18"

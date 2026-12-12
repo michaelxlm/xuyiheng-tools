@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
+const { counts: toolCounts } = require('./tool-count');
 
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -51,12 +52,12 @@ function run(options) {
     if (typeof tool.offlineEligible !== 'boolean') errors.push(tool.id + ' 缺少注册属性：offlineEligible（布尔）');
     if (!Array.isArray(tool.sensitiveFields) || !Array.isArray(tool.analyticsAllowlist)) errors.push(tool.id + ' 的敏感字段或事件白名单不是数组');
   }
-  if ((registry.tools || []).length !== 45) errors.push('独立工具注册数必须为 45（不含 combo/index 汇总页）');
+  if ((registry.tools || []).length !== toolCounts().tools) errors.push('独立工具注册数必须与 tool-registry.json 派生值一致（不含 combo/index 汇总页）');
   if (errors.length) {
     console.error('[check-tool-registry] 失败：\n  ' + errors.join('\n  '));
     process.exitCode = 1;
   } else {
-    console.log('[check-tool-registry] 通过（' + phase + '）：45 个独立工具，模板、入口、模块与政策快照完整');
+    console.log('[check-tool-registry] 通过（' + phase + '）：' + toolCounts().tools + ' 个独立工具，模板、入口、模块与政策快照完整');
   }
   return errors;
 }

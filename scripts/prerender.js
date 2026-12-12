@@ -20,6 +20,7 @@ const path = require('path');
 const crypto = require('crypto');
 const P = require('./shared-partials');
 const I = require('./icons');
+const { counts: toolCounts } = require('./tool-count');
 
 const ROOT = path.resolve(__dirname, '..');
 const TPL_DIR = path.join(ROOT, 'templates', 'pages');
@@ -332,7 +333,7 @@ function buildQuickTools(site) {
   return [
     '        <section class="home-section home-quick" id="all-tools">',
     '          <h2 class="section-title"><span class="dot" aria-hidden="true"></span>全部工具 · 一屏速览<span class="count">' + total + '</span></h2>',
-    '          <p class="section-sub">按类别列出全部 ' + total + ' 个工具，点名称直接打开；下方是带说明的卡片视图。</p>',
+    '          <p class="section-sub">按类别列出全部工具（' + toolCounts().tools + ' 个独立工具 + 1 个场景组合总览），点名称直接打开；下方是带说明的卡片视图。</p>',
     '          <div class="quick-grid">',
     groups,
     '          </div>',
@@ -360,7 +361,8 @@ function buildHomeContent(site) {
   const cats = site.sidebar_categories || [];
   const flat = {};
   cats.forEach((cat) => (cat.items || []).forEach((it) => { flat[it.url] = { label: it.label, cat: cat.label, icon: it.icon }; }));
-  const total = Object.keys(flat).length;
+  // WO-454：hero 工具数由 tool-registry.json 派生（45 独立工具），不再数侧栏条目（含 combo 汇总页=46）。
+  const total = toolCounts().tools;
 
   const hero = [
     '        <section class="home-hero">',
