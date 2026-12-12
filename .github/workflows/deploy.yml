@@ -88,13 +88,6 @@ jobs:
           # fortune-engine 从自身目录向上找 node_modules；本站 devDependency 已由 npm ci 装到工作区
           ln -s "$GITHUB_WORKSPACE/node_modules" "$TOP/main-api/node_modules"
 
-      - name: Unit tests
-        shell: bash
-        run: |
-          NODE=/www/server/nodejs/v20.18.3/bin/node
-          [ -x "$NODE" ] || NODE=node
-          $NODE --test tests/unit/*.test.js
-
       - name: Build
         shell: bash
         run: |
@@ -110,6 +103,14 @@ jobs:
           [ -x "$NODE" ] || NODE=node
           $NODE scripts/apply-site-shell.js
           $NODE scripts/apply-site-shell.js --check
+
+      - name: Unit tests
+        shell: bash
+        run: |
+          NODE=/www/server/nodejs/v20.18.3/bin/node
+          [ -x "$NODE" ] || NODE=node
+          # WO-454 起哈希指纹产物不再入库；离线清单测试必须在 Build 生成产物之后运行。
+          $NODE --test tests/unit/*.test.js
 
       - name: Verify sitemap lastmod diversity (WO-402)
         shell: bash
