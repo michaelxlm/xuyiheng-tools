@@ -94,10 +94,8 @@ function buildJsonLd(site, route) {
     const toolEntries = [];
     (site.sidebar_categories || []).forEach((cat) => {
       (cat.items || []).forEach((it) => {
-        const r = routesIndex()[it.url] || {};
-        const entry = { '@type': 'ListItem', position: toolEntries.length + 1, name: it.label, url: origin + it.url };
-        if (r.description) entry.description = r.description;
-        toolEntries.push(entry);
+        // WO-370：ItemList 只保留 position/name/url，描述由可见卡片与 site-registry.js 承载，避免首页内联重复膨胀。
+        toolEntries.push({ '@type': 'ListItem', position: toolEntries.length + 1, name: it.label, url: origin + it.url });
       });
     });
     if (toolEntries.length) {
@@ -343,13 +341,11 @@ function buildQuickTools(site) {
 
 /* 无 JS 兜底：color-tool 同款 <noscript> 全量工具清单，侧栏单源派生 */
 function buildNoscriptToolList(site) {
-  const idx = routesIndex();
   const lines = ['  <noscript>', '    <div class="noscript-tools">', '      <h2>全部工具</h2>', '      <ul>'];
   (site.sidebar_categories || []).forEach((cat) => {
     (cat.items || []).forEach((it) => {
-      const r = idx[it.url] || {};
-      lines.push('        <li><a href="' + P.escapeHtml(it.url) + '">' + P.escapeHtml(it.label) + '</a>' +
-        (r.description ? ' - ' + P.escapeHtml(String(r.description).slice(0, 60)) : '') + '</li>');
+      // WO-370：noscript 兜底只留工具名与链接，描述见可见卡片与 site-registry.js，避免重复正文。
+      lines.push('        <li><a href="' + P.escapeHtml(it.url) + '">' + P.escapeHtml(it.label) + '</a></li>');
     });
   });
   lines.push('      </ul>', '      <p>以上工具全部在浏览器本地运行，无需注册登录。启用 JavaScript 可使用搜索与分类定位。</p>', '    </div>', '  </noscript>');
