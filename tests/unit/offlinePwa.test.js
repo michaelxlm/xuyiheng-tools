@@ -71,6 +71,8 @@ test('离线清单只含站点入口、可离线工具页与其引用的版本�
   const manifestAsset = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/manifest.json'), 'utf8'));
   assert.ok(manifest.urls.includes(manifestAsset['/assets/js/sw-register.min.js']));
   assert.ok(!manifest.urls.some((url) => url.includes('?v=')), 'WO-358：离线资源不得使用查询串版本');
+  assert.ok(!manifest.urls.some((url) => url.indexOf('/assets/js/domain-sale.js') === 0),
+    '域名售卖配置需实时生效，不应进入离线缓存');
 });
 
 test('缓存名由清单内容决定且可复现（无时间戳，重建逐字节一致）', () => {

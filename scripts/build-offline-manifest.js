@@ -37,6 +37,8 @@ const ENTRY_PAGES = [ '/', '/index.html' ];
    要么内容随时变化，要么本就不该被离线副本暴露。 */
 const ASSET_PREFIX = '/assets/';
 const EXTRA_ALLOW = [ '/site.webmanifest' ];
+// 域名售卖脚本按后台开关实时渲染按钮/卡片，不能被 Service Worker cache-first 钉住旧配置。
+const NO_CACHE = new Set([ '/assets/js/domain-sale.js' ]);
 
 const REF_RE = /(?:src|href)="(\/[^"]*)"/g;
 
@@ -72,6 +74,7 @@ function assetsOfPage(html) {
   while ((match = REF_RE.exec(html))) {
     const ref = match[1];
     if (ref.indexOf('//') === 0) continue; // 协议相对外链
+    if (NO_CACHE.has(pathnameOf(ref))) continue;
     if (ref.indexOf(ASSET_PREFIX) === 0 || EXTRA_ALLOW.indexOf(pathnameOf(ref)) !== -1) found.push(ref);
   }
   return found;
