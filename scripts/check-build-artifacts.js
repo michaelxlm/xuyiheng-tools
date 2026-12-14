@@ -18,6 +18,10 @@ const SHELL_URLS = [
   '/assets/js/site-shell.js',
 ];
 
+// 域名售卖脚本由 apply-site-shell 在指纹步骤之后注入，按设计保留裸路径引用。
+// 与 SHELL_URLS 直连资源同样对待：允许裸引用，但仍要求文件真实存在。
+const DIRECT_URLS = new Set(['/assets/js/domain-sale.js']);
+
 function run() {
   const errors = [];
   const expectedManifestUrls = new Set();
@@ -111,7 +115,7 @@ function run() {
         const parsed = new URL(ref, 'https://local.invalid');
         if (parsed.search) {
           errors.push('HTML 资源引用禁止查询串版本（WO-358）：' + output + ' → ' + ref);
-        } else if (manifest[parsed.pathname]) {
+        } else if (manifest[parsed.pathname] && !DIRECT_URLS.has(parsed.pathname)) {
           errors.push('HTML 已登记资源仍使用裸文件名：' + output + ' → ' + ref);
         } else {
           const source = hashedUrls.get(parsed.pathname);
