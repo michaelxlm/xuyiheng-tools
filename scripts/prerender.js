@@ -118,7 +118,7 @@ function buildJsonLd(site, route) {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Any',
       inLanguage: 'zh-CN',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+      isAccessibleForFree: true,
     });
   } else {
     graph.push({
