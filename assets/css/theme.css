@@ -1174,6 +1174,15 @@ main[data-wb] .site-main { background: var(--wb-page); }
 .wb-section-title h2 { font-size: 16px; font-weight: 700; margin: 0; }
 .wb-section-title a { font-size: 12px; color: var(--wb-accent); text-decoration: none; }
 
+/* ---------- 首页：hero 收紧为工具台页眉，让工作台进入首屏 ---------- */
+main[data-wb="home"] .home-hero { padding: 20px 0 8px; text-align: left; }
+main[data-wb="home"] .home-hero .hero-badge { display: none; }
+main[data-wb="home"] .home-hero h1 { font-size: 26px; margin-bottom: 6px; text-align: left; }
+main[data-wb="home"] .home-hero .hero-sub { font-size: 13px; line-height: 1.6; max-width: 70ch; }
+main[data-wb="home"] .home-hero .hero-search { margin-top: 14px; width: min(520px, 100%); }
+main[data-wb="home"] .cat-bar { margin-top: 14px; }
+main[data-wb="home"] .wb-workbench { margin-top: 16px; }
+
 /* ---------- 工具内页双栏：标准结构页 form 左 / result+info 右 ---------- */
 [data-wb-split="1"] .main-inner {
   display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
