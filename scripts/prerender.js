@@ -352,6 +352,109 @@ function buildNoscriptToolList(site) {
   return lines.join('\n');
 }
 
+/* WORKBENCH-2026 · 首页工具台
+   默认放随机数工具（真实点击最高）：表单 DOM id 与 templates/pages/random.html 完全一致，
+   直接复用 pages/random.js + tools/random.js，计算逻辑零改动。切换工具下拉跳到对应工具页，
+   不在首页重复实现其余工具脚本。侧栏只用真实数据，不编造公告。 */
+function buildHomeWorkbench(site) {
+  const idx = routesIndex();
+  const switchUrls = ['/random.html', '/calculator/tax.html', '/calendar.html',
+    '/calculator/body-fat.html', '/combo/buy-house.html'];
+  const switchLinks = switchUrls.filter((u) => idx[u]).map((u) =>
+    '            <a href="' + P.escapeHtml(u) + '">' + P.escapeHtml(idx[u].title || u) + '</a>'
+  ).join('\n');
+
+  const workbench = [
+    '        <section class="wb-workbench" aria-label="随机数工具台">',
+    '          <div class="wb-panel">',
+    '            <div class="wb-panel-head">',
+    '              <div><h2>随机数生成器</h2><span class="wb-sub">浏览器本地生成，不上传输入</span></div>',
+    '              <details class="wb-switch"><summary>切换工具</summary>',
+    '                <div class="wb-switch-panel">',
+    switchLinks,
+    '                </div>',
+    '              </details>',
+    '            </div>',
+    '            <form class="card" id="rndForm">',
+    '              <div class="field-grid">',
+    '                <div class="form-group"><label class="form-label" for="rnd-min">最小值</label><div class="input-with-unit"><input class="form-input" id="rnd-min" type="number" inputmode="numeric" step="1" value="1" required></div></div>',
+    '                <div class="form-group"><label class="form-label" for="rnd-max">最大值</label><div class="input-with-unit"><input class="form-input" id="rnd-max" type="number" inputmode="numeric" step="1" value="100" required></div></div>',
+    '                <div class="form-group"><label class="form-label" for="rnd-count">生成个数</label><div class="input-with-unit"><input class="form-input" id="rnd-count" type="number" inputmode="numeric" min="1" max="1000" step="1" value="1" required><span class="unit-tag">个</span></div></div>',
+    '              </div>',
+    '              <div class="form-row">',
+    '                <div class="form-group"><label class="form-label" for="rnd-type">数值类型</label><select class="form-select" id="rnd-type"><option value="int">整数</option><option value="float">小数（2 位）</option></select></div>',
+    '                <div class="form-group"><label class="form-label" for="rnd-unique">重复设置</label><select class="form-select" id="rnd-unique"><option value="allow">允许重复</option><option value="norep">整数不重复</option></select></div>',
+    '              </div>',
+    '              <p id="rnd-error" class="form-error" role="alert" hidden></p>',
+    '              <div class="btn-row"><button class="btn btn-primary" type="submit" data-track="calc_click" data-track-props=\'{"tool":"random"}\'>生成随机数</button></div>',
+    '            </form>',
+    '          </div>',
+    '          <div class="wb-panel wb-preview">',
+    '            <div class="wb-preview-label">结果预览</div>',
+    '            <div class="wb-preview-empty">',
+    '              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM19 19h2v2h-2z"></path></svg>',
+    '              <span>设置参数后点击生成，结果将在这里显示</span>',
+    '            </div>',
+    '            <div class="result-box" id="rnd-result" hidden aria-live="polite">',
+    '              <div class="result-row"><div><div class="result-label">生成结果</div><div class="result-value" id="rnd-out" style="font-size:var(--text-xl);word-break:break-all">--</div></div></div>',
+    '              <dl class="result-detail" id="rnd-detail"></dl>',
+    '              <div id="rnd-explain" class="mt-4"></div>',
+    '              <div class="btn-row"><button class="btn btn-secondary" type="button" id="rnd-copy">复制结果</button></div>',
+    '            </div>',
+    '          </div>',
+    '        </section>',
+  ].join('\n');
+
+  // 应用方案：场景组合单源派生（图标网格，打开即用）
+  const comboCat = (site.sidebar_categories || []).find((c) => c.label === '场景组合');
+  const apps = comboCat ? (comboCat.items || []).map((item) => {
+    const r = idx[item.url] || {};
+    return '          <a class="wb-app" href="' + P.escapeHtml(item.url) + '">' +
+      '<span class="wb-app-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-' + (item.icon || 'tool') + '"></use></svg></span>' +
+      '<span class="wb-app-name">' + P.escapeHtml(item.label) + '</span>' +
+      '<span class="wb-app-desc">' + P.escapeHtml((r.description || '').slice(0, 34)) + '</span></a>';
+  }).join('\n') : '';
+
+  // 侧栏：常用工具取真实点击数据（无数据时回退到热门硬编码），不编造更新公告
+  const pop = featuredPopularity();
+  let common = [];
+  if (pop) {
+    common = Object.keys(pop).filter((u) => idx[u]).sort((a, b) => pop[b] - pop[a]).slice(0, 4);
+  }
+  if (!common.length) common = FEATURED.filter((u) => idx[u]).slice(0, 4);
+  const commonHtml = common.map((u) =>
+    '            <li><a href="' + P.escapeHtml(u) + '">' + P.escapeHtml(idx[u].title || u) + '</a></li>'
+  ).join('\n');
+
+  const lower = [
+    '        <section class="wb-lower" aria-label="应用方案与常用工具">',
+    '          <div class="wb-apps">',
+    '            <div class="wb-section-title"><h2>应用方案</h2><a href="/tools.html">查看全部工具 →</a></div>',
+    '            <div class="wb-appgrid">',
+    apps,
+    '            </div>',
+    '          </div>',
+    '          <aside class="wb-aside">',
+    '            <div class="wb-mini-card">',
+    '              <h3>使用提示</h3>',
+    '              <ul>',
+    '                <li><a href="/about.html">全部工具本地运行<small>输入不上传服务器，打开即用</small></a></li>',
+    '                <li><a href="/privacy.html">隐私说明<small>无注册登录，结果仅存本地</small></a></li>',
+    '              </ul>',
+    '            </div>',
+    '            <div class="wb-mini-card">',
+    '              <h3>大家常用</h3>',
+    '              <ul>',
+    commonHtml,
+    '              </ul>',
+    '            </div>',
+    '          </aside>',
+    '        </section>',
+  ].join('\n');
+
+  return workbench + '\n' + lower;
+}
+
 function buildHomeContent(site) {
   const idx = routesIndex();
   const cats = site.sidebar_categories || [];
@@ -447,7 +550,10 @@ function buildHomeContent(site) {
   }).join('\n');
 
   const quick = buildQuickTools(site);
-  return hero + '\n' + quick + '\n' + recent + '\n' + scenario + '\n' + featured + '\n' + sections;
+  // WORKBENCH-2026：工具台为首页主角，紧随 hero + 分类 tab；原目录内容保留在后，
+  // 保证 noscript 全量清单、分类锚点（#cat-xxx）与卡片视图的 SEO 结构不受影响。
+  const workbench = buildHomeWorkbench(site);
+  return hero + '\n' + workbench + '\n' + quick + '\n' + recent + '\n' + scenario + '\n' + featured + '\n' + sections;
 }
 
 /* ---------------------------- 工具注册表（供前端动态拼卡片） ----------------------------
@@ -540,6 +646,7 @@ function renderRoute(site, route, ctx) {
     cssLinks.push('    <link rel="stylesheet" href="' + assetUrl('assets/css/pages/' + slug + '.min.css', manifest) + '">');
   }
   const isFortune = String(route.path || '').indexOf('fortune/') === 0;
+  const isHome = route.path === 'index';
   if (isFortune) {
     cssLinks.push('    <link rel="stylesheet" href="' + assetUrl('assets/css/fortune.min.css', manifest) + '">');
   }
@@ -582,6 +689,14 @@ function renderRoute(site, route, ctx) {
   }
   if (hasPageAsset('js', slug, 'js')) {
     scriptTags.push('    <script src="' + assetUrl('assets/js/pages/' + slug + '.min.js', manifest) + '" defer></script>');
+  }
+  // WORKBENCH-2026：首页工具台复用随机数工具的完整脚本链（计算逻辑零改动）。
+  // 顺序：result 契约 → result-view 渲染 → tools/random 计算 → pages/random 控制器。
+  if (isHome) {
+    scriptTags.push('    <script src="' + assetUrl('assets/js/core/result.min.js', manifest) + '" defer></script>');
+    scriptTags.push('    <script src="' + assetUrl('assets/js/core/result-view.min.js', manifest) + '" defer></script>');
+    scriptTags.push('    <script src="' + assetUrl('assets/js/tools/random.min.js', manifest) + '" defer></script>');
+    scriptTags.push('    <script src="' + assetUrl('assets/js/pages/random.min.js', manifest) + '" defer></script>');
   }
   // WO-133 工具站留存钩子：分享链接（输入→#s=）+ 首页最近使用；置于页面脚本之后，
   // 使 restoreState 派发的事件能被已绑定的页面监听器接住（敏感页内部自行豁免）。
@@ -651,12 +766,23 @@ function renderRoute(site, route, ctx) {
   const catBarNav = route.path === 'index' ? '' : P.renderCatBar(site, { absolute: true });
   const noScriptTools = route.path === 'index' ? buildNoscriptToolList(site) : '';
 
+  // WORKBENCH-2026：首页与工具页打工作台标记，列表页保持原样。
+  // 工具页仅在「标准 form + result-box」结构时启用双栏，特殊结构保留单栏避免破损。
+  let wbAttr = '';
+  if (isHome) {
+    wbAttr = ' data-wb="home"';
+  } else if (tool) {
+    const hasForm = content.indexOf('<form class="card"') >= 0;
+    const hasResult = content.indexOf('class="result-box"') >= 0;
+    wbAttr = ' data-wb="tool"' + (hasForm && hasResult ? ' data-wb-split="1"' : '');
+  }
+
   const body = [
     '<body data-page="' + P.escapeHtml(slug) + '" data-page-id="' + P.escapeHtml(slug) + '">',
     '<a class="skip-link" href="#main">跳至内容</a>',
     header,
     '<div class="site-body">',
-    '  <main class="site-main' + (route.path === 'index' ? '' : ' site-main--flat') + '" id="main">',
+    '  <main class="site-main' + (route.path === 'index' ? '' : ' site-main--flat') + '" id="main"' + wbAttr + '>',
     '    <div class="main-inner">',
     (catBarNav ? catBarNav + '\n' : '') + content +
       (noScriptTools ? '\n' + noScriptTools : '') +

@@ -16,7 +16,7 @@
 .ft-pillar { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 16px var(--space-2, 8px); text-align: center; background: var(--color-surface); }
 .ft-pillar.is-day { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
 .ft-label { font-size: var(--text-xs); color: var(--color-muted); letter-spacing: .08em; }
-.ft-gz { font-size: 30px; font-weight: 750; line-height: 1.4; letter-spacing: .12em; }
+.ft-gz { font-size: 30px; font-weight: var(--weight-bold, 700); line-height: 1.4; letter-spacing: .12em; }
 .ft-gz span { display: inline-block; min-width: 1.2em; }
 .ft-gz .s { color: var(--cat-fortune-ink); }
 .ft-sub { font-size: var(--text-xs); color: var(--color-muted); line-height: 1.7; word-break: break-all; }
@@ -83,7 +83,7 @@
 .ft-tarot-card { min-height: 200px; padding: var(--space-4, 16px) var(--space-3, 12px); border: 1px solid var(--color-border); border-radius: var(--radius); background: linear-gradient(160deg, var(--color-surface), var(--cat-fortune-bg)); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2, 8px); }
 .ft-tarot-card.is-reversed { border-style: dashed; background: linear-gradient(160deg, var(--color-surface-2), var(--color-primary-soft)); }
 .ft-tarot-num { font-size: var(--text-xs); letter-spacing: .16em; color: var(--color-muted); }
-.ft-tarot-name { font-size: var(--text-xl); font-weight: 750; }
+.ft-tarot-name { font-size: var(--text-xl); font-weight: var(--weight-bold, 700); }
 .ft-tarot-pos { font-size: var(--text-xs); color: var(--color-muted); }
 .ft-tarot-orient { align-self: center; padding: 2px 12px; border-radius: var(--radius-pill); background: var(--color-primary-soft); color: var(--color-primary-ink); font-size: var(--text-xs); }
 .ft-tarot-meaning { font-size: var(--text-sm); color: var(--color-text); line-height: 1.7; }

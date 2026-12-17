@@ -137,7 +137,7 @@ html {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: var(--leading-body, 1.75);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 18px);
   -webkit-text-size-adjust: 100%;
@@ -504,7 +504,7 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 
 /* 热门 / 徽标 */
 .tool-badge {
-  display: inline-block; margin-left: 6px; font-size: 0.68rem; font-weight: var(--weight-bold, 700);
+  display: inline-block; margin-left: 6px; font-size: 0.75rem; font-weight: var(--weight-bold, 700);
   color: var(--color-accent); background: var(--color-accent-soft);
   border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
   padding: 0 7px; border-radius: var(--radius-pill); vertical-align: middle;
@@ -1039,3 +1039,164 @@ body[data-page="home"] .header-search { display: none; }
 .tool-card:hover, .tool-card:focus-within { box-shadow: var(--shadow-hover); border-color: var(--primary); }
 .btn-primary { box-shadow: 0 8px 22px -12px var(--primary); }
 @media (max-width: 600px) { .home-hero { padding-top: var(--space-6, 32px); padding-bottom: 20px; } .home-section { padding-top: var(--space-6, 32px); padding-bottom: var(--space-6, 32px); } }
+
+/* ==========================================================================
+   WORKBENCH-2026 · 草料式工具工作台视觉层
+   仅追加，作用域 [data-wb]；断点 980/720/420；暗色走 html[data-theme]。
+   不改共享 tokens.css / site-shell.css，不改任何计算脚本与 DOM id。
+   ========================================================================== */
+:root {
+  --wb-page: #f5f7fa;
+  --wb-card: #ffffff;
+  --wb-line: #e6e9f0;
+  --wb-ink: var(--color-text);
+  --wb-muted: #8a94a6;
+  --wb-accent: var(--color-primary);
+}
+[data-theme="dark"] {
+  --wb-page: #0d1320;
+  --wb-card: var(--color-surface);
+  --wb-line: var(--color-border);
+  --wb-muted: #7f8da3;
+}
+
+/* 页面底色：浅灰承托白卡（仅工作台页，列表页不受影响） */
+main[data-wb] { background: var(--wb-page); }
+main[data-wb] .site-main { background: var(--wb-page); }
+[data-wb] .card,
+[data-wb] .result-box,
+[data-wb] .wb-panel,
+[data-wb] .wb-mini-card {
+  background: var(--wb-card);
+  border: 1px solid var(--wb-line);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+/* ---------- 顶栏第二行：分类 tab 观感（结构不变，仅换外观） ---------- */
+[data-wb] .cat-bar {
+  display: flex; flex-wrap: nowrap; gap: 2px;
+  background: var(--wb-card); border: 1px solid var(--wb-line);
+  border-radius: 10px; padding: 4px; overflow-x: auto;
+}
+[data-wb] .cat-bar a {
+  position: relative; flex: 0 0 auto; justify-content: center;
+  padding: 9px 16px; font-size: 13px; color: var(--wb-muted);
+  border-radius: 7px; background: transparent;
+}
+[data-wb] .cat-bar a::before { display: none; }
+[data-wb] .cat-bar a:hover { color: var(--wb-ink); background: var(--wb-page); }
+[data-wb] .cat-bar a.active,
+[data-wb] .cat-bar a[aria-current="page"] {
+  color: var(--wb-accent); background: var(--color-primary-soft, var(--wb-page)); font-weight: 600;
+}
+[data-wb] .cat-bar a.cat-bar-all { margin-left: auto; color: var(--wb-accent); }
+
+/* ---------- 首页：工作台主体 ---------- */
+.wb-workbench {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px; align-items: stretch; margin-top: var(--space-5, 20px);
+}
+.wb-panel { border-radius: 12px; padding: 22px 24px; }
+.wb-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+}
+.wb-panel-head h2 { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: 0; }
+.wb-panel-head .wb-sub { color: var(--wb-muted); font-size: 12px; }
+.wb-switch { position: relative; }
+.wb-switch > summary {
+  list-style: none; cursor: pointer; font-size: 12px; color: var(--wb-muted);
+  padding: 6px 12px; border: 1px solid var(--wb-line); border-radius: 7px;
+}
+.wb-switch > summary::-webkit-details-marker { display: none; }
+.wb-switch > summary::after { content: " ▾"; }
+.wb-switch-panel {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 20;
+  min-width: 190px; padding: 6px; background: var(--wb-card);
+  border: 1px solid var(--wb-line); border-radius: 10px;
+  box-shadow: var(--shadow-pop, 0 12px 32px rgba(0,0,0,.18));
+}
+.wb-switch-panel a {
+  display: block; padding: 8px 10px; font-size: 13px; color: var(--wb-ink);
+  border-radius: 6px; text-decoration: none;
+}
+.wb-switch-panel a:hover { background: var(--wb-page); color: var(--wb-accent); text-decoration: none; }
+
+/* 左侧表单紧凑化：工作台里去掉大留白 */
+.wb-panel form.card { border: 0; box-shadow: none; padding: 0; margin: 0; background: transparent; }
+.wb-panel .field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wb-panel .btn-row { margin-top: 8px; }
+
+/* 右侧结果预览：初始占位点阵，计算后由 result-box 顶替 */
+.wb-preview {
+  position: relative; border-radius: 12px; padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 14px; min-height: 320px;
+}
+.wb-preview-label { font-size: 13px; font-weight: 600; color: var(--wb-muted); }
+.wb-preview-empty {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; min-height: 200px; border-radius: 10px;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--wb-ink) 10%, transparent) 1px, transparent 0);
+  background-size: 14px 14px;
+  color: var(--wb-muted); font-size: 13px; text-align: center;
+}
+.wb-preview-empty svg { width: 56px; height: 56px; opacity: .35; }
+.wb-preview:has(.result-box:not([hidden])) .wb-preview-empty { display: none; }
+.wb-preview .result-box { margin: 0; border: 0; box-shadow: none; padding: 0; background: transparent; }
+
+/* ---------- 首页下半：应用方案网格 + 侧栏小卡 ---------- */
+.wb-lower {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 18px; margin-top: 18px;
+}
+.wb-appgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.wb-app {
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit;
+  background: var(--wb-card); border: 1px solid var(--wb-line); border-radius: 10px;
+  padding: 16px; transition: border-color var(--dur-base), box-shadow var(--dur-base);
+}
+.wb-app:hover { border-color: var(--wb-accent); box-shadow: var(--shadow-hover); text-decoration: none; }
+.wb-app-ico {
+  width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; background: var(--color-primary-soft, var(--wb-page)); color: var(--wb-accent);
+}
+.wb-app-ico .ico { width: 20px; height: 20px; }
+.wb-app-name { font-size: 14px; font-weight: 600; }
+.wb-app-desc { font-size: 12px; color: var(--wb-muted); line-height: 1.5; }
+.wb-aside { display: flex; flex-direction: column; gap: 18px; }
+.wb-mini-card { border-radius: 12px; padding: 16px 18px; }
+.wb-mini-card h3 { font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.wb-mini-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.wb-mini-card li a { font-size: 13px; color: var(--wb-ink); text-decoration: none; display: block; }
+.wb-mini-card li a:hover { color: var(--wb-accent); text-decoration: none; }
+.wb-mini-card li small { display: block; color: var(--wb-muted); font-size: 11px; margin-top: 2px; }
+.wb-section-title { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; }
+.wb-section-title h2 { font-size: 16px; font-weight: 700; margin: 0; }
+.wb-section-title a { font-size: 12px; color: var(--wb-accent); text-decoration: none; }
+
+/* ---------- 工具内页双栏：标准结构页 form 左 / result+info 右 ---------- */
+[data-wb-split="1"] .main-inner {
+  display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  column-gap: 20px; row-gap: 16px; align-items: start;
+}
+[data-wb-split="1"] .main-inner > * { grid-column: 1 / -1; min-width: 0; }
+[data-wb-split="1"] .main-inner > form.card { grid-column: 1; }
+[data-wb-split="1"] .main-inner > .result-box { grid-column: 2; }
+[data-wb-split="1"] .main-inner > .info-box { grid-column: 2; }
+
+/* ---------- 响应式：980 工作台降栏；720 双栏降单列；420 网格收紧 ---------- */
+@media (max-width: 980px) {
+  .wb-workbench, .wb-lower { grid-template-columns: 1fr; }
+  .wb-panel .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  [data-wb-split="1"] .main-inner { display: flex !important; flex-direction: column; }
+  [data-wb-split="1"] .main-inner > .result-box { margin-top: var(--space-5); }
+  [data-wb] .cat-bar { flex-wrap: nowrap; }
+  [data-wb] .cat-bar a.cat-bar-all { margin-left: 0; }
+}
+@media (max-width: 420px) {
+  .wb-appgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wb-panel, .wb-preview { padding: 16px; }
+  .wb-panel .field-grid { grid-template-columns: 1fr; }
+}

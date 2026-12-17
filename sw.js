@@ -23,7 +23,7 @@
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
 
-var CACHE_NAME = "xuyiheng-tools-428002f613";
+var CACHE_NAME = "xuyiheng-tools-69371aa460";
 var CACHE_PREFIX = 'xuyiheng-tools-';
 var PRECACHE_URLS = [
   "/",
@@ -46,9 +46,9 @@ var PRECACHE_URLS = [
   "/random.html",
   "/vision.html",
   "/lotto.html",
-  "/assets/css/editorial-grid.2dTZC1txzw.css",
-  "/assets/css/site-shell.20Zzt135hd.css",
-  "/assets/css/theme.min.7mzacRYemu.css",
+  "/assets/css/editorial-grid.wE7GYvcQnh.css",
+  "/assets/css/site-shell.CY_PQem3OI.css",
+  "/assets/css/theme.min.c3yjQUlm9B.css",
   "/assets/css/tokens.min.4vnO1ciN_V.css",
   "/assets/css/ui-baseline.jeRegAWpk1.css",
   "/assets/img/favicon.svg",
@@ -107,7 +107,7 @@ var PRECACHE_URLS = [
   "/assets/js/tools/random.min.zBHXcUbDCm.js",
   "/assets/js/tools/scientific.min.HRCwXD5H81.js",
   "/assets/js/tools/vision.min.I_dGKv8dPf.js",
-  "/assets/js/tracker.min.6Vw4wT1y8h.js",
+  "/assets/js/tracker.min.gTNiDnKyF1.js",
   "/assets/js/utils.min.Mt4tK_CGyu.js",
   "/site.webmanifest"
 ];

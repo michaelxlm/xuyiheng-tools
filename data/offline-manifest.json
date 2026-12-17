@@ -1,7 +1,7 @@
 {
   "version": "2026.11",
   "generatedBy": "scripts/build-offline-manifest.js",
-  "cacheName": "xuyiheng-tools-428002f613",
+  "cacheName": "xuyiheng-tools-69371aa460",
   "pages": [
     "/",
     "/index.html",
@@ -65,9 +65,9 @@
     "/random.html",
     "/vision.html",
     "/lotto.html",
-    "/assets/css/editorial-grid.2dTZC1txzw.css",
-    "/assets/css/site-shell.20Zzt135hd.css",
-    "/assets/css/theme.min.7mzacRYemu.css",
+    "/assets/css/editorial-grid.wE7GYvcQnh.css",
+    "/assets/css/site-shell.CY_PQem3OI.css",
+    "/assets/css/theme.min.c3yjQUlm9B.css",
     "/assets/css/tokens.min.4vnO1ciN_V.css",
     "/assets/css/ui-baseline.jeRegAWpk1.css",
     "/assets/img/favicon.svg",
@@ -126,7 +126,7 @@
     "/assets/js/tools/random.min.zBHXcUbDCm.js",
     "/assets/js/tools/scientific.min.HRCwXD5H81.js",
     "/assets/js/tools/vision.min.I_dGKv8dPf.js",
-    "/assets/js/tracker.min.6Vw4wT1y8h.js",
+    "/assets/js/tracker.min.gTNiDnKyF1.js",
     "/assets/js/utils.min.Mt4tK_CGyu.js",
     "/site.webmanifest"
   ]
