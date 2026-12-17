@@ -474,7 +474,6 @@ function buildHomeContent(site) {
     '            <button class="btn btn-primary" type="submit">搜索</button>',
     '          </form>',
     '        </section>',
-    '        ' + P.renderCatBar(site),
   ].join('\n');
 
   // 主入口：场景组合（决策流）——把离散单点工具聚合成买房/买车/健康/理财/人生规划等决策入口，首屏优先展示
@@ -549,11 +548,12 @@ function buildHomeContent(site) {
       '        </section>';
   }).join('\n');
 
-  const quick = buildQuickTools(site);
-  // WORKBENCH-2026：工具台为首页主角，紧随 hero + 分类 tab；原目录内容保留在后，
-  // 保证 noscript 全量清单、分类锚点（#cat-xxx）与卡片视图的 SEO 结构不受影响。
+  // WORKBENCH-2026：首页只保留 hero + 工具台（默认工具 + 应用方案 + 侧栏），
+  // 全部工具入口已上移到顶部菜单（shared-partials.renderHeader 的几个大类下拉），
+  // 不再在首页堆 quick/scenario/featured/分类长目录。全量工具仍由 noscript 清单
+  // 与 /tools.html 承载，SEO 与无 JS 降级不受影响。
   const workbench = buildHomeWorkbench(site);
-  return hero + '\n' + workbench + '\n' + quick + '\n' + recent + '\n' + scenario + '\n' + featured + '\n' + sections;
+  return hero + '\n' + workbench;
 }
 
 /* ---------------------------- 工具注册表（供前端动态拼卡片） ----------------------------
@@ -763,7 +763,8 @@ function renderRoute(site, route, ctx) {
     '        <div class="coupon-slot" data-coupon-slot="strip"></div>',
   ].join('\n');
 
-  const catBarNav = route.path === 'index' ? '' : P.renderCatBar(site, { absolute: true });
+  // 分类导航已上移到顶部菜单（nav-cats），页面内不再渲染 cat-bar（锚点已移除）。
+  const catBarNav = '';
   const noScriptTools = route.path === 'index' ? buildNoscriptToolList(site) : '';
 
   // WORKBENCH-2026：首页与工具页打工作台标记，列表页保持原样。

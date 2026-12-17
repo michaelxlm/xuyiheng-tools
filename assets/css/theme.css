@@ -1209,3 +1209,69 @@ main[data-wb="home"] .wb-workbench { margin-top: 16px; }
   .wb-panel, .wb-preview { padding: 16px; }
   .wb-panel .field-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   NAV-CATS-2026 · 顶部大类菜单（几个大类平铺，每个下拉列全部工具）
+   ========================================================================== */
+.nav-cats {
+  display: flex; align-items: center; gap: 2px; flex: 0 1 auto; min-width: 0;
+}
+.nav-cat { position: relative; flex: 0 0 auto; }
+.nav-cat > summary {
+  list-style: none; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 38px; padding: 0 12px; border-radius: 9px;
+  font-size: 13px; font-weight: 600; color: var(--color-muted);
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+.nav-cat > summary::-webkit-details-marker { display: none; }
+.nav-cat > summary::after {
+  content: ""; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-top: 5px solid currentColor; opacity: .6; transition: transform var(--dur-fast);
+}
+.nav-cat[open] > summary::after { transform: rotate(180deg); }
+.nav-cat > summary:hover,
+.nav-cat[open] > summary { color: var(--color-primary-ink); background: var(--color-primary-soft); }
+.nav-cat[data-cat="calc"] > summary::before,
+.nav-cat[data-cat="cal"] > summary::before,
+.nav-cat[data-cat="combo"] > summary::before,
+.nav-cat[data-cat="other"] > summary::before,
+.nav-cat[data-cat="fortune"] > summary::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75;
+}
+.nav-cat[data-cat="calc"] > summary::before { color: var(--cat-calc-ink); }
+.nav-cat[data-cat="cal"] > summary::before { color: var(--cat-cal-ink); }
+.nav-cat[data-cat="combo"] > summary::before { color: var(--cat-combo-ink); }
+.nav-cat[data-cat="other"] > summary::before { color: var(--cat-other-ink); }
+.nav-cat[data-cat="fortune"] > summary::before { color: var(--cat-fortune-ink); }
+.nav-cat-panel {
+  display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 70;
+  width: max(260px, 100%); max-height: min(72vh, 560px); overflow: auto;
+  padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: 12px; box-shadow: var(--shadow-pop);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px;
+}
+.nav-cat[open] > .nav-cat-panel { display: grid; animation: catPop var(--dur-fast) var(--ease); }
+.nav-cat-panel a {
+  display: block; padding: 8px 10px; border-radius: 7px; text-decoration: none;
+  font-size: 13px; color: var(--color-text); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.nav-cat-panel a:hover { background: var(--color-surface-2); color: var(--color-primary-ink); text-decoration: none; }
+.nav-cat-all {
+  flex: 0 0 auto; padding: 0 12px; height: 38px; display: inline-flex; align-items: center;
+  font-size: 13px; font-weight: 600; color: var(--color-primary-ink); text-decoration: none; border-radius: 9px;
+}
+.nav-cat-all:hover { background: var(--color-primary-soft); text-decoration: none; }
+
+/* 移动端：顶栏分类可横向滚动，搜索让位 */
+@media (max-width: 980px) {
+  .nav-cats { overflow-x: auto; scrollbar-width: none; }
+  .nav-cats::-webkit-scrollbar { display: none; }
+  .header-inner { gap: var(--space-3); }
+}
+@media (max-width: 720px) {
+  .nav-cat > summary { height: 34px; padding: 0 9px; font-size: 12px; }
+  .nav-cat-all { height: 34px; padding: 0 9px; }
+  .nav-cat-panel { grid-template-columns: 1fr; width: min(80vw, 280px); }
+}

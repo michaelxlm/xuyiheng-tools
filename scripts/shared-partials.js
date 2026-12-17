@@ -30,26 +30,18 @@ const ICON_MOON = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke
  * @param {Object} page - 当前页信息 { path, title }
  */
 function renderHeader(site, page) {
-  const CAT_ICONS = {
-    calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><circle cx="8" cy="10" r="1.2"></circle><circle cx="12" cy="10" r="1.2"></circle><circle cx="16" cy="10" r="1.2"></circle><circle cx="8" cy="14" r="1.2"></circle><circle cx="12" cy="14" r="1.2"></circle><circle cx="16" cy="14" r="1.2"></circle><circle cx="8" cy="18" r="1.2"></circle><circle cx="12" cy="18" r="1.2"></circle><circle cx="16" cy="18" r="1.2"></circle></svg>',
-    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>',
-    combo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
-    other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>',
-    fortune: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18c-2.5 0-4.5-2-4.5-4.5S9.5 12 12 12s4.5-2 4.5-4.5S14.5 3 12 3z"></path><circle cx="12" cy="7.5" r="1"></circle><circle cx="12" cy="16.5" r="1"></circle></svg>'
-  };
-  const cats = (function () {
-    const tiles = (site.sidebar_categories || []).map(function (cat) {
-      const key = catKey(cat.label);
-      const count = (cat.items || []).length;
-      const ico = (key && CAT_ICONS[key]) ? CAT_ICONS[key] : CAT_ICONS.other;
-      return '          <a class="cat-tile"' + (key ? ' data-cat="' + key + '"' : '') + ' href="/#' + (key ? 'cat-' + key : '') + '">\n' +
-        '            <span class="cat-tile-ico" aria-hidden="true">' + ico + '</span>\n' +
-        '            <span class="cat-tile-name">' + escapeHtml(cat.label) + '</span>\n' +
-        '            <span class="cat-tile-count">' + count + ' 个工具</span>\n' +
-        '          </a>';
+  // 顶部菜单：几个大类平铺，每个 <details> 下拉列出该分类下的全部工具，
+  // 所有工具入口都在顶部可达；单源仍是 site.json.sidebar_categories。
+  const navCats = (site.sidebar_categories || []).map(function (cat) {
+    const key = catKey(cat.label);
+    const items = (cat.items || []).map(function (it) {
+      return '            <a href="' + escapeHtml(it.url) + '">' + escapeHtml(it.label) + '</a>';
     }).join('\n');
-    return '          <div class="cat-grid">\n' + tiles + '\n          </div>';
-  })();
+    return '        <details class="nav-cat"' + (key ? ' data-cat="' + key + '"' : '') + '>\n' +
+      '          <summary>' + escapeHtml(cat.label) + '</summary>\n' +
+      '          <div class="nav-cat-panel">\n' + items + '\n          </div>\n' +
+      '        </details>';
+  }).join('\n');
 
   return `<header class="site-header" id="top">
   <div class="header-inner">
@@ -57,18 +49,15 @@ function renderHeader(site, page) {
       <span class="brand-icon" aria-hidden="true">Y</span>
       ${escapeHtml(site.short_name || site.site_name)}
     </a>
+    <nav class="nav-cats" aria-label="工具分类">
+${navCats}
+      <a class="nav-cat-all" href="/tools.html">全部</a>
+    </nav>
     <div class="header-right">
       <form class="header-search" action="/search.html" method="get" role="search">
         ${ICON_SEARCH}
         <input type="search" name="q" placeholder="搜索工具…" aria-label="搜索工具" autocomplete="off">
       </form>
-      <details class="cat-mega">
-        <summary>分类</summary>
-        <div class="cat-mega-panel" role="menu">
-${cats}
-          <a class="cat-mega-all" href="/tools.html">查看全部工具 →</a>
-        </div>
-      </details>
       <div class="header-actions">
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题">${ICON_SUN}${ICON_MOON}</button>
       </div>

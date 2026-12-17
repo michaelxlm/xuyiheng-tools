@@ -34,7 +34,7 @@
   <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
 <script src="/assets/js/site-registry.DEMB5u5rzi.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min.4vnO1ciN_V.css">
-    <link rel="stylesheet" href="/assets/css/theme.min.cbrgl6ep18.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.EhkMGuirzc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"加班费计算器 - 工作日/周末/节假日加班工资计算","url":"https://xuyiheng.com/calculator/overtime.html","description":"在线加班费计算器，输入月工资与加班时长，按劳动法1.5倍、2倍、3倍倍率算清加班费。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xuyiheng.com/"},{"@type":"ListItem","position":2,"name":"加班费计算器","item":"https://xuyiheng.com/calculator/overtime.html"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"倍率是怎么来的？","acceptedAnswer":{"@type":"Answer","text":"采用劳动法对工作日、休息日与法定节假日加班常见的 1.5、2、3 倍计酬口径。"}},{"@type":"Question","name":"时薪怎么折算？","acceptedAnswer":{"@type":"Answer","text":"一般以月计薪天数折算日薪与时薪，再乘以倍率与加班时长。"}},{"@type":"Question","name":"计算结果能直接要工资吗？","acceptedAnswer":{"@type":"Answer","text":"仅供参考，具体应以公司薪酬制度与当地规定核定。"}},{"@type":"Question","name":"需要输入什么？","acceptedAnswer":{"@type":"Answer","text":"月工资与各类加班时长，页面会分别汇总估算。"}}]},{"@type":"Person","@id":"https://xuyiheng.com/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.CY_PQem3OI.css" data-site-shell="css">
@@ -50,44 +50,85 @@
       <span class="brand-icon" aria-hidden="true">Y</span>
       一珩工具
     </a>
+    <nav class="nav-cats" aria-label="工具分类">
+        <details class="nav-cat" data-cat="calc">
+          <summary>计算器</summary>
+          <div class="nav-cat-panel">
+            <a href="/calculator/tax.html">个税计算器</a>
+            <a href="/calculator/unit.html">单位换算</a>
+            <a href="/calculator/prepay.html">房贷提前还款</a>
+            <a href="/calculator/pension.html">养老金计算器</a>
+            <a href="/calculator/social-insurance.html">五险一金</a>
+            <a href="/calculator/discount.html">折扣计算</a>
+            <a href="/calculator/percentage.html">百分比</a>
+            <a href="/calculator/overtime.html">加班费</a>
+            <a href="/calculator/body-fat.html">基础代谢体脂</a>
+            <a href="/calculator/pace.html">跑步配速</a>
+            <a href="/calculator/date-calc.html">日期计算</a>
+            <a href="/calculator/timezone.html">时区转换</a>
+            <a href="/calculator/size.html">衣服尺码</a>
+            <a href="/calculator/decoration.html">装修预算</a>
+            <a href="/calculator/due-date.html">预产期</a>
+            <a href="/calculator/height-predict.html">儿童身高预测</a>
+            <a href="/calculator/pet-age.html">宠物年龄</a>
+            <a href="/calculator/scientific.html">科学计算器</a>
+            <a href="/calculator/fuel-cost.html">油耗计算</a>
+            <a href="/calculator/baby-name.html">宝宝取名</a>
+            <a href="/calculator/secret-message.html">密语</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="cal">
+          <summary>日历工具</summary>
+          <div class="nav-cat-panel">
+            <a href="/calendar.html">万年历·老黄历</a>
+            <a href="/calendar/solar-term.html">二十四节气</a>
+            <a href="/calendar/daily-guide.html">今日指南</a>
+            <a href="/calendar/countdown.html">倒计时·纪念日</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="combo">
+          <summary>场景组合</summary>
+          <div class="nav-cat-panel">
+            <a href="/combo/buy-house.html">买房全攻略</a>
+            <a href="/combo/buy-car.html">买车全攻略</a>
+            <a href="/combo/health-check.html">健康体检站</a>
+            <a href="/combo/fun-test.html">趣味测试</a>
+            <a href="/combo/finance-toolkit.html">理财百宝箱</a>
+            <a href="/combo/life-plan.html">人生规划</a>
+            <a href="/combo/color-lab.html">色彩研究所</a>
+            <a href="/combo/index.html">场景组合总览</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="other">
+          <summary>其他工具</summary>
+          <div class="nav-cat-panel">
+            <a href="/probability.html">概率计算器</a>
+            <a href="/random.html">随机数生成</a>
+            <a href="/vision.html">视力测试</a>
+            <a href="/lotto.html">双色球</a>
+            <a href="/tool/air-quality.html">空气质量</a>
+            <a href="/tool/idiom.html">成语词典</a>
+            <a href="/tool/polyphone.html">多音字查询</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="fortune">
+          <summary>命理星盘</summary>
+          <div class="nav-cat-panel">
+            <a href="/fortune/bazi.html">八字排盘</a>
+            <a href="/fortune/ziwei.html">紫微斗数</a>
+            <a href="/fortune/natal.html">本命星盘</a>
+            <a href="/fortune/horoscope.html">星座运势</a>
+            <a href="/fortune/zodiac-match.html">生肖配对</a>
+            <a href="/fortune/tarot.html">塔罗占卜</a>
+          </div>
+        </details>
+      <a class="nav-cat-all" href="/tools.html">全部</a>
+    </nav>
     <div class="header-right">
       <form class="header-search" action="/search.html" method="get" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
         <input type="search" name="q" placeholder="搜索工具…" aria-label="搜索工具" autocomplete="off">
       </form>
-      <details class="cat-mega">
-        <summary>分类</summary>
-        <div class="cat-mega-panel" role="menu">
-          <div class="cat-grid">
-          <a class="cat-tile" data-cat="calc" href="/#cat-calc">
-            <span class="cat-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><circle cx="8" cy="10" r="1.2"></circle><circle cx="12" cy="10" r="1.2"></circle><circle cx="16" cy="10" r="1.2"></circle><circle cx="8" cy="14" r="1.2"></circle><circle cx="12" cy="14" r="1.2"></circle><circle cx="16" cy="14" r="1.2"></circle><circle cx="8" cy="18" r="1.2"></circle><circle cx="12" cy="18" r="1.2"></circle><circle cx="16" cy="18" r="1.2"></circle></svg></span>
-            <span class="cat-tile-name">计算器</span>
-            <span class="cat-tile-count">21 个工具</span>
-          </a>
-          <a class="cat-tile" data-cat="cal" href="/#cat-cal">
-            <span class="cat-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg></span>
-            <span class="cat-tile-name">日历工具</span>
-            <span class="cat-tile-count">4 个工具</span>
-          </a>
-          <a class="cat-tile" data-cat="combo" href="/#cat-combo">
-            <span class="cat-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>
-            <span class="cat-tile-name">场景组合</span>
-            <span class="cat-tile-count">8 个工具</span>
-          </a>
-          <a class="cat-tile" data-cat="other" href="/#cat-other">
-            <span class="cat-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></span>
-            <span class="cat-tile-name">其他工具</span>
-            <span class="cat-tile-count">7 个工具</span>
-          </a>
-          <a class="cat-tile" data-cat="fortune" href="/#cat-fortune">
-            <span class="cat-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18c-2.5 0-4.5-2-4.5-4.5S9.5 12 12 12s4.5-2 4.5-4.5S14.5 3 12 3z"></path><circle cx="12" cy="7.5" r="1"></circle><circle cx="12" cy="16.5" r="1"></circle></svg></span>
-            <span class="cat-tile-name">命理星盘</span>
-            <span class="cat-tile-count">6 个工具</span>
-          </a>
-          </div>
-          <a class="cat-mega-all" href="/tools.html">查看全部工具 →</a>
-        </div>
-      </details>
       <div class="header-actions">
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg></button>
       </div>
@@ -97,7 +138,6 @@
 <div class="site-body">
   <main class="site-main site-main--flat" id="main" data-wb="tool" data-wb-split="1">
     <div class="main-inner">
-<nav class="cat-bar" aria-label="分类导航"><a href="/#cat-calc" data-cat="calc">计算器</a><a href="/#cat-cal" data-cat="cal">日历工具</a><a href="/#cat-combo" data-cat="combo">场景组合</a><a href="/#cat-other" data-cat="other">其他工具</a><a href="/#cat-fortune" data-cat="fortune">命理星盘</a><a href="/tools.html" class="cat-bar-all">全部工具</a></nav>
 <section class="page-heading">
           <h1>加班费计算器</h1>
           <p>依据《劳动法》倍率标准：工作日加班 1.5 倍、休息日 2 倍、法定节假日 3 倍，输入月工资与各类加班时长，一键算清应得加班费。</p>
