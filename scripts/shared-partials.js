@@ -43,6 +43,19 @@ function renderHeader(site, page) {
       '        </details>';
   }).join('\n');
 
+  // ≤720px 收成单个「分类」按钮：面板横滑承载全部大类，避免 390px 下 5 项平铺。
+  // 仍复用同一份 site.json.sidebar_categories，不新增第二套分类数据。
+  const navCatsMobile = (site.sidebar_categories || []).map(function (cat) {
+    const key = catKey(cat.label);
+    const items = (cat.items || []).map(function (it) {
+      return '              <a href="' + escapeHtml(it.url) + '">' + escapeHtml(it.label) + '</a>';
+    }).join('\n');
+    return '            <div class="nav-cat-mobile-group"' + (key ? ' data-cat="' + key + '"' : '') + '>\n' +
+      '              <div class="nav-cat-mobile-title">' + escapeHtml(cat.label) + '</div>\n' +
+      '              <nav class="nav-cat-mobile-links">\n' + items + '\n              </nav>\n' +
+      '            </div>';
+  }).join('\n');
+
   return `<header class="site-header" id="top">
   <div class="header-inner">
     <a class="brand" href="/">
@@ -52,6 +65,15 @@ function renderHeader(site, page) {
     <nav class="nav-cats" aria-label="工具分类">
 ${navCats}
       <a class="nav-cat-all" href="/tools.html">全部</a>
+      <details class="nav-cat-mobile">
+        <summary>分类</summary>
+        <div class="nav-cat-mobile-panel">
+          <div class="nav-cat-mobile-groups">
+${navCatsMobile}
+          </div>
+          <a class="nav-cat-mobile-all" href="/tools.html">查看全部工具</a>
+        </div>
+      </details>
     </nav>
     <div class="header-right">
       <form class="header-search" action="/search.html" method="get" role="search">

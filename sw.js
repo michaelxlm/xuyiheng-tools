@@ -23,7 +23,7 @@
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
 
-var CACHE_NAME = "xuyiheng-tools-e1e0251862";
+var CACHE_NAME = "xuyiheng-tools-5380f9c883";
 var CACHE_PREFIX = 'xuyiheng-tools-';
 var PRECACHE_URLS = [
   "/",
@@ -46,10 +46,10 @@ var PRECACHE_URLS = [
   "/random.html",
   "/vision.html",
   "/lotto.html",
-  "/assets/css/editorial-grid.wE7GYvcQnh.css",
-  "/assets/css/site-shell.CY_PQem3OI.css",
-  "/assets/css/theme.min.EhkMGuirzc.css",
-  "/assets/css/tokens.min.4vnO1ciN_V.css",
+  "/assets/css/editorial-grid.gXPrAyvsIH.css",
+  "/assets/css/site-shell.8wNTLuFkJR.css",
+  "/assets/css/theme.min.zd3TOefviT.css",
+  "/assets/css/tokens.min._hpeOaAgvZ.css",
   "/assets/css/ui-baseline.jeRegAWpk1.css",
   "/assets/img/favicon.svg",
   "/assets/img/icons.yZuu_BwHgL.svg#i-bar-chart-2",
@@ -86,7 +86,7 @@ var PRECACHE_URLS = [
   "/assets/js/pages/vision.min.aSgiIVLe_o.js",
   "/assets/js/site-registry.DEMB5u5rzi.js",
   "/assets/js/site-shell.as2dhxD0a3.js",
-  "/assets/js/slot-loader.jvqt2l9owt.js",
+  "/assets/js/slot-loader.pRCPfeADrl.js",
   "/assets/js/sw-register.min.zsolTm4YYs.js",
   "/assets/js/tool-core.min.rVGoIvbW5F.js",
   "/assets/js/tool-state.min.loi_4u_BaZ.js",

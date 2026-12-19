@@ -90,7 +90,7 @@
 
 /* 白话结果导读：先给结论与生活化说明，再展开专业明细 */
 .ft-plain-guide { margin-bottom: var(--space-5); padding: var(--space-4); border: 1px solid var(--color-primary); border-radius: var(--radius); background: var(--color-primary-soft); }
-.ft-plain-head { max-width: 78ch; }
+.ft-plain-head { max-width: none; }
 .ft-plain-head h2 { margin: var(--space-2) 0; font-size: var(--text-xl); line-height: 1.4; }
 .ft-plain-head p { margin: 0; color: var(--color-text); font-size: var(--text-sm); line-height: 1.85; }
 .ft-plain-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
