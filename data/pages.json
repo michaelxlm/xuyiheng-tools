@@ -1412,6 +1412,17 @@
       "updated": "2026-12-09"
     },
     {
+      "path": "embed",
+      "title": "嵌入指南 · 把工具挂件放进你的页面 - 一珩成长笔记",
+      "description": "把一珩成长笔记的工具挂件嵌入自己的博客、作品集或后台页面：粘贴一段 iframe 即可，展示常用在线工具并带署名回链。任意站点可直接嵌入，无需申请、无需注册。",
+      "keywords": "工具挂件,iframe 嵌入,在线工具嵌入,embed,postMessage 高度自适应,实用工具组件",
+      "type": "content",
+      "category": "core",
+      "indexable": true,
+      "output": "embed.html",
+      "updated": "2026-12-20"
+    },
+    {
       "path": "404",
       "title": "页面不存在 - 一珩成长笔记",
       "description": "你访问的页面不存在或已迁移，可从返回首页、浏览全部工具或搜索入口继续。",

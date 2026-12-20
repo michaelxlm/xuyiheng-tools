@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>嵌入指南 · 把工具挂件放进你的页面 - 一珩成长笔记</title>
+  <meta name="description" content="把一珩成长笔记的工具挂件嵌入自己的博客、作品集或后台页面：粘贴一段 iframe 即可，展示常用在线工具并带署名回链。任意站点可直接嵌入，无需申请、无需注册。">
+  <meta name="author" content="Michaelxlm">
+  <meta name="xuyiheng-source-digest" content="5b28eb54e79e0ca4">
+  <meta name="keywords" content="工具挂件,iframe 嵌入,在线工具嵌入,embed,postMessage 高度自适应,实用工具组件">
+  <link rel="canonical" href="https://xuyiheng.com/embed.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="嵌入指南 · 把工具挂件放进你的页面 - 一珩成长笔记">
+  <meta property="og:description" content="把一珩成长笔记的工具挂件嵌入自己的博客、作品集或后台页面：粘贴一段 iframe 即可，展示常用在线工具并带署名回链。任意站点可直接嵌入，无需申请、无需注册。">
+  <meta property="og:url" content="https://xuyiheng.com/embed.html">
+  <meta property="og:site_name" content="一珩成长笔记">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://xuyiheng.com/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="嵌入指南 · 把工具挂件放进你的页面 - 一珩成长笔记">
+  <meta name="twitter:description" content="把一珩成长笔记的工具挂件嵌入自己的博客、作品集或后台页面：粘贴一段 iframe 即可，展示常用在线工具并带署名回链。任意站点可直接嵌入，无需申请、无需注册。">
+  <meta name="twitter:image" content="https://xuyiheng.com/og-cover.png">
+  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <link rel="dns-prefetch" href="//api.xuyiheng.com">
+  <link rel="preconnect" href="https://api.xuyiheng.com" crossorigin>
+  <link rel="icon" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%232563eb%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+<script src="/assets/js/site-registry.DEMB5u5rzi.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.zd3TOefviT.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"嵌入指南 · 把工具挂件放进你的页面 - 一珩成长笔记","url":"https://xuyiheng.com/embed.html","description":"把一珩成长笔记的工具挂件嵌入自己的博客、作品集或后台页面：粘贴一段 iframe 即可，展示常用在线工具并带署名回链。任意站点可直接嵌入，无需申请、无需注册。","inLanguage":"zh-CN","isPartOf":{"@id":"https://xuyiheng.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xuyiheng.com/"},{"@type":"ListItem","position":2,"name":"嵌入指南 · 把工具挂件放进你的页面","item":"https://xuyiheng.com/embed.html"}]},{"@type":"Person","@id":"https://xuyiheng.com/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<!-- SITE-SHELL:CSS:START -->
+<link rel="stylesheet" href="/assets/css/site-shell.8wNTLuFkJR.css" data-site-shell="css">
+<link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
+<link rel="stylesheet" href="/assets/css/editorial-grid.gXPrAyvsIH.css" data-editorial-grid="css">
+<!-- SITE-SHELL:CSS:END -->
+</head>
+<body data-page="embed" data-page-id="embed" data-editorial="1">
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-icon" aria-hidden="true">Y</span>
+      一珩工具
+    </a>
+    <nav class="nav-cats" aria-label="工具分类">
+        <details class="nav-cat" data-cat="calc">
+          <summary>计算器</summary>
+          <div class="nav-cat-panel">
+            <a href="/calculator/tax.html">个税计算器</a>
+            <a href="/calculator/unit.html">单位换算</a>
+            <a href="/calculator/prepay.html">房贷提前还款</a>
+            <a href="/calculator/pension.html">养老金计算器</a>
+            <a href="/calculator/social-insurance.html">五险一金</a>
+            <a href="/calculator/discount.html">折扣计算</a>
+            <a href="/calculator/percentage.html">百分比</a>
+            <a href="/calculator/overtime.html">加班费</a>
+            <a href="/calculator/body-fat.html">基础代谢体脂</a>
+            <a href="/calculator/pace.html">跑步配速</a>
+            <a href="/calculator/date-calc.html">日期计算</a>
+            <a href="/calculator/timezone.html">时区转换</a>
+            <a href="/calculator/size.html">衣服尺码</a>
+            <a href="/calculator/decoration.html">装修预算</a>
+            <a href="/calculator/due-date.html">预产期</a>
+            <a href="/calculator/height-predict.html">儿童身高预测</a>
+            <a href="/calculator/pet-age.html">宠物年龄</a>
+            <a href="/calculator/scientific.html">科学计算器</a>
+            <a href="/calculator/fuel-cost.html">油耗计算</a>
+            <a href="/calculator/baby-name.html">宝宝取名</a>
+            <a href="/calculator/secret-message.html">密语</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="cal">
+          <summary>日历工具</summary>
+          <div class="nav-cat-panel">
+            <a href="/calendar.html">万年历·老黄历</a>
+            <a href="/calendar/solar-term.html">二十四节气</a>
+            <a href="/calendar/daily-guide.html">今日指南</a>
+            <a href="/calendar/countdown.html">倒计时·纪念日</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="combo">
+          <summary>场景组合</summary>
+          <div class="nav-cat-panel">
+            <a href="/combo/buy-house.html">买房全攻略</a>
+            <a href="/combo/buy-car.html">买车全攻略</a>
+            <a href="/combo/health-check.html">健康体检站</a>
+            <a href="/combo/fun-test.html">趣味测试</a>
+            <a href="/combo/finance-toolkit.html">理财百宝箱</a>
+            <a href="/combo/life-plan.html">人生规划</a>
+            <a href="/combo/color-lab.html">色彩研究所</a>
+            <a href="/combo/index.html">场景组合总览</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="other">
+          <summary>其他工具</summary>
+          <div class="nav-cat-panel">
+            <a href="/probability.html">概率计算器</a>
+            <a href="/random.html">随机数生成</a>
+            <a href="/vision.html">视力测试</a>
+            <a href="/lotto.html">双色球</a>
+            <a href="/tool/air-quality.html">空气质量</a>
+            <a href="/tool/idiom.html">成语词典</a>
+            <a href="/tool/polyphone.html">多音字查询</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="fortune">
+          <summary>命理星盘</summary>
+          <div class="nav-cat-panel">
+            <a href="/fortune/bazi.html">八字排盘</a>
+            <a href="/fortune/ziwei.html">紫微斗数</a>
+            <a href="/fortune/natal.html">本命星盘</a>
+            <a href="/fortune/horoscope.html">星座运势</a>
+            <a href="/fortune/zodiac-match.html">生肖配对</a>
+            <a href="/fortune/tarot.html">塔罗占卜</a>
+          </div>
+        </details>
+      <a class="nav-cat-all" href="/tools.html">全部</a>
+      <details class="nav-cat-mobile">
+        <summary>分类</summary>
+        <div class="nav-cat-mobile-panel">
+          <div class="nav-cat-mobile-groups">
+            <div class="nav-cat-mobile-group" data-cat="calc">
+              <div class="nav-cat-mobile-title">计算器</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/calculator/tax.html">个税计算器</a>
+              <a href="/calculator/unit.html">单位换算</a>
+              <a href="/calculator/prepay.html">房贷提前还款</a>
+              <a href="/calculator/pension.html">养老金计算器</a>
+              <a href="/calculator/social-insurance.html">五险一金</a>
+              <a href="/calculator/discount.html">折扣计算</a>
+              <a href="/calculator/percentage.html">百分比</a>
+              <a href="/calculator/overtime.html">加班费</a>
+              <a href="/calculator/body-fat.html">基础代谢体脂</a>
+              <a href="/calculator/pace.html">跑步配速</a>
+              <a href="/calculator/date-calc.html">日期计算</a>
+              <a href="/calculator/timezone.html">时区转换</a>
+              <a href="/calculator/size.html">衣服尺码</a>
+              <a href="/calculator/decoration.html">装修预算</a>
+              <a href="/calculator/due-date.html">预产期</a>
+              <a href="/calculator/height-predict.html">儿童身高预测</a>
+              <a href="/calculator/pet-age.html">宠物年龄</a>
+              <a href="/calculator/scientific.html">科学计算器</a>
+              <a href="/calculator/fuel-cost.html">油耗计算</a>
+              <a href="/calculator/baby-name.html">宝宝取名</a>
+              <a href="/calculator/secret-message.html">密语</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="cal">
+              <div class="nav-cat-mobile-title">日历工具</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/calendar.html">万年历·老黄历</a>
+              <a href="/calendar/solar-term.html">二十四节气</a>
+              <a href="/calendar/daily-guide.html">今日指南</a>
+              <a href="/calendar/countdown.html">倒计时·纪念日</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="combo">
+              <div class="nav-cat-mobile-title">场景组合</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/combo/buy-house.html">买房全攻略</a>
+              <a href="/combo/buy-car.html">买车全攻略</a>
+              <a href="/combo/health-check.html">健康体检站</a>
+              <a href="/combo/fun-test.html">趣味测试</a>
+              <a href="/combo/finance-toolkit.html">理财百宝箱</a>
+              <a href="/combo/life-plan.html">人生规划</a>
+              <a href="/combo/color-lab.html">色彩研究所</a>
+              <a href="/combo/index.html">场景组合总览</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="other">
+              <div class="nav-cat-mobile-title">其他工具</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/probability.html">概率计算器</a>
+              <a href="/random.html">随机数生成</a>
+              <a href="/vision.html">视力测试</a>
+              <a href="/lotto.html">双色球</a>
+              <a href="/tool/air-quality.html">空气质量</a>
+              <a href="/tool/idiom.html">成语词典</a>
+              <a href="/tool/polyphone.html">多音字查询</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="fortune">
+              <div class="nav-cat-mobile-title">命理星盘</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/fortune/bazi.html">八字排盘</a>
+              <a href="/fortune/ziwei.html">紫微斗数</a>
+              <a href="/fortune/natal.html">本命星盘</a>
+              <a href="/fortune/horoscope.html">星座运势</a>
+              <a href="/fortune/zodiac-match.html">生肖配对</a>
+              <a href="/fortune/tarot.html">塔罗占卜</a>
+              </nav>
+            </div>
+          </div>
+          <a class="nav-cat-mobile-all" href="/tools.html">查看全部工具</a>
+        </div>
+      </details>
+    </nav>
+    <div class="header-right">
+      <form class="header-search" action="/search.html" method="get" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input type="search" name="q" placeholder="搜索工具…" aria-label="搜索工具" autocomplete="off">
+      </form>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="site-body">
+  <main class="site-main site-main--flat" id="main">
+    <div class="main-inner">
+<section class="page-heading eg-hero">
+          <h1>把工具挂件放进你自己的页面</h1>
+          <p>不用注册、不用后端、不依赖框架：复制一段 <code>&lt;iframe&gt;</code> 粘进你的 HTML、博客编辑器或后台页面，就能嵌入一组常用在线工具挂件。嵌入版会自动精简页头页脚，只保留一条署名回链。</p>
+        </section>
+
+        <div class="card prose">
+          <h2 class="prose-h">这就是嵌进来的效果</h2>
+          <p>下面这块是实时运行的工具挂件：卡片由本站同源脚本在 Shadow DOM 内渲染，与你的页面样式双向隔离，点卡片带 <code>?src=embed_tool_widget</code> 回链到本站。</p>
+          <div data-magnet-embed></div>
+          <script>window.MagnetEmbedConfig={tool:"tool_widget",brand:"一珩工具",title:"常用工具 · 打开即用",tagline:"免费在线计算 · 无需注册",href:"https://xuyiheng.com/",view:"tool",ctaText:"浏览全部工具 →",tools:[{title:"个税计算器",tagline:"工资税后收入",href:"https://xuyiheng.com/calculator/tax.html",icon:"🧮",tool:"tax"},{title:"房贷提前还款",tagline:"省息方案对比",href:"https://xuyiheng.com/calculator/prepay.html",icon:"🏠",tool:"prepay"},{title:"万年历",tagline:"黄历 · 节气 · 节假日",href:"https://xuyiheng.com/calendar.html",icon:"📅",tool:"calendar"},{title:"BMI 体脂",tagline:"基础代谢计算",href:"https://xuyiheng.com/calculator/body-fat.html",icon:"💪",tool:"body-fat"},{title:"老黄历",tagline:"宜忌 · 冲煞",href:"https://xuyiheng.com/calendar/lunar.html",icon:"📖",tool:"lunar"},{title:"随机数生成",tagline:"可复现随机",href:"https://xuyiheng.com/random.html",icon:"🎲",tool:"random"}]};</script>
+          <script src="/assets/js/magnet-embed.min.RQ5ATbPwJe.js"></script>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">三种接法，按需选一种</h2>
+          <p><b>① 一行 iframe</b>（最简单）：固定高度，子页内部滚动，不引任何脚本。</p>
+          <pre><code>&lt;iframe src="https://xuyiheng.com/embed.html?embed=1&amp;ads=0&amp;src=embed_tool_widget"
+  width="100%" height="420" loading="lazy" style="border:0;border-radius:12px"
+  title="工具挂件 · 一珩成长笔记"&gt;&lt;/iframe&gt;</code></pre>
+          <p><b>② 加一行脚本，让高度自己适应</b>（推荐）：引 <code>host-embed.js</code>，无滚动条、随内容长高。</p>
+          <pre><code>&lt;div data-visitor-widget="tool_widget"
+     data-src="https://xuyiheng.com/embed.html?embed=1&amp;ads=0&amp;src=embed_tool_widget"
+     data-max-height="1200"&gt;&lt;/div&gt;
+&lt;script src="https://xuyiheng.com/assets/js/host-embed.js"&gt;&lt;/script&gt;</code></pre>
+          <p><b>③ 只要一个署名链接</b>（体积最小）：适合文章配图、作品集标注。</p>
+          <pre><code>&lt;a href="https://xuyiheng.com/?src=embed_tool_widget" rel="noopener" target="_blank"&gt;
+  在线工具由 一珩成长笔记 提供 →
+&lt;/a&gt;</code></pre>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">嵌入参数</h2>
+          <table>
+            <thead><tr><th>参数</th><th>取值</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>embed</code></td><td><code>1</code> / <code>true</code></td><td>嵌入模式：精简页头页脚，只留工具挂件与署名回链。</td></tr>
+              <tr><td><code>ads</code></td><td><code>0</code> / <code>false</code></td><td>关闭广告位。嵌入版建议始终带上。</td></tr>
+              <tr><td><code>src</code></td><td><code>embed_&lt;名称&gt;</code></td><td>来源标识，<code>embed_</code> 开头、小写字母数字与 <code>-</code> <code>_</code>、总长 ≤ 32，用于统计哪个组件被嵌得多。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">高度：postMessage 协议</h2>
+          <p>引 <code>host-embed.js</code> 就不用管这一节。子页在加载完成、以及收到父页 hello/init 时各发一次高度：</p>
+          <table>
+            <thead><tr><th>方向</th><th>消息</th></tr></thead>
+            <tbody>
+              <tr><td>子页 → 父页</td><td><code>{ type: 'cs-color-tool:height', height }</code> ／ <code>{ source: 'visitor-widget', type: 'height', href, height }</code></td></tr>
+              <tr><td>父页 → 子页</td><td><code>{ type: 'cs-color-tool:hello' }</code> ／ <code>{ source:'visitor-widget-host', type:'init' }</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">常见问题</h2>
+          <p><b>粘上去空白 / refused to display？</b>本站已不限制被谁嵌入，通常是你自己页面的 CSP <code>frame-src</code> 或安全插件拦了外部 iframe。</p>
+          <p><b>会不会拖慢页面？</b>iframe 是 <code>loading="lazy"</code>，滚动到附近才加载；主线程彼此隔离。</p>
+          <p><b>能定制样式吗？</b>只做深浅主题跟随，不做颜色／字号定制——这是为了保证一处改动不会在别人的页面里坏掉。</p>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">不用申请，直接用</h2>
+          <p>复制上面任意一段代码，粘进你的页面即可，全部免费、不注册、不登记域名。只希望保留署名回链。更深需求（完全自托管、批量数据、服务端 API）写信到 <a href="mailto:xlm8826@gmail.com?subject=%E5%B5%8C%E5%85%A5%E7%BB%84%E4%BB%B6%E5%92%A8%E8%AF%A2">xlm8826@gmail.com</a>。</p>
+        </div>
+
+        <script>
+        (function () {
+          try {
+            var p = new URLSearchParams(location.search);
+            if (p.get('embed') === '1' || p.get('embed') === 'true') {
+              document.documentElement.setAttribute('data-embed', '1');
+            }
+          } catch (e) {}
+          function track(name, props) { try { if (window.Tracker && window.Tracker.track) window.Tracker.track(name, props); } catch (e) {} }
+          track('embed_guide_view', { src: 'embed_tool_widget', page: location.pathname });
+        })();
+        </script>
+        <style>
+          html[data-embed="1"] .site-header,
+          html[data-embed="1"] .bottom-nav,
+          html[data-embed="1"] #site-shell-footer,
+          html[data-embed="1"] .ss-footer,
+          html[data-embed="1"] .page-heading,
+          html[data-embed="1"] .related-tools,
+          html[data-embed="1"] .coupon-slot,
+          html[data-embed="1"] .ad-slot { display: none !important; }
+          html[data-embed="1"] .site-main { padding: 0 !important; }
+          html[data-embed="1"] .main-inner { padding: 0 !important; }
+          html[data-embed="1"] .card.prose { border: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
+          .eg-hero h1 { letter-spacing: -.02em; }
+          .prose pre { overflow-x: auto; background: #0f1729; color: #dbe4f5; padding: 14px 16px; border-radius: 12px; font-size: .8rem; line-height: 1.7; }
+          .prose table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+          .prose th, .prose td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-color, #e2e8f0); vertical-align: top; }
+        </style>
+        <div class="ad-slot" data-ad-slot="inline"></div>
+        <div class="coupon-slot" data-coupon-slot="strip"></div>
+    </div>
+  </main>
+</div>
+<nav class="bottom-nav" aria-label="底部导航">
+    <a href="/"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-home"></use></svg></span>首页</a>
+    <a href="/discover.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-compass"></use></svg></span>发现</a>
+    <a href="/tools.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-grid"></use></svg></span>工具</a>
+    <a href="/search.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-search"></use></svg></span>搜索</a>
+</nav>
+<!-- SITE-SHELL:FOOTER:START -->
+<footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="2.2.0">
+  <div class="ss-wrap">
+    <div class="ss-head">
+      <div class="ss-brand">
+        <a class="ss-brand-link" href="/">一珩成长笔记</a>
+        <p class="ss-tagline">生活计算、成长记录与实用工具</p>
+        <p class="ss-contact"><svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg><a href="mailto:xlm8826@gmail.com">xlm8826@gmail.com</a></p>
+      </div>
+      <section class="ss-related" aria-label="相关站点">
+        <div class="ss-related-head"><h2>接着逛</h2><a class="ss-all" href="/sites.html">全部 9 个站点<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+        <ul>
+        <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>cs调色盘</strong><em>2002cs.com</em></a></li>
+        <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>访客小站</strong><em>fangkelianmeng.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>明先生日常</strong><em>xuliming.com</em></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="ss-disclosure">本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。</p>
+    <div class="ss-bottom">
+      <span>© 2026 一珩成长笔记</span>
+      <nav aria-label="页脚链接"><a href="/about.html">关于</a><a href="/privacy.html">隐私</a><a href="/sitemap.xml">站点地图</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18062653号-13</a><a href="#top" class="ss-top-link" data-site-shell-top="1">回到顶部<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a></nav>
+    </div>
+  </div>
+</footer>
+<!-- SITE-SHELL:FOOTER:END -->
+    <script>window.AdSlotsConfig={site:"xuyiheng-tools",fallbackSrc:"/assets/js/ad-slots.json"};window.TrackerConfig={project:'xuyiheng-tools'};</script>
+    <script src="/assets/js/tracker.min.gTNiDnKyF1.js" defer></script>
+    <script src="/assets/js/slot-loader.pRCPfeADrl.js" defer></script>
+    <script src="/assets/js/utils.min.Mt4tK_CGyu.js" defer></script>
+    <script src="/assets/js/tool-core.min.rVGoIvbW5F.js" defer></script>
+    <script src="/assets/js/http-api.min.o4BEWsjTre.js" defer></script>
+    <script src="/assets/js/layout.min.oqBwG03Qtz.js" defer></script>
+    <script src="/assets/js/tool-state.min.loi_4u_BaZ.js" defer></script>
+    <script src="/assets/js/combo-popularity.vg8ASoVfCI.js" defer></script>
+    <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
+    <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
+<!-- SITE-SHELL:RUNTIME:START -->
+<script id="site-shell-config" type="application/json">{"version":"2.2.0","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"一珩成长笔记","tagline":"生活计算、成长记录与实用工具","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"明先生日常 · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"cs调色盘 · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"访客小站 · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"小满美图 · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"小满手记 · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"实测手记 · 585.ink","url":"https://585.ink/?src=hub"},{"label":"年表拾遗 · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"小满券仓 · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"cs调色盘","domain":"2002cs.com","tagline":"免费在线配色、取色与色彩工具","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"访客小站","domain":"fangkelianmeng.com","tagline":"纯静态、免登录的在线小工具集合","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"明先生日常","domain":"xuliming.com","tagline":"AI 建站教程与日常实操笔记","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
+<script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
+<script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
+
+<!-- SITE-SHELL:RUNTIME:END -->
+</body>

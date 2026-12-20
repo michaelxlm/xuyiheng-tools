@@ -1,0 +1,95 @@
+        <section class="page-heading eg-hero">
+          <h1>把工具挂件放进你自己的页面</h1>
+          <p>不用注册、不用后端、不依赖框架：复制一段 <code>&lt;iframe&gt;</code> 粘进你的 HTML、博客编辑器或后台页面，就能嵌入一组常用在线工具挂件。嵌入版会自动精简页头页脚，只保留一条署名回链。</p>
+        </section>
+
+        <div class="card prose">
+          <h2 class="prose-h">这就是嵌进来的效果</h2>
+          <p>下面这块是实时运行的工具挂件：卡片由本站同源脚本在 Shadow DOM 内渲染，与你的页面样式双向隔离，点卡片带 <code>?src=embed_tool_widget</code> 回链到本站。</p>
+          <div data-magnet-embed></div>
+          <script>window.MagnetEmbedConfig={tool:"tool_widget",brand:"一珩工具",title:"常用工具 · 打开即用",tagline:"免费在线计算 · 无需注册",href:"https://xuyiheng.com/",view:"tool",ctaText:"浏览全部工具 →",tools:[{title:"个税计算器",tagline:"工资税后收入",href:"https://xuyiheng.com/calculator/tax.html",icon:"🧮",tool:"tax"},{title:"房贷提前还款",tagline:"省息方案对比",href:"https://xuyiheng.com/calculator/prepay.html",icon:"🏠",tool:"prepay"},{title:"万年历",tagline:"黄历 · 节气 · 节假日",href:"https://xuyiheng.com/calendar.html",icon:"📅",tool:"calendar"},{title:"BMI 体脂",tagline:"基础代谢计算",href:"https://xuyiheng.com/calculator/body-fat.html",icon:"💪",tool:"body-fat"},{title:"老黄历",tagline:"宜忌 · 冲煞",href:"https://xuyiheng.com/calendar/lunar.html",icon:"📖",tool:"lunar"},{title:"随机数生成",tagline:"可复现随机",href:"https://xuyiheng.com/random.html",icon:"🎲",tool:"random"}]};</script>
+          <script src="/assets/js/magnet-embed.min.js"></script>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">三种接法，按需选一种</h2>
+          <p><b>① 一行 iframe</b>（最简单）：固定高度，子页内部滚动，不引任何脚本。</p>
+          <pre><code>&lt;iframe src="https://xuyiheng.com/embed.html?embed=1&amp;ads=0&amp;src=embed_tool_widget"
+  width="100%" height="420" loading="lazy" style="border:0;border-radius:12px"
+  title="工具挂件 · 一珩成长笔记"&gt;&lt;/iframe&gt;</code></pre>
+          <p><b>② 加一行脚本，让高度自己适应</b>（推荐）：引 <code>host-embed.js</code>，无滚动条、随内容长高。</p>
+          <pre><code>&lt;div data-visitor-widget="tool_widget"
+     data-src="https://xuyiheng.com/embed.html?embed=1&amp;ads=0&amp;src=embed_tool_widget"
+     data-max-height="1200"&gt;&lt;/div&gt;
+&lt;script src="https://xuyiheng.com/assets/js/host-embed.js"&gt;&lt;/script&gt;</code></pre>
+          <p><b>③ 只要一个署名链接</b>（体积最小）：适合文章配图、作品集标注。</p>
+          <pre><code>&lt;a href="https://xuyiheng.com/?src=embed_tool_widget" rel="noopener" target="_blank"&gt;
+  在线工具由 一珩成长笔记 提供 →
+&lt;/a&gt;</code></pre>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">嵌入参数</h2>
+          <table>
+            <thead><tr><th>参数</th><th>取值</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>embed</code></td><td><code>1</code> / <code>true</code></td><td>嵌入模式：精简页头页脚，只留工具挂件与署名回链。</td></tr>
+              <tr><td><code>ads</code></td><td><code>0</code> / <code>false</code></td><td>关闭广告位。嵌入版建议始终带上。</td></tr>
+              <tr><td><code>src</code></td><td><code>embed_&lt;名称&gt;</code></td><td>来源标识，<code>embed_</code> 开头、小写字母数字与 <code>-</code> <code>_</code>、总长 ≤ 32，用于统计哪个组件被嵌得多。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">高度：postMessage 协议</h2>
+          <p>引 <code>host-embed.js</code> 就不用管这一节。子页在加载完成、以及收到父页 hello/init 时各发一次高度：</p>
+          <table>
+            <thead><tr><th>方向</th><th>消息</th></tr></thead>
+            <tbody>
+              <tr><td>子页 → 父页</td><td><code>{ type: 'cs-color-tool:height', height }</code> ／ <code>{ source: 'visitor-widget', type: 'height', href, height }</code></td></tr>
+              <tr><td>父页 → 子页</td><td><code>{ type: 'cs-color-tool:hello' }</code> ／ <code>{ source:'visitor-widget-host', type:'init' }</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">常见问题</h2>
+          <p><b>粘上去空白 / refused to display？</b>本站已不限制被谁嵌入，通常是你自己页面的 CSP <code>frame-src</code> 或安全插件拦了外部 iframe。</p>
+          <p><b>会不会拖慢页面？</b>iframe 是 <code>loading="lazy"</code>，滚动到附近才加载；主线程彼此隔离。</p>
+          <p><b>能定制样式吗？</b>只做深浅主题跟随，不做颜色／字号定制——这是为了保证一处改动不会在别人的页面里坏掉。</p>
+        </div>
+
+        <div class="card prose">
+          <h2 class="prose-h">不用申请，直接用</h2>
+          <p>复制上面任意一段代码，粘进你的页面即可，全部免费、不注册、不登记域名。只希望保留署名回链。更深需求（完全自托管、批量数据、服务端 API）写信到 <a href="mailto:xlm8826@gmail.com?subject=%E5%B5%8C%E5%85%A5%E7%BB%84%E4%BB%B6%E5%92%A8%E8%AF%A2">xlm8826@gmail.com</a>。</p>
+        </div>
+
+        <script>
+        (function () {
+          try {
+            var p = new URLSearchParams(location.search);
+            if (p.get('embed') === '1' || p.get('embed') === 'true') {
+              document.documentElement.setAttribute('data-embed', '1');
+            }
+          } catch (e) {}
+          function track(name, props) { try { if (window.Tracker && window.Tracker.track) window.Tracker.track(name, props); } catch (e) {} }
+          track('embed_guide_view', { src: 'embed_tool_widget', page: location.pathname });
+        })();
+        </script>
+        <style>
+          html[data-embed="1"] .site-header,
+          html[data-embed="1"] .bottom-nav,
+          html[data-embed="1"] #site-shell-footer,
+          html[data-embed="1"] .ss-footer,
+          html[data-embed="1"] .page-heading,
+          html[data-embed="1"] .related-tools,
+          html[data-embed="1"] .coupon-slot,
+          html[data-embed="1"] .ad-slot { display: none !important; }
+          html[data-embed="1"] .site-main { padding: 0 !important; }
+          html[data-embed="1"] .main-inner { padding: 0 !important; }
+          html[data-embed="1"] .card.prose { border: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }
+          .eg-hero h1 { letter-spacing: -.02em; }
+          .prose pre { overflow-x: auto; background: #0f1729; color: #dbe4f5; padding: 14px 16px; border-radius: 12px; font-size: .8rem; line-height: 1.7; }
+          .prose table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+          .prose th, .prose td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-color, #e2e8f0); vertical-align: top; }
+        </style>
