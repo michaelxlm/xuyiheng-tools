@@ -1,0 +1,60 @@
+        <section class="page-heading">
+          <h1>工具热度月报</h1>
+          <p>上一自然月站内各工具页的真实访问热度（PV / UV 聚合），按月更新、无需登录。看看大家最近都在用哪些工具。</p>
+        </section>
+
+        <div class="card">
+          <div class="rp-stats">
+            <div class="rp-stat"><span class="rp-k">统计窗口</span><strong class="rp-v" id="rp-window">—</strong></div>
+            <div class="rp-stat"><span class="rp-k">页面总浏览量</span><strong class="rp-v" id="rp-pv">—</strong></div>
+            <div class="rp-stat"><span class="rp-k">上榜页面数</span><strong class="rp-v" id="rp-count">—</strong></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <div id="state-loading" class="rp-state">正在加载访问数据…</div>
+          <div id="state-error" class="rp-state" hidden>数据暂不可用，请稍后刷新重试。</div>
+          <div id="state-empty" class="rp-state" hidden>上一自然月暂无足够的页面访问数据。本站流量仍在积累中，有真实访问后榜单会自动出现。</div>
+          <div id="state-table" hidden>
+            <table class="rp-table">
+              <caption class="rp-sr-only">工具页访问热度榜（上一自然月）</caption>
+              <thead>
+                <tr><th scope="col">排名</th><th scope="col">页面</th><th scope="col" class="num">浏览量 PV</th><th scope="col" class="num">访客数 UV</th><th scope="col" class="num">环比</th></tr>
+              </thead>
+              <tbody id="rp-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <h2 class="section-title">数据口径</h2>
+          <ul>
+            <li>热度为上一自然月访问数据，按月更新。</li>
+            <li>PV 为页面浏览次数，UV 为匿名去重访客数。</li>
+            <li>仅展示汇总数据，不含任何访客明细。</li>
+            <li>环比对照上一自然月；上期无数据时标注「新增」。</li>
+          </ul>
+          <p class="rp-note" id="rp-note"></p>
+        </div>
+
+        <div class="info-box"><span aria-hidden="true">🧭</span><div>想挑选合适的工具？前往 <a href="/tools.html">实用工具馆</a>，或查看 <a href="/discover.html">发现</a> 编辑精选。</div></div>
+
+        <style>
+          .rp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+          .rp-stat { display: flex; flex-direction: column; gap: 4px; }
+          .rp-k { font-size: 12px; color: var(--text-muted, #64748b); }
+          .rp-v { font-size: 20px; font-weight: 700; }
+          .rp-state { text-align: center; color: var(--text-muted, #64748b); padding: 24px 12px; }
+          .rp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+          .rp-table th, .rp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border, rgba(100,116,139,.18)); text-align: left; }
+          .rp-table th { font-size: 12px; font-weight: 600; color: var(--text-muted, #64748b); }
+          .rp-table th.num, .rp-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+          .rp-table tr:last-child td { border-bottom: none; }
+          .rp-path { word-break: break-all; }
+          .rp-note { color: var(--text-muted, #64748b); font-size: 13px; margin: 8px 0 0; }
+          .rp-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+          .delta-up { color: #c0352f; }
+          .delta-down { color: #2da44e; }
+          @media (prefers-color-scheme: dark) { .delta-down { color: #6ee7a0; } }
+          @media (max-width: 640px) { .rp-stats { grid-template-columns: 1fr; } .rp-table { font-size: 13px; } }
+        </style>

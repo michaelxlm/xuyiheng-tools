@@ -1423,6 +1423,28 @@
       "updated": "2026-12-20"
     },
     {
+      "path": "report",
+      "title": "工具热度月报 · 上一自然月访问榜 - 一珩成长笔记",
+      "description": "一珩成长笔记工具热度月报汇总上一自然月站内各工具页的真实访问热度（PV / UV 聚合榜单），按月更新、免费开放、无需登录，数据仅代表本站浏览热度。",
+      "keywords": "工具热度榜,访问月报,热度排行,在线工具排行,一珩成长笔记",
+      "type": "content",
+      "category": "core",
+      "indexable": true,
+      "output": "report.html",
+      "updated": "2026-12-22"
+    },
+    {
+      "path": "mcp-guide",
+      "title": "把工具数据接入你的 AI 项目 · MCP 使用手册 - 一珩成长笔记",
+      "description": "把纪年换算、配色方案、今日卡等能力通过 MCP 接入你自己的 AI 项目。永久免费、无需 Key，复制配置即用。",
+      "keywords": "工具数据 MCP,纪年换算 API,AI 项目接入,Model Context Protocol",
+      "type": "content",
+      "category": "core",
+      "indexable": true,
+      "output": "mcp-guide.html",
+      "updated": "2026-12-22"
+    },
+    {
       "path": "404",
       "title": "页面不存在 - 一珩成长笔记",
       "description": "你访问的页面不存在或已迁移，可从返回首页、浏览全部工具或搜索入口继续。",
