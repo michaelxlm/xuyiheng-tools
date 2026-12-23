@@ -133,7 +133,19 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          tar cf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=node_modules --exclude=package-lock.json --exclude=tests --exclude=templates --exclude=scripts --exclude=deploy --exclude=assets/js/slot-loader.js --exclude=assets/css/theme.css --exclude=data/pages.json . | ssh -i /root/.ssh/admin.xuyiheng.com_id_ed25519 -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=15 -o ServerAliveCountMax=3 root@39.107.225.222 "mkdir -p /www/wwwroot/uni-web ; cd /www/wwwroot/uni-web ; tar xmf -"
+          # 2026-12-23：未压缩 tar 管道曾报「Timeout, server 39.107.225.222 not responding.」；
+          # gzip 压缩 + 放宽 keepalive + 重试，保持只增不删的增量覆盖语义。
+          SSH_OPTS=(-i /root/.ssh/admin.xuyiheng.com_id_ed25519 -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 -o TCPKeepAlive=yes)
+          for attempt in 1 2; do
+            if tar czf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=node_modules --exclude=package-lock.json --exclude=tests --exclude=templates --exclude=scripts --exclude=deploy --exclude=assets/js/slot-loader.js --exclude=assets/css/theme.css --exclude=data/pages.json . \
+              | ssh "${SSH_OPTS[@]}" root@39.107.225.222 "mkdir -p /www/wwwroot/uni-web ; cd /www/wwwroot/uni-web ; tar xzf -"; then
+              exit 0
+            fi
+            echo "[warn] 第 $attempt 次同步失败，重试中..."
+            sleep 5
+          done
+          echo "::error::两次 tar|ssh 同步均失败"
+          exit 1
       - name: Prune stale hashed assets on target
         shell: bash
         run: |
@@ -163,7 +175,7 @@ jobs:
           set -u
           # 这些是 GSC 403 的高发路径；任何 403 都视为回归。
           for path in / /robots.txt /calculator/ /calculator/tax/ /calendar/ /assets/ /data/ /scripts/ /package.json; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 \
+            code=$(curl --http1.1 -sS -o /dev/null -w '%{http_code}' --max-time 15 \
               -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' \
               "https://xuyiheng.com$path") || code=000
             echo "$path -> $code"
