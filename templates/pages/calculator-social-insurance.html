@@ -6,6 +6,7 @@
         .si-table th,.si-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--color-border);white-space:nowrap}
         .si-table th{color:var(--color-muted);font-weight:600}
         .si-del{min-height:44px;padding:8px 12px;font-size:var(--text-xs)}
+        /* 例外：767px 是费率卡内部栅格堆叠轨（工具业务网格密度，非页面布局轨），不在 980/720/420 白名单内但保留（规范 §六） */
         @media(max-width:767px){.si-rates{grid-template-columns:1fr}.si-rate-group{padding:var(--space-3)}}
         </style>
 

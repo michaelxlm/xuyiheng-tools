@@ -103,7 +103,7 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 页脚由 `scripts/shared-partials.js` 的 `renderFooter` 统一生成，数据源为 `data/site.json` 的 `footer`，与八站页脚范式保持一致：
 
 - **结构**：品牌栏（`footer-brand` + 简介 `footer-blurb`）→ 导航分区（热门工具 / 生活工具 / 关于）→ **更多站点** → 底栏（版权 + 备案号 + 回到顶部）。≥768px 为 brand 满宽一行 + 4 等分列。
-- **更多站点（兄弟站互推）**：`footer.sister_sites`，取自 fleet 单一事实源 `main-api/shared/partials` 的 `SISTER_SITES` 并**排除本站域名**，共 9 个外链（明先生日常 / cs调色盘 / 访客小站 / 小满美图 / 小满手记 / 实测手记 / 年表拾遗 / 小满券仓 / 东北电动车汇），格式「名称 · 域名」，`target="_blank" rel="noopener"`。
+- **更多站点（兄弟站互推）**：`footer.sister_sites`，互推清单以 `packages/static-build-kit` 的 `site-shell-registry` SITES 派生的 `SISTER_SITES` 为单一事实源并**排除本站域名**，共 8 个外链（明先生日常 / cs调色盘 / 访客小站 / 小满美图 / 小满手记 / 实测手记 / 年表拾遗 / 小满券仓），格式「名称 · 域名」，`target="_blank" rel="noopener"`。已退役域（含原「东北电动车汇」`store.fangkelianmeng.com`，2026-12-10 删除）不在派生清单内，本处不再手列。
 - **备案号**：`footer.icp` = **`京ICP备18062653号-13`**，链向 `https://beian.miit.gov.cn/`。该号为权威值——来源生产库 `main.projects` 集合中 `url=xuyiheng.com` 记录的 `beian` 字段（与旧 `main-tool` H5 页脚读取 `project.beian` 同源）。⚠️ 同一主体号 `京ICP备18062653号` 下各站后缀不同，改动须查库或核对兄弟站，**禁止臆造**。
 - **head 公共 meta**：`prerender.js` 为每页写入 `og:image`（`/og-cover.png` 1200×630）+ `twitter:card/…`、双 `theme-color`、`apple-touch-icon`、`manifest`（`/site.webmanifest`）。
 

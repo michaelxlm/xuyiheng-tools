@@ -55,6 +55,8 @@
           .rp-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
           .delta-up { color: #c0352f; }
           .delta-down { color: #2da44e; }
-          @media (prefers-color-scheme: dark) { .delta-down { color: #6ee7a0; } }
+          /* WO-506：暗色统一走 data-theme 机制（规范 §三），不用 prefers-color-scheme 样式兜底 */
+          [data-theme="dark"] .delta-down { color: #6ee7a0; }
+          /* 例外：640px 是报表指标栅格堆叠轨（工具业务网格密度），不在 980/720/420 白名单内但保留（规范 §六） */
           @media (max-width: 640px) { .rp-stats { grid-template-columns: 1fr; } .rp-table { font-size: 13px; } }
         </style>

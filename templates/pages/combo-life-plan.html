@@ -8,6 +8,7 @@
         .lp-metric{min-width:0;padding:var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-2)}
         .lp-metric strong{display:block;margin-top:var(--space-1);font-size:var(--text-lg);overflow-wrap:anywhere}
         .lp-negative{color:var(--color-danger)}
+        /* 例外：640px 是计划卡指标栅格堆叠轨（工具业务网格密度，伴 .lp-table 横向滚动兼容），不在 980/720/420 白名单内但保留（规范 §六） */
         @media (max-width:640px){.lp-metrics{grid-template-columns:1fr}.lp-table{min-width:680px}}
         </style>
 

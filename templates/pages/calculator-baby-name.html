@@ -30,6 +30,7 @@
 
         <style>
         .name-list { display: grid; grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-4); }
+        /* 例外：640px 是姓名卡列数密度断点（工具内部网格），不在 980/720/420 白名单内但保留（规范 §六） */
         @media (min-width: 640px) { .name-list { grid-template-columns: 1fr 1fr; } }
         .name-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); }
         .name-card .nm { font-size: var(--text-xl); font-weight: 700; color: var(--color-primary); }

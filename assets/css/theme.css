@@ -467,7 +467,8 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 
-/* Bento 宽卡（热门首卡跨列） */
+/* Bento 宽卡（热门首卡跨列）
+   例外：560px 是内容密度断点（跨列需要约 2×250px 卡宽），不在 980/720/420 白名单内但保留（规范 §一 允许偏离） */
 @media (min-width: 560px) { .tool-card.is-wide { grid-column: span 2; } }
 .tool-card.is-wide .tool-card-icon { width: 54px; height: 54px; }
 .tool-card.is-wide .tool-card-icon .ico { width: 27px; height: 27px; }
@@ -602,7 +603,8 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 .noscript-tools li { margin-bottom: 6px; break-inside: avoid; font-size: var(--text-sm); }
 .noscript-tools a { color: var(--color-primary-ink); }
 .noscript-tools p { margin: 16px 0 0; color: var(--color-muted); font-size: var(--text-sm); }
-@media (max-width: 600px) {
+/* 移动端单列化：归队白名单 720 档（原 600；auto-fit 250px 轨在 601-720 会排两列窄卡，属移动布局带） */
+@media (max-width: 720px) {
   .quick-grid { grid-template-columns: 1fr; }
   .noscript-tools ul { columns: 1; }
 }
@@ -681,7 +683,8 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 .breadcrumb a { color: var(--color-muted); }
 .breadcrumb a:hover { color: var(--color-text); text-decoration: none; }
 
-/* ---------- 计算器通用布局 ---------- */
+/* ---------- 计算器通用布局 ----------
+   例外：480/640/1024 是表单字段密度断点（工具业务内部网格，规范 §六/§8.6 不纳入页面布局轨），不在 980/720/420 白名单内但保留 */
 .form-row { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
 @media (min-width: 480px) { .form-row { grid-template-columns: 1fr 1fr; } }
 
@@ -717,7 +720,8 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
 .result-explain > div { margin-top: var(--space-2); color: var(--color-muted); line-height: 1.7; overflow-wrap: anywhere; }
 .result-explain ul { margin: 0; padding-left: 1.25em; }
 .result-explain li + li { margin-top: var(--space-1); }
-@media (max-width: 767px) {
+/* 结果区移动端收紧：归队 720 档（与导航折叠同轨，原 767 与下方 min-width:721 互补） */
+@media (max-width: 720px) {
   .result-box { padding: var(--space-4); }
   .result-detail-row { align-items: flex-start; }
 }
@@ -834,8 +838,8 @@ html.reveal-on .reveal.d3 { transition-delay: 180ms; }
   }
 }
 
-/* ---------- 响应式：768px+ ---------- */
-@media (min-width: 768px) {
+/* ---------- 响应式：721px+（白名单 720 档桌面轨，原 768） ---------- */
+@media (min-width: 721px) {
   .site-nav { display: flex; }
   .bottom-nav { display: none; }
   .site-main { padding-bottom: var(--space-8); }
@@ -845,22 +849,22 @@ html.reveal-on .reveal.d3 { transition-delay: 180ms; }
   .footer-brand { grid-column: 1 / -1; }
 }
 
-/* ---------- 响应式：1024px+ 页脚单行铺满 ---------- */
-@media (min-width: 1024px) {
+/* ---------- 响应式：981px+ 页脚单行铺满（白名单 980 档桌面轨，原 1024） ---------- */
+@media (min-width: 981px) {
   .footer-inner { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.8fr; align-items: start; }
   .footer-brand { grid-column: auto; }
 }
 
-/* ---------- 响应式：900px+ 头部搜索 ---------- */
-@media (min-width: 900px) {
+/* ---------- 头部搜索辅助间距：与 721px+ 导航同轨（原 900，与 L925 的 ≥768 显示规则统一并入 721） ---------- */
+@media (min-width: 721px) {
   .header-search { display: flex; }
   .header-actions { margin-left: var(--space-1); }
 }
 
 /* ---------- 布局宽度：全屏铺满，页面级容器不设最大宽度 ---------- */
 
-/* ---------- 响应式：1024px+ PC 双栏 ---------- */
-@media (min-width: 768px) {
+/* ---------- 响应式：721px+ PC 双栏（白名单 720 档桌面轨，原误标 1024、实值 768） ---------- */
+@media (min-width: 721px) {
   .site-body { max-width: none; width: 100%; padding: 0 var(--space-5); }
   .site-sidebar {
     display: block; width: var(--sidebar-w); flex-shrink: 0;
@@ -922,7 +926,7 @@ html.reveal-on .reveal.d3 { transition-delay: 180ms; }
   background: var(--color-surface-2); border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
 }
-@media (min-width: 768px) { .header-search { display: flex; } }
+@media (min-width: 721px) { .header-search { display: flex; } }
 body[data-page="home"] .header-search { display: none; }
 .header-search input { font-size: var(--text-base); }
 
@@ -1030,7 +1034,8 @@ body[data-page="home"] .header-search { display: none; }
   color: var(--color-primary-ink); border-color: color-mix(in srgb, var(--color-primary) 30%, transparent); font-weight: var(--weight-bold, 700);
 }
 .cat-bar a.cat-bar-all::before { content: none; }
-@media (max-width: 560px) {
+/* 分类栏窄屏换行：归队 720 移动档（原 560；意图是手机带不让入口被横向滚动藏掉） */
+@media (max-width: 720px) {
   /* 分类改为可换行栅格：原先单行横向滚动会把后半段入口完全藏掉，用户看不到还有哪些分类。 */
   .cat-bar { flex-wrap: wrap; justify-content: flex-start; overflow: visible; padding: 12px var(--space-3, 12px); gap: 8px; }
   .cat-bar a { flex: 1 1 auto; justify-content: center; padding: 8px 12px; font-size: 13px; }
@@ -1057,7 +1062,8 @@ body[data-page="home"] .header-search { display: none; }
 .tool-card { transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
 .tool-card:hover, .tool-card:focus-within { box-shadow: var(--shadow-hover); border-color: var(--primary); }
 .btn-primary { box-shadow: 0 8px 22px -12px var(--primary); }
-@media (max-width: 600px) { .home-hero { padding-top: var(--space-6, 32px); padding-bottom: 20px; } .home-section { padding-top: var(--space-6, 32px); padding-bottom: var(--space-6, 32px); } }
+/* Hero 留白收紧：归队 720 移动档（原 600，属移动布局带而非内容密度） */
+@media (max-width: 720px) { .home-hero { padding-top: var(--space-6, 32px); padding-bottom: 20px; } .home-section { padding-top: var(--space-6, 32px); padding-bottom: var(--space-6, 32px); } }
 
 /* ==========================================================================
    WORKBENCH-2026 · 草料式工具工作台视觉层
