@@ -1264,11 +1264,8 @@ main[data-wb="home"] .wb-workbench { margin-top: 16px; }
 .nav-cat[data-cat="fortune"] > summary::before {
   content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75;
 }
-.nav-cat[data-cat="calc"] > summary::before { color: var(--cat-calc-ink); }
-.nav-cat[data-cat="cal"] > summary::before { color: var(--cat-cal-ink); }
-.nav-cat[data-cat="combo"] > summary::before { color: var(--cat-combo-ink); }
-.nav-cat[data-cat="other"] > summary::before { color: var(--cat-other-ink); }
-.nav-cat[data-cat="fortune"] > summary::before { color: var(--cat-fortune-ink); }
+/* unslop：顶栏分类圆点统一单强调色，分类色仅保留在工具卡标签 */
+.nav-cat[data-cat] > summary::before { color: var(--color-primary); }
 .nav-cat-panel {
   display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 70;
   width: max(260px, 100%); max-height: min(72vh, 560px); overflow: auto;
