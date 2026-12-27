@@ -130,7 +130,7 @@
         '.xt-cmdk-trigger{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border:1px solid var(--border,#8884);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.75rem;cursor:pointer;opacity:.82}',
         '.xt-cmdk-trigger:hover,.xt-cmdk-trigger:focus-visible{opacity:1;outline:2px solid var(--accent,#3b82f6)}',
         '.xt-cmdk-trigger kbd{border:1px solid var(--border,#8884);border-radius:4px;padding:0 4px;font:inherit;font-size:.68rem;opacity:.8}',
-        '.xt-cmdk-mask{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding-top:14vh}',
+        '.xt-cmdk-mask{position:fixed;inset:0;z-index:var(--z-backdrop,1040);background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding-top:14vh}',
         '.xt-cmdk-box{width:min(560px,92vw);max-height:70vh;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--card,#fff);color:var(--text,#111);box-shadow:0 20px 60px rgba(0,0,0,.35)}',
         '.xt-cmdk-input{width:100%;border:0;padding:14px 16px;font:inherit;font-size:1rem;outline:0;background:transparent;color:inherit}',
         '.xt-cmdk-list{overflow:auto;padding:6px}',
@@ -223,7 +223,7 @@
       if (e.key === 'Enter') { e.preventDefault(); go(active); }
     }
     doc.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (mask) close(); else open(); return; }
+      // Ctrl/⌘+K 由全站 quick-nav.js 统一接管，此处只保留 "/" 快捷键与页头按钮入口
       if (e.key === '/' && !mask && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) { e.preventDefault(); open(); }
     });
     doc.__xtPaletteBound = true;

@@ -9,6 +9,8 @@ tags: [xuyiheng-tools, 静态站]
 
 # xuyiheng-tools · 一珩成长笔记
 
+> 计数口径：页面 / sitemap / 条目数量一律以当前仓库 `sitemap.xml` 与构建产物为准；本 README 与 `knowledge/10-projects/xuyiheng-tools/` 中的历史数字可能漂移，不作为判据。
+
 纯静态、**零运行时依赖**的在线实用工具站（域名 `xuyiheng.com`）。由 WO-127 + WO-128 从 uni-app 工程 `main-tool` 的 H5 Web 承载平移拆分而来，独立仓库、独立部署，接入八站共用基础设施。
 
 ## 定位
