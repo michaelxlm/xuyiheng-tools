@@ -1043,8 +1043,8 @@ body[data-page="home"] .header-search { display: none; }
   .home-hero .hero-search input { width: 100%; }
 }
 
-/* ---------- 工具页：与其他页面同一分层限宽，工具为主角 ---------- */
-.site-main--flat .main-inner { max-width: var(--maxw, 1200px); margin-inline: auto; }
+/* ---------- 工具页：全宽铺满，工具为主角 ---------- */
+.site-main--flat .main-inner { max-width: none; }
 .site-main--flat .page-heading { text-align: center; }
 .site-main--flat .page-heading p { margin-left: 0; margin-right: 0; }
 .home-section#related { margin-top: var(--space-8); }
