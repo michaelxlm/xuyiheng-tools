@@ -15,7 +15,7 @@
           <div class="lt-latest-body" id="lt-latest-body"></div>
         </div>
 
-        <!-- ===== Tab 1：随机机选（现状保留） ===== -->
+        <!-- ===== Tab 1: Quick Pick (kept as-is) ===== -->
         <div class="lt-panel" role="tabpanel" id="panel-pick" aria-labelledby="tab-pick" tabindex="0">
           <form class="card" id="ltForm">
             <div class="field-grid">
@@ -32,7 +32,7 @@
           <div class="info-box mt-4"><span>🎱</span><div>本工具为模拟随机选号，与开奖结果毫无关联。彩票是公益与娱乐，请量力而行。开奖信息以官方公告为准。</div></div>
         </div>
 
-        <!-- ===== Tab 2：走势与统计分析 ===== -->
+        <!-- ===== Tab 2: Trend & Statistical Analysis ===== -->
         <div class="lt-panel" role="tabpanel" id="panel-ana" aria-labelledby="tab-ana" tabindex="0" hidden>
           <div class="card">
             <div class="lt-toolbar">
@@ -97,7 +97,7 @@
 
         </div>
 
-        <!-- ===== Tab 3：智能选号（娱乐） ===== -->
+        <!-- ===== Tab 3: Smart Pick (entertainment) ===== -->
         <div class="lt-panel" role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" tabindex="0" hidden>
           <div class="lt-warn">⚠️ 默认「仿真贴合」按真实开奖的随机过程均匀采样，使生成号码的<strong>形态分布</strong>更接近历史；热冷/均衡等加权策略仅改变号码偏好，会偏离真实分布。开奖为独立随机事件，<strong>任何算法都无法提高选中机会，也不能保证任何结果</strong>，生成号码仅供娱乐。</div>
           <form class="card" id="ltAiForm">
@@ -147,7 +147,7 @@
           </div>
         </div>
 
-        <!-- ===== Tab 4：回测验证 ===== -->
+        <!-- ===== Tab 4: Backtest Verification ===== -->
         <div class="lt-panel" role="tabpanel" id="panel-bt" aria-labelledby="tab-bt" tabindex="0" hidden>
           <div class="lt-warn">⚠️ 回测以「用过去若干期训练、逐期推算下一期」的方式，把被检验策略与纯随机机选放在同一条件下比较，给出均值差与 95% 置信区间，并新增「形态贴合度 TV」衡量生成号码与真实开奖的形态距离。结论以本次实测数据为准，不预设结果；<strong>开奖为独立随机事件，算法不能提高选中机会，形态更像也不等于更容易中奖</strong>，此模块仅用于理解统计原理。</div>
           <form class="card" id="ltBtForm">
@@ -182,7 +182,7 @@
 
         <style>
         .lt-tabs { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
-        /* 本页内确保 [hidden] 优先于 .info-box/.card 等显式 display，避免隐藏元素误显示（仅作用于本模板页） */
+        /* Ensure [hidden] overrides explicit display on .info-box/.card within this page only */
         [hidden] { display: none !important; }
         .lt-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--space-2) var(--space-3); font: inherit; font-weight: 600; color: var(--color-muted); cursor: pointer; }
         .lt-tab[aria-selected="true"] { color: var(--color-primary); border-bottom-color: var(--color-primary); }
@@ -252,7 +252,7 @@
         .lt-cmp th:first-child, .lt-cmp td:first-child { text-align: left; }
         .lt-cmp .lt-cmp-theo td { color: var(--color-muted); font-style: italic; }
         @media (max-width: 420px) { .lt-bar-item { flex-basis: 100%; } }
-        /* 走势图（逐期矩阵） */
+        /* Trend chart (per-draw matrix) */
         .lt-trend-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 calc(var(--space-4) * -1); padding: 0 var(--space-4); }
         .lt-trend { border-collapse: collapse; width: 100%; font-size: 11px; line-height: 1; }
         .lt-trend th, .lt-trend td { border: 1px solid var(--color-border); padding: 3px 4px; text-align: center; white-space: nowrap; }
@@ -263,9 +263,9 @@
         .lt-cell.on { border-radius: 3px; font-weight: 700; color: #fff; }
         .lt-trend td.lt-cell.on.red { background: #e23b3b; }
         .lt-trend td.lt-cell.on.blue { background: #2563eb; }
-        /* 着色色值集中定义在走势卡片上，表格与图例共用，避免两处配色分叉 */
+        /* Chart color tokens defined on the trend card, shared by table and legend */
         .lt-card-trend { --c-z1:#fde8e8; --c-z2:#fdf3e3; --c-z3:#e7f3ea; --c-o:#eef2ff; --c-e:#fef2f2; --c-r0:#e7f3ea; --c-r1:#fdf3e3; --c-r2:#fde8e8; }
-        /* 走势图着色模式（默认三区；可切换为奇偶 / 012路 / 无） */
+        /* Trend chart color modes (default three zones; odd/even, mod 3, or none) */
         .lt-trend[data-mode="zone"] td.z1, .lt-trend[data-mode="zone"] th.z1 { background: var(--c-z1); }
         .lt-trend[data-mode="zone"] td.z2, .lt-trend[data-mode="zone"] th.z2 { background: var(--c-z2); }
         .lt-trend[data-mode="zone"] td.z3, .lt-trend[data-mode="zone"] th.z3 { background: var(--c-z3); }
@@ -291,7 +291,7 @@
         .lt-copy-row { align-items: center; margin-top: var(--space-2); flex-wrap: wrap; }
         .lt-copy-format, .lt-csv-format { width: auto; max-width: 100%; padding: 4px 8px; font-size: 13px; }
         .lt-copy-row .form-label, .lt-modes .form-label { margin: 0; white-space: nowrap; font-size: 13px; }
-        /* 频率/遗漏点击联动高亮走势图对应列 */
+        /* Clicking frequency/omission highlights the corresponding trend column */
         .lt-pick { cursor: pointer; }
         .lt-pick.is-hl { outline: 2px solid #2563eb; outline-offset: 1px; border-radius: 4px; }
         .lt-trend td.hl, .lt-trend th.hl { box-shadow: inset 0 0 0 2px #f59e0b; }

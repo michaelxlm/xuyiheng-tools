@@ -114,23 +114,60 @@ jobs:
           [ -x "$NODE" ] || NODE=node
           $NODE scripts/build-sitemap.js --check
 
-      - name: E2E smoke (non-blocking)
+      - name: Prepare E2E (no lock, bounded)
         continue-on-error: true
         timeout-minutes: 5
         shell: bash
         run: |
           TOP="$(dirname "$GITHUB_WORKSPACE")"
           # packages 仓按设计忽略 package-lock.json；run-e2e.sh 的 npm ci 必然失败，
-          # 这里用免 lock 的 npm install + 有界超时恢复冒烟，且不阻断发布。
+          # 这里用免 lock 的 npm install + 有界超时恢复冒烟。
           E2E_DIR="$TOP/packages/e2e"
           [ -f "$E2E_DIR/package.json" ] || { echo "::warning::E2E skipped: packages/e2e 不存在"; exit 0; }
           (cd "$E2E_DIR" && npm install --no-audit --no-fund --fetch-timeout=30000 --fetch-retries=0) \
             || { echo "::warning::E2E skipped: npm install 失败"; exit 0; }
           # runner 为 Alibaba Cloud Linux（无 apt-get），Chromium 系统库已随宿主预装
           (cd "$E2E_DIR" && timeout 90 npx playwright install chromium) || true
-          (cd "$E2E_DIR" && E2E_BASE_URL=https://xuyiheng.com E2E_ROUTES=/ \
-            timeout 90 npx playwright test tests/smoke.spec.js tests/layout-width.spec.js) \
-            || echo "::warning::E2E 失败，仅告警不阻断发布"
+
+      - name: E2E smoke (blocking, local build zh/en key routes)
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          TOP="$(dirname "$GITHUB_WORKSPACE")"
+          E2E_DIR="$TOP/packages/e2e"
+          [ -f "$E2E_DIR/node_modules/@playwright/test/package.json" ] \
+            || { echo "::warning::E2E skipped: 依赖未就绪"; exit 0; }
+          # 打本次构建产物而非线上旧版，确保冒烟真正覆盖待发布内容
+          node scripts/serve.js 4173 > /tmp/xuyiheng-e2e-serve.log 2>&1 &
+          SERVE_PID=$!
+          trap 'kill "$SERVE_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 0.3; done
+          (cd "$E2E_DIR" && E2E_SITE=xuyiheng-tools E2E_BASE_URL=http://127.0.0.1:4173 \
+            E2E_VIEWPORTS=1440 \
+            E2E_ROUTES="/,/tools.html,/search.html,/en/,/calculator/tax.html,/calculator/unit.html,/tool/pdf-tools.html,/lotto.html,/combo/index.html" \
+            timeout 180 npx playwright test tests/smoke.spec.js -g '冒烟：')
+
+      - name: E2E layout, interaction & P0 regression (non-blocking)
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          TOP="$(dirname "$GITHUB_WORKSPACE")"
+          E2E_DIR="$TOP/packages/e2e"
+          [ -f "$E2E_DIR/node_modules/@playwright/test/package.json" ] \
+            || { echo "::warning::E2E skipped: 依赖未就绪"; exit 0; }
+          node scripts/serve.js 4173 > /tmp/xuyiheng-e2e-serve.log 2>&1 &
+          SERVE_PID=$!
+          trap 'kill "$SERVE_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 0.3; done
+          (cd "$E2E_DIR" && E2E_SITE=xuyiheng-tools E2E_BASE_URL=http://127.0.0.1:4173 \
+            E2E_VIEWPORTS=1440 E2E_ROUTES="/,/en/,/tools.html,/lotto.html" \
+            timeout 240 npx playwright test tests/layout-width.spec.js tests/interaction.spec.js \
+            -g '全宽铺满且宽屏多列|xuyiheng-tools 核心交互') \
+            || echo "::warning::E2E 布局/交互回归失败，仅告警不阻断发布"
+          (cd "$E2E_DIR" && E2E_BASE_URL=http://127.0.0.1:4173 E2E_VIEWPORTS=1440 \
+            timeout 240 npx playwright test tests/smoke.spec.js -g 'P0 计算器交互回归') \
+            || echo "::warning::E2E P0 回归失败，仅告警不阻断发布"
 
       - name: SEO auto-fix (canonical / hreflang / JSON-LD / dead links / orphans)
         shell: bash
@@ -181,6 +218,14 @@ jobs:
           if [ -z "$KEEP_JS" ]; then echo "::error::找不到本次构建引用的 slot-loader 指纹文件"; exit 1; fi
           ssh -i "$KEY" -o StrictHostKeyChecking=accept-new root@39.107.225.222 \
             "PRUNE_ROOT=/www/wwwroot/uni-web PRUNE_DIRS='assets .' PRUNE_HOST=xuyiheng.com PRUNE_KEEP_CHECK=/assets/js/$KEEP_JS PRUNE_REMOVE_DIRS='tests templates scripts deploy' PRUNE_REMOVE_FILES='assets/js/slot-loader.js assets/css/theme.css data/pages.json' bash /tmp/remote-prune-assets.sh"
+      - name: Report legacy directory artifacts (dry-run, fail-safe)
+        continue-on-error: true
+        shell: bash
+        run: |
+          # 旧目录式产物（calculator/*/ 等）默认只报告，不自动删除生产文件；
+          # 逐个探测 200/301 回退后才可人工带 PRUNE_APPLY=1 清理。
+          ssh -i /root/.ssh/admin.xuyiheng.com_id_ed25519 -o StrictHostKeyChecking=accept-new \
+            root@39.107.225.222 'bash -s' < deploy/prune-legacy-dirs.sh
       - name: Apply nginx 403 hardening (fail-safe)
         continue-on-error: true
         shell: bash

@@ -47,13 +47,17 @@ test('敏感本地工具与需要联网的工具一律不进离线清单', () =>
   assert.ok(eligible.every((tool) => tool.computationMode === 'local' && tool.sensitiveFields.length === 0));
 });
 
-test('离线清单只含站点入口、可离线工具页与其引用的版本化同源资源', () => {
+test('离线清单只含站点入口、可离线工具页、英文镜像与其引用的版本化同源资源', () => {
   const { errors, manifest } = offline.build();
   assert.deepEqual(errors, []);
   assert.deepEqual(manifest.pages.slice(0, 2), offline.ENTRY_PAGES);
   const eligibleUrls = registry.tools.filter((tool) => tool.offlineEligible).map((tool) => tool.url);
-  assert.deepEqual(manifest.pages.slice(2), eligibleUrls);
+  assert.deepEqual(manifest.pages.slice(2, 2 + eligibleUrls.length), eligibleUrls);
+  assert.deepEqual(manifest.pages.slice(2 + eligibleUrls.length, 4 + eligibleUrls.length), [ '/en/', '/en/index.html' ]);
+  assert.deepEqual(manifest.pages.slice(4 + eligibleUrls.length), eligibleUrls.map((u) => '/en' + u));
   assert.deepEqual(manifest.offlineTools, registry.tools.filter((tool) => tool.offlineEligible).map((tool) => tool.id));
+  assert.ok(manifest.urls.some((url) => url.includes('/assets/js/en-phrases.core.min.')),
+    '英文离线页需要预缓存按需英文短语 core 包');
 
   for (const url of manifest.urls) {
     assert.equal(url[0], '/', url + ' 必须是站内绝对路径');
@@ -115,6 +119,7 @@ test('离线清单越界条目会被安全不变量拒绝', () => {
     [ '源数据目录', Object.assign({}, manifest, { urls: manifest.urls.concat(['/data/tool-registry.json']) }) ],
     [ '未授权条目', Object.assign({}, manifest, { urls: manifest.urls.concat(['/secret.html']) }) ],
     [ '非离线工具页', Object.assign({}, manifest, { pages: manifest.pages.concat([toolById('tax').url]) }) ],
+    [ '敏感页英文镜像', Object.assign({}, manifest, { pages: manifest.pages.concat(['/en' + toolById('tax').url]) }) ],
     [ '清单外资源缺失', Object.assign({}, manifest, { urls: manifest.urls.concat(['/assets/js/不存在.min.js?v=0000000000']) }) ],
   ];
   for (const [label, tampered] of cases) {

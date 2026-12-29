@@ -31,6 +31,7 @@ const SW_REL = 'sw.js';
 /* 站点入口：site.webmanifest 的 start_url 是 /index.html，同时保留根路径 '/'，
    两者是同一文件的两个缓存键（用户从哪个入口进都能离线打开）。 */
 const ENTRY_PAGES = [ '/', '/index.html' ];
+const EN_ENTRY_PAGES = [ '/en/', '/en/index.html' ];
 
 /* 允许进入预缓存的引用前缀：只有带文件名内容哈希的同源静态资源与安装清单。
    其余绝对路径（/api/、/data/、/reports/、/sitemap.xml 等）一律不进——
@@ -49,6 +50,7 @@ function readJson(rel) {
 /** 页面 URL → 仓库内产物相对路径（构建产物即部署内容，根 = 站点根） */
 function fileOfPage(url) {
   const pathname = String(url).split('?')[0].split('#')[0];
+  if (pathname === '/en/') return 'en/index.html';
   if (pathname === '/' || pathname === '') return 'index.html';
   return decodeURIComponent(pathname.replace(/^\/+/, ''));
 }
@@ -57,11 +59,18 @@ function pathnameOf(url) {
   return String(url).split('?')[0].split('#')[0];
 }
 
-/** 从注册表推导离线页面清单（入口页 + offlineEligible 工具页），保持注册表顺序 */
+/** 从注册表推导离线页面清单（中文入口 + 可离线工具 + 对应英文镜像），保持注册表顺序 */
 function offlinePages(registry) {
   const pages = ENTRY_PAGES.slice();
   for (const tool of registry.tools || []) {
     if (tool.offlineEligible === true && pages.indexOf(tool.url) === -1) pages.push(tool.url);
+  }
+  pages.push(...EN_ENTRY_PAGES);
+  for (const tool of registry.tools || []) {
+    if (tool.offlineEligible === true) {
+      const enUrl = '/en' + tool.url;
+      if (pages.indexOf(enUrl) === -1) pages.push(enUrl);
+    }
   }
   return pages;
 }
@@ -136,15 +145,17 @@ function invariantErrors(manifest, registryOverride) {
   const errors = [];
   const byUrl = new Map((registry.tools || []).map((t) => [ t.url, t ]));
 
+  const zhOf = (p) => String(p).indexOf('/en/') === 0 ? (String(p).slice(3) || '/') : p;
   for (const url of manifest.urls || []) {
     if (url.indexOf('//') === 0 || /:\/\//.test(url)) errors.push('离线清单含外链：' + url);
     if (url.indexOf('/api/') === 0) errors.push('离线清单含接口路径：' + url);
     if (url.indexOf('/data/') === 0) errors.push('离线清单含源数据目录：' + url);
-    if (pathnameOf(url).indexOf(ASSET_PREFIX) !== 0 && EXTRA_ALLOW.indexOf(pathnameOf(url)) === -1
-      && ENTRY_PAGES.indexOf(pathnameOf(url)) === -1 && !byUrl.has(pathnameOf(url))) {
+    const p = pathnameOf(url);
+    if (p.indexOf(ASSET_PREFIX) !== 0 && EXTRA_ALLOW.indexOf(p) === -1
+      && ENTRY_PAGES.indexOf(zhOf(p)) === -1 && !byUrl.has(zhOf(p))) {
       errors.push('离线清单含未授权条目：' + url);
     }
-    if (pathnameOf(url).indexOf(ASSET_PREFIX) === 0 && !fs.existsSync(path.join(ROOT, pathnameOf(url).replace(/^\/+/, '')))) {
+    if (p.indexOf(ASSET_PREFIX) === 0 && !fs.existsSync(path.join(ROOT, p.replace(/^\/+/, '')))) {
       errors.push('离线清单指向缺失资源：' + url);
     }
   }
@@ -155,8 +166,9 @@ function invariantErrors(manifest, registryOverride) {
     if (!offline && (manifest.pages || []).indexOf(tool.url) !== -1) errors.push('不可离线工具进入清单：' + tool.id);
   }
   for (const page of manifest.pages || []) {
-    if (ENTRY_PAGES.indexOf(page) === -1 && !byUrl.has(page)) errors.push('离线清单含未注册页面：' + page);
-    else if (byUrl.has(page) && byUrl.get(page).offlineEligible !== true) errors.push('离线清单含非离线工具页：' + page);
+    const zh = zhOf(page);
+    if (ENTRY_PAGES.indexOf(zh) === -1 && !byUrl.has(zh)) errors.push('离线清单含未注册页面：' + page);
+    else if (byUrl.has(zh) && byUrl.get(zh).offlineEligible !== true) errors.push('离线清单含非离线工具页：' + page);
   }
   return errors;
 }

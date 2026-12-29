@@ -11,9 +11,10 @@
  *
  * 离线范围口径（唯一事实源 = 工具注册表的 offlineEligible）
  *   offlineEligible = computationMode === 'local' && sensitiveFields.length === 0
- *   即只有「纯本地计算、且输入不含敏感字段」的工具页进清单。API / HYBRID 页
- *   离线算不出结果，缓存它们等于把不可用的页面伪装成可离线；含薪资、出生信息、
- *   健康数据等敏感字段的页面即使本地可算，也不把副本落到设备共享缓存里。
+ *   即只有「纯本地计算、且输入不含敏感字段」的工具页进清单，并同步预缓存其 /en/
+ *   英文镜像及英文按需短语包。API / HYBRID 页离线算不出结果，缓存它们等于把
+ *   不可用的页面伪装成可离线；含薪资、出生信息、健康数据等敏感字段的页面即使
+ *   本地可算，也不把副本落到设备共享缓存里。
  *
  * 拦截边界（宁可不接管，也不错缓存）
  *   - 跨域请求全部透传：api.xuyiheng.com 接口、/public/ai-widget.js、广告券位；
@@ -23,7 +24,7 @@
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
 
-var CACHE_NAME = "xuyiheng-tools-7c09c49f59";
+var CACHE_NAME = "xuyiheng-tools-56a7ea558e";
 var CACHE_PREFIX = 'xuyiheng-tools-';
 var PRECACHE_URLS = [
   "/",
@@ -55,6 +56,35 @@ var PRECACHE_URLS = [
   "/tool/image-studio.html",
   "/tool/pdf-tools.html",
   "/combo/workflow.html",
+  "/en/",
+  "/en/index.html",
+  "/en/calculator/unit.html",
+  "/en/calculator/pension.html",
+  "/en/calculator/decoration.html",
+  "/en/calculator/size.html",
+  "/en/calculator/scientific.html",
+  "/en/calculator/discount.html",
+  "/en/calculator/date-calc.html",
+  "/en/calculator/due-date.html",
+  "/en/calculator/pace.html",
+  "/en/calculator/pet-age.html",
+  "/en/calculator/percentage.html",
+  "/en/calculator/overtime.html",
+  "/en/calculator/height-predict.html",
+  "/en/calculator/fuel-cost.html",
+  "/en/probability.html",
+  "/en/random.html",
+  "/en/vision.html",
+  "/en/lotto.html",
+  "/en/tool/json-formatter.html",
+  "/en/tool/regex-tester.html",
+  "/en/tool/encoder.html",
+  "/en/tool/timestamp.html",
+  "/en/tool/uuid.html",
+  "/en/tool/markdown.html",
+  "/en/tool/image-studio.html",
+  "/en/tool/pdf-tools.html",
+  "/en/combo/workflow.html",
   "/assets/css/editorial-grid.SzNKhhpMqk.css",
   "/assets/css/site-shell.wEUZu-p64F.css",
   "/assets/css/theme.min.Z8un1FHvG2.css",
@@ -94,8 +124,12 @@ var PRECACHE_URLS = [
   "/assets/js/compare.min.mSGw1MtDYx.js",
   "/assets/js/core/result-view.min.usyoABjs1d.js",
   "/assets/js/core/result.min.iKzMR7wFAt.js",
+  "/assets/js/en-phrases.core.min.3B7-FMtZxx.js",
+  "/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js",
+  "/assets/js/en-phrases.g-combo.min.EMnRofrGS1.js",
+  "/assets/js/en-phrases.g-tools.min.9QT5Ei-Huz.js",
   "/assets/js/history.min.NixonSsEeM.js",
-  "/assets/js/http-api.min.o4BEWsjTre.js",
+  "/assets/js/http-api.min.oY-DVcGx5H.js",
   "/assets/js/layout.min.fdruZkueLf.js",
   "/assets/js/pages/calculator-discount.min.puxB3-LhH2.js",
   "/assets/js/pages/calculator-percentage.min.q2xwG8MgEu.js",
@@ -115,9 +149,11 @@ var PRECACHE_URLS = [
   "/assets/js/pages/tool-uuid.min.j6dJRN9kJ4.js",
   "/assets/js/pages/vision.min.aSgiIVLe_o.js",
   "/assets/js/quick-nav.min.vUoFQSHCOZ.js",
+  "/assets/js/site-i18n.en.min.AQ7ngqmg2w.js",
+  "/assets/js/site-registry.en.min.GvknMpQQY0.js",
   "/assets/js/site-registry.xA8JfqOEve.js",
   "/assets/js/site-shell.as2dhxD0a3.js",
-  "/assets/js/slot-loader.Bp9bxtSPcN.js",
+  "/assets/js/slot-loader.Uf5iMpBxU_.js",
   "/assets/js/sw-register.min.zsolTm4YYs.js",
   "/assets/js/tool-core.min.rVGoIvbW5F.js",
   "/assets/js/tool-state.min.ji9IfBbY4I.js",
@@ -159,7 +195,36 @@ var OFFLINE_PAGES = [
   "/tool/markdown.html",
   "/tool/image-studio.html",
   "/tool/pdf-tools.html",
-  "/combo/workflow.html"
+  "/combo/workflow.html",
+  "/en/",
+  "/en/index.html",
+  "/en/calculator/unit.html",
+  "/en/calculator/pension.html",
+  "/en/calculator/decoration.html",
+  "/en/calculator/size.html",
+  "/en/calculator/scientific.html",
+  "/en/calculator/discount.html",
+  "/en/calculator/date-calc.html",
+  "/en/calculator/due-date.html",
+  "/en/calculator/pace.html",
+  "/en/calculator/pet-age.html",
+  "/en/calculator/percentage.html",
+  "/en/calculator/overtime.html",
+  "/en/calculator/height-predict.html",
+  "/en/calculator/fuel-cost.html",
+  "/en/probability.html",
+  "/en/random.html",
+  "/en/vision.html",
+  "/en/lotto.html",
+  "/en/tool/json-formatter.html",
+  "/en/tool/regex-tester.html",
+  "/en/tool/encoder.html",
+  "/en/tool/timestamp.html",
+  "/en/tool/uuid.html",
+  "/en/tool/markdown.html",
+  "/en/tool/image-studio.html",
+  "/en/tool/pdf-tools.html",
+  "/en/combo/workflow.html"
 ];
 
 /* 预缓存逐条写入而非 addAll：单个资源 404 不应让整次安装失败（安装失败会让

@@ -122,6 +122,16 @@ function run() {
     if (!html.includes('hreflang="zh-CN"') || !html.includes('hreflang="en"')) {
       errors.push('英文版缺少双向 hreflang：en/' + out);
     }
+    // 英文 SEO 元信息与可见正文不得残留中文（白名单：语言切换/备案号；polyphone 汉字读音示例例外）
+    const kw = /<meta name="keywords" content="([^"]*)"/i.exec(html);
+    if (kw && CJK.test(kw[1])) errors.push('英文版 keywords 残留中文：en/' + out);
+    if (r.path !== 'tool/polyphone') {
+      const visible = html
+        .replace(/<head[\s\S]*?<\/head>/gi, '')
+        .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, '')
+        .replace(/中文版|京ICP备18062653号-13/g, '');
+      if (CJK.test(visible)) errors.push('英文版可见正文残留中文：en/' + out);
+    }
     const zhFaq = Array.isArray(r.faq) && r.faq.filter((f) => f && f.q && f.a);
     const map = enFaq[r.path];
     if (zhFaq && zhFaq.length) {

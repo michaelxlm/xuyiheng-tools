@@ -222,6 +222,14 @@ function englishDesc(route, i18n) {
   if (route.path === 'privacy') return i18n.ui.privacyBody;
   return i18n.ui.discoverBody;
 }
+/** 英文关键词由英文标题/站点名/分类单源派生，避免中文 keywords 残留（SEO） */
+function englishKeywords(route, i18n) {
+  const title = englishTitle(route, i18n).split(' - ')[0];
+  const words = [ title, i18n.site.name, i18n.ui.allTools, i18n.ui.local, i18n.ui.api ];
+  const cat = String(route.category || route.cat || '');
+  if (cat && i18n.categories[cat]) words.push(i18n.categories[cat]);
+  return [...new Set(words.filter(Boolean))].join(', ');
+}
 
 function withAlternates(html, zh, en) {
   const tag = '<link rel="alternate" hreflang="zh-CN" href="' + zh + '">\n' +
@@ -270,8 +278,16 @@ function run() {
   const phrases = loadPhrases();
   const enFaq = loadEnFaq();
   const enRegistry = manifest['/assets/js/site-registry.en.min.js'] || '/assets/js/site-registry.en.min.js';
-  const enPhrases = manifest['/assets/js/en-phrases.min.js'] || '/assets/js/en-phrases.min.js';
+  const enPhrasesCore = manifest['/assets/js/en-phrases.core.min.js'] || '/assets/js/en-phrases.core.min.js';
   const enI18n = manifest['/assets/js/site-i18n.en.min.js'] || '/assets/js/site-i18n.en.min.js';
+  const phraseChunks = {};
+  for (const [ key, url ] of Object.entries(manifest)) {
+    const m = /^\/assets\/js\/en-phrases\.g-([a-z0-9-]+)\.min\.js$/.exec(key);
+    if (m) phraseChunks[m[1]] = url;
+  }
+  const aliasOf = require('./build-en-phrases').aliasOf;
+  const toolCategoryByUrl = new Map((readJson('data/tool-registry.json').tools || [])
+    .map((t) => [ t.url, t.category ]));
   let written = 0;
 
   for (const route of routes) {
@@ -292,6 +308,7 @@ function run() {
       .replace('<html lang="zh-CN"', '<html lang="en"')
       .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(englishTitle(route, i18n)) + '</title>')
       .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(englishDesc(route, i18n)) + '">')
+      .replace(/<meta name="keywords" content="[^"]*">/, '<meta name="keywords" content="' + esc(englishKeywords(route, i18n)) + '">')
       .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(englishTitle(route, i18n)) + '">')
       .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(englishDesc(route, i18n)) + '">')
       .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(englishTitle(route, i18n)) + '">')
@@ -346,10 +363,14 @@ function run() {
       .replace(/'其他工具'/g, "'" + i18n.categories.other + "'")
       .replace(/'命理星盘'/g, "'" + i18n.categories.fortune + "'")
       .replace(/'文本工具'/g, "'" + i18n.categories.text + "'");
-    // 运行期英文兜底翻译器 + 同单源短语词典（仅 /en/ 页加载，翻译动态生成的文案）
-    h = h.replace(/<\/body>/i,
-      '  <script src="' + enPhrases + '" defer></script>\n' +
-      '  <script src="' + enI18n + '" defer></script>\n</body>');
+    // 运行期英文兜底翻译器 + 按需短语分包（core + 当前路由所属分类，仅 /en/ 页加载）
+    const routeUrl = route.path === 'index' ? '/' : '/' + route.path + '.html';
+    const category = toolCategoryByUrl.get(routeUrl) || route.category || '';
+    const chunk = phraseChunks[aliasOf(category)];
+    const phraseTags = '  <script src="' + enPhrasesCore + '" defer></script>\n' +
+      (chunk ? '  <script src="' + chunk + '" defer></script>\n' : '') +
+      '  <script src="' + enI18n + '" defer></script>\n</body>';
+    h = h.replace(/<\/body>/i, phraseTags);
 
     const dest = outPathOf(route);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
