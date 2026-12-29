@@ -109,7 +109,10 @@ function run() {
   });
 
   // 英文镜像完整性：每个路由的 /en/ 页面须存在且声明 lang="en" 与双向 hreflang
-  let enCount = 0;
+  // 英文 FAQ 单一事实源：data/i18n/en-faq/*.json 与 pages.json 逐条对齐，且 JSON-LD FAQPage 无中文残留
+  const enFaq = require('./build-en').loadEnFaq();
+  const CJK = /[\u4e00-\u9fff]/;
+  let enCount = 0, enFaqCount = 0;
   routes.forEach((r) => {
     const out = String(r.output || (r.path === 'index' ? 'index.html' : r.path + '.html'));
     const enFile = path.join(ROOT, 'en', out);
@@ -119,6 +122,61 @@ function run() {
     if (!html.includes('hreflang="zh-CN"') || !html.includes('hreflang="en"')) {
       errors.push('英文版缺少双向 hreflang：en/' + out);
     }
+    const zhFaq = Array.isArray(r.faq) && r.faq.filter((f) => f && f.q && f.a);
+    const map = enFaq[r.path];
+    if (zhFaq && zhFaq.length) {
+      if (!Array.isArray(map) || map.length !== zhFaq.length) {
+        errors.push('英文 FAQ 映射与 pages.json 不一致：' + r.path);
+      } else {
+        map.forEach((item, i) => {
+          enFaqCount++;
+          // tool/polyphone 的释义需保留汉字示例（如 银行（háng）），其余问答须纯英文
+          if (CJK.test(item.q) || (r.path !== 'tool/polyphone' && CJK.test(item.a))) {
+            errors.push('英文 FAQ 含中文：' + r.path + '#' + i);
+          }
+        });
+      }
+      // 迁移桩页（如 word-count / ip-query）中文产物本身不输出 FAQPage，英文侧保持一致
+      const zhFile = path.join(ROOT, out);
+      const zhHasFaqLd = fs.existsSync(zhFile) &&
+        /<script type="application\/ld\+json">[\s\S]*?"FAQPage"/.test(fs.readFileSync(zhFile, 'utf8'));
+      if (zhHasFaqLd) {
+        const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i.exec(html);
+        let faqNode = null;
+        try {
+          const doc = JSON.parse(ld[1]);
+          faqNode = (doc['@graph'] || []).find((n) => n['@type'] === 'FAQPage');
+        } catch (e) { /* 解析失败计入下方错误 */ }
+        if (!faqNode || faqNode.inLanguage !== 'en') errors.push('英文版缺少 en FAQPage JSON-LD：en/' + out);
+        else if (!Array.isArray(faqNode.mainEntity) || faqNode.mainEntity.length !== zhFaq.length) {
+          errors.push('英文版 FAQPage 条目数不一致：en/' + out);
+        } else {
+          faqNode.mainEntity.forEach((item, i) => {
+            // 与英文 FAQ 单一事实源逐字一致，杜绝中英混杂或过期文案
+            if (map && (item.name !== map[i].q || item.acceptedAnswer.text !== map[i].a)) {
+              errors.push('英文版 FAQPage 与 en-faq 源不一致：en/' + out + '#' + i);
+            }
+            if (CJK.test(item.name) || (r.path !== 'tool/polyphone' && CJK.test(item.acceptedAnswer.text))) {
+              errors.push('英文版 FAQPage 残留中文：en/' + out + '#' + i);
+            }
+          });
+        }
+      }
+    } else if (map) {
+      errors.push('英文 FAQ 映射多余于 pages.json：' + r.path);
+    }
+    // 英文 JSON-LD 全量无中文（仅 tool/polyphone 的汉字读音示例例外）
+    const ldAll = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i.exec(html);
+    if (ldAll) {
+      try {
+        const doc = JSON.parse(ldAll[1]);
+        (function visit(o) {
+          if (typeof o === 'string') {
+            if (CJK.test(o) && r.path !== 'tool/polyphone') errors.push('英文版 JSON-LD 残留中文：en/' + out);
+          } else if (o && typeof o === 'object') Object.values(o).forEach(visit);
+        })(doc);
+      } catch (e) { errors.push('英文版 JSON-LD 解析失败：en/' + out); }
+    }
     enCount++;
   });
 
@@ -126,7 +184,7 @@ function run() {
     console.error('[check-tools-sync] 失败（' + errors.length + ' 处不一致）：\n  ' + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('[check-tools-sync] 通过：' + toolUrls.size + ' 个独立工具 + 1 个汇总页全部在侧栏可见，侧栏无死链；英文镜像 ' + enCount + ' 页完整');
+  console.log('[check-tools-sync] 通过：' + toolUrls.size + ' 个独立工具 + 1 个汇总页全部在侧栏可见，侧栏无死链；英文镜像 ' + enCount + ' 页完整，英文 FAQ ' + enFaqCount + ' 条与源一致');
 }
 
 module.exports = { run };

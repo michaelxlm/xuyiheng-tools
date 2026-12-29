@@ -1,0 +1,122 @@
+{
+  "calculator/overtime": [
+    {"q": "Where do the multipliers come from?", "a": "They follow the common labor-law rates of 1.5× for weekdays, 2× for rest days and 3× for statutory holidays."},
+    {"q": "How is hourly pay derived?", "a": "Monthly salary is converted to daily and hourly pay using standard paid days per month, then multiplied by the overtime multiplier and hours."},
+    {"q": "Can I claim the result directly as wages?", "a": "For reference only; your company's payroll policy and local regulations determine actual payment."},
+    {"q": "What do I need to enter?", "a": "Monthly salary and overtime hours by category; the page summarizes each separately."}
+  ],
+  "calculator/height-predict": [
+    {"q": "Which formula is used?", "a": "The common mid-parental target height method: boy = (father + mother + 13) ÷ 2, girl = (father + mother − 13) ÷ 2, with an upper and lower range."},
+    {"q": "How accurate is the prediction?", "a": "It only reflects genetic potential; nutrition, sleep, exercise and health cause considerable variation."},
+    {"q": "What do I need to enter?", "a": "Father's height, mother's height and the child's sex (use consistent units)."},
+    {"q": "Is it a medical conclusion?", "a": "No. For growth and development concerns, consult a pediatrician or endocrinologist."}
+  ],
+  "calculator/fuel-cost": [
+    {"q": "How is fuel consumption per 100 km calculated?", "a": "Fuel added is divided by distance traveled and multiplied by 100 to get liters per 100 km."},
+    {"q": "What inputs are needed?", "a": "Distance traveled and fuel added in liters, plus optional fuel price for cost per kilometer."},
+    {"q": "Why does it differ from the dashboard reading?", "a": "The dashboard uses instantaneous or trip-based conditions, while this tool uses fill-up and mileage records; methods and time windows differ."},
+    {"q": "Is my data uploaded?", "a": "No. Calculation runs locally in your browser and your inputs are not uploaded."}
+  ],
+  "calendar/solar-term": [
+    {"q": "Are solar-term dates the same every year?", "a": "Not exactly. A solar term is determined by the moment the sun reaches a specified ecliptic longitude, so the calendar date can vary by a day or two between years."},
+    {"q": "Why are full-year results loaded one by one?", "a": "The API returns one solar term per call; the page loads them serially with pacing to avoid concurrency failures and caches results."},
+    {"q": "Is the data source reliable?", "a": "Solar-term dates and folklore content come from the Tianxing data API; when unavailable, the page states this clearly rather than substituting local data."}
+  ],
+  "calendar": [
+    {"q": "What is the difference between a perpetual calendar and an almanac?", "a": "A perpetual calendar focuses on long-range Gregorian/lunar date conversion and lookup; a traditional almanac adds daily auspicious/inauspicious activities, auspicious and inauspicious influences, clashes and solar terms. This page provides both."},
+    {"q": "Are the lunar date, stem-branch and zodiac accurate?", "a": "They are computed with local astronomical algorithms for common years and generally match standard lunar calendars; for extreme dates across centuries or with leap months, consult an authoritative lunar calendar."},
+    {"q": "Why are daily auspicious notes or solar terms sometimes missing?", "a": "Auspicious notes, solar terms, festivals and clashes are folklore and astronomical data fetched online; offline or when the API has no data, only locally computable lunar/stem-branch/zodiac information is shown."},
+    {"q": "Can almanac 'do / avoid' notes guide decisions?", "a": "They are traditional folklore with no scientific basis, for cultural interest and entertainment only; for health, finance, travel or other major decisions, rely on real conditions and professional advice."}
+  ],
+  "calendar/daily-guide": [
+    {"q": "Are auspicious notes and horoscopes trustworthy?", "a": "They are traditional folklore and entertainment with no scientific basis; do not make important decisions based on them."},
+    {"q": "Do I need an internet connection?", "a": "Some data (such as daily notes and horoscopes) may require online lookup, so display may be incomplete offline."},
+    {"q": "What is the lunch suggestion?", "a": "A light, fun suggestion, not a nutrition or medical prescription; consider your own needs."},
+    {"q": "Does the content change daily?", "a": "Content is updated by date as a daily novelty reference."}
+  ],
+  "calendar/countdown": [
+    {"q": "Which types are supported?", "a": "Common ones include countdowns, anniversaries, age calculation and working-day calculation."},
+    {"q": "How is a 'working day' defined?", "a": "Usually Monday to Friday; whether statutory holidays are excluded is stated on the page."},
+    {"q": "Is it accurate across leap years?", "a": "It uses Gregorian rules including leap years and is reliable for common year ranges."},
+    {"q": "How is age calculated?", "a": "From the difference between the birth date and the chosen date, as completed years or total days; mind the convention on the birthday itself."}
+  ],
+  "combo/buy-house": [
+    {"q": "How does the 140 m² deed-tax threshold work?", "a": "Since 2024-12-01, first and second homes up to and including 140 m² are taxed at 1%; above that, first homes are 1.5% and second homes 2%. Third and subsequent homes require entering the local rate."},
+    {"q": "Why is there no default commercial loan rate?", "a": "Actual rates depend on city policy, bank quotes and borrower profile. Enter your bank's actual quote; sample rates are not presented as the current LPR."},
+    {"q": "What is the difference between cash needed before signing and total purchase cost?", "a": "Cash before signing covers down payment, deed tax, buyer-paid agent fee and other upfront costs; total purchase cost includes the property price, loan interest and taxes/fees without double-counting the down payment."},
+    {"q": "How is the agent fee calculated?", "a": "Agent fees are negotiated between the parties with no nationwide statutory percentage. Enter the contractual or agreed rate; leaving it blank means it is excluded."},
+    {"q": "Does passing the stress test guarantee affordability?", "a": "No. It is a scenario calculation under given income and rate shocks, not a bank approval or a forecast of future income, rates or prices."},
+    {"q": "Does carried-over data calculate automatically?", "a": "No. The target page shows the source; review and calculate manually, or clear the carried values to restore originals. Financial pages do not use generic auto-share links."}
+  ],
+  "combo/buy-car": [
+    {"q": "Why isn't NEV purchase tax zero?", "a": "For 2026–2027, eligible models are taxed at half the base amount, with a reduction capped at CNY 15,000 per NEV passenger car; verify the valid model catalog and tax-exemption label before checking eligibility."},
+    {"q": "What is the difference between MSRP and invoice price?", "a": "MSRP is for comparing discounts, while the auto loan is based on the tax-inclusive invoice price; purchase tax uses the tax-exclusive invoice price first and MSRP cannot replace the transaction price."},
+    {"q": "Why are there no default insurance or auto-loan rates?", "a": "Insurance and loan quotes depend on model, region, lender and plan. Enter actual quotes; blank means excluded."},
+    {"q": "What is the difference between cash needed before signing and the on-the-road price?", "a": "Cash before signing is the down payment plus taxes, entered purchase costs and first-year insurance; the on-the-road price excludes loan interest and future ownership costs."},
+    {"q": "Does total holding-period cost include depreciation and resale value?", "a": "No. Cash purchases accumulate the full transaction price; loans accumulate principal and interest paid during the holding period plus settlement of remaining principal at its end, then add energy, maintenance, parking, other costs and insurance over the same holding years."},
+    {"q": "Does carried-over life-plan data calculate automatically?", "a": "No. The target page shows the source and awaits review; you can edit or clear carried values. Monthly payments and ownership costs use two separate entry points."}
+  ],
+  "combo/health-check": [
+    {"q": "How is BMI calculated and how accurate is it?", "a": "BMI = weight ÷ height², a screening metric that does not distinguish muscle from fat. Adult categories follow WS/T 428—2013 but cannot serve as an individual health diagnosis."},
+    {"q": "Why are adult categories and BMR hidden for ages 5–17?", "a": "Children and adolescents require age- and sex-specific BMI percentiles or growth curves. This tool has no built-in growth reference and shows only the BMI number, without adult categories, BMR/TDEE or Navy body-fat conclusions."},
+    {"q": "Why are body-fat percentage and TDEE only estimates?", "a": "Body fat uses the US Navy circumference formula, where tape position, tightness and repeat variation all matter; TDEE uses Mifflin-St Jeor with a typical activity multiplier rather than measured expenditure."},
+    {"q": "Does adding an old record change my current weight?", "a": "No. Records are sorted by measurement date newest first, then by saved time within the same day; backfilling an older date does not alter current weight."},
+    {"q": "Is health data uploaded, and what if storage fails?", "a": "Calculation runs locally in the browser and records are written only to this browser's localStorage, never uploaded. If storage is disabled, full or fails, a clear message is shown while the current result remains viewable."},
+    {"q": "Can I use the results as a diagnosis?", "a": "No. Results are for screening and self-tracking; for abnormal symptoms, persistent weight changes or child growth concerns, consult a doctor or pediatric professional."}
+  ],
+  "combo/fun-test": [
+    {"q": "Are these tests accurate?", "a": "They are for entertainment only, with no scientific or astrological basis; do not make important decisions based on them."},
+    {"q": "Do you save my answers?", "a": "Results are mostly generated instantly from the selected options; refer to the site's privacy notice for details."},
+    {"q": "Can horoscopes guide my life?", "a": "For entertainment and reference only."},
+    {"q": "Are they suitable for minors?", "a": "Light entertainment only; view rationally and avoid overindulgence."}
+  ],
+  "combo/finance-toolkit": [
+    {"q": "Which tools are included?", "a": "Compound interest, fixed-term deposits, inflation, exchange rates and loan comparison."},
+    {"q": "Are return projections accurate?", "a": "All assume the rate and horizon you enter; actual returns are uncertain."},
+    {"q": "Whose exchange rate is used?", "a": "Reference rates come from the data source and live market prices; conversions are approximate."},
+    {"q": "Can I use it as an investment basis?", "a": "No. Investing involves risk; consult a licensed professional for major decisions."}
+  ],
+  "combo/life-plan": [
+    {"q": "Do asset projections and goal timing use the same assumptions?", "a": "Yes. Both use the effective annual rate, monthly compounding and your chosen beginning- or end-of-month contributions; goal timing is rounded up to a whole month."},
+    {"q": "Does a negative balance ever show a goal as achieved?", "a": "No. A negative balance shows a cash-flow deficit and depleted assets; a finite achievement time appears only when asset growth or debt release genuinely supports the goal."},
+    {"q": "Is the 4% withdrawal rate a guarantee?", "a": "No. It is an editable planning assumption affected by retirement horizon, allocation, expenses, inflation and sequence of returns."},
+    {"q": "Is my financial data uploaded?", "a": "Pure calculation stays on your device and plans are saved only in this browser. When you explicitly bridge to another tool, only whitelisted target values briefly travel in a labeled link that you can review and clear."},
+    {"q": "Can it replace a financial planner?", "a": "No. Results are deterministic scenarios, not investment, tax or legal advice."}
+  ],
+  "combo/color-lab": [
+    {"q": "Is the color personality test accurate?", "a": "It is a lighthearted novelty with no psychological diagnostic value."},
+    {"q": "How do I generate color palettes?", "a": "Palette features have moved to our sister site 'CS Color Palette'; this page provides a direct link."},
+    {"q": "Where can I see traditional Chinese colors?", "a": "Traditional color names and values are maintained in 'CS Color Palette'; use the in-page button to visit."}
+  ],
+  "combo/index": [
+    {"q": "What are scenario flows?", "a": "They chain related calculators into one decision flow covering home buying, car buying, health, finance, life planning and fun tests."},
+    {"q": "Can I rely solely on the results?", "a": "No. Tools provide ranges and references; combine them with your actual situation and professional advice."}
+  ],
+  "probability": [
+    {"q": "How is probability defined?", "a": "Probability = favorable outcomes ÷ all equally likely outcomes, between 0 and 1, often shown as a percentage."},
+    {"q": "What inputs are needed?", "a": "Usually the number of favorable outcomes and total outcomes (non-negative integers with total ≥ favorable), used to compute the probability and its complement."},
+    {"q": "Are the results accurate?", "a": "The arithmetic is exact for correct inputs; whether it reflects a real event depends on your model assumptions."},
+    {"q": "Does a 1% chance mean one win in 100 tries for sure?", "a": "No. Each trial is independent; 1% is the chance of a single event, and the probability of at least one success in n tries is 1−(1−p)^n, not a certainty."}
+  ],
+  "random": [
+    {"q": "Are the numbers truly random?", "a": "No. Browsers use pseudo-random algorithms with very long periods, sufficient for draws and testing; for passwords or keys use a dedicated cryptographic random source."},
+    {"q": "Which parameters can I set?", "a": "Typically minimum, maximum and count; values are drawn within the inclusive range (whether repeats are allowed depends on the page option)."},
+    {"q": "Are my inputs uploaded?", "a": "No. The range and results are computed locally and are neither uploaded nor recorded."},
+    {"q": "Can generated numbers repeat?", "a": "It depends on the setting: repeats are possible when allowed; when unique draws are required, the count cannot exceed the size of the range."}
+  ],
+  "vision": [
+    {"q": "Is this eye chart test accurate?", "a": "For reference only. Screen pixel density, size, brightness and viewing distance affect results, so it cannot replace a standardized chart; get a professional eye exam for an accurate prescription."},
+    {"q": "What distance should I keep?", "a": "Keep a steady distance of roughly one to two arm lengths in normal lighting; changes in distance or light affect the result."},
+    {"q": "How often should I check my vision?", "a": "Adults can self-check annually and have regular professional exams; frequent screen users, adolescents and people over 40 should check more often, and sudden vision loss or eye pain requires immediate medical attention."},
+    {"q": "Can children use it?", "a": "Only as a rough reference; children's cooperation and ability to report are limited, so a professional ophthalmology exam is recommended."}
+  ],
+  "tool/air-quality": [
+    {"q": "What does the AQI value mean?", "a": "AQI is a dimensionless composite index of multiple pollutants: 0–50 good, 51–100 moderate, 101–150 lightly polluted; higher values indicate greater health impact."},
+    {"q": "Why can't I find my small city's monitoring station?", "a": "The API covers over 300 cities nationwide; smaller areas generally return the nearest prefecture-level city's data, with the actual monitoring area labeled."},
+    {"q": "How often is the data updated?", "a": "Monitoring data refreshes at each station's own frequency and the result shows its timestamp; query results are cached for 30 minutes."}
+  ],
+  "tool/idiom": [
+    {"q": "What if an idiom isn't found?", "a": "Check that it is written in the standard four-character form; some rare idioms or variant spellings may not be in the dictionary."},
+    {"q": "What is the difference between meaning and origin?", "a": "The meaning explains definition and usage, while the origin notes the literary source and background story; together they give a fuller understanding."}
+  ]
+}

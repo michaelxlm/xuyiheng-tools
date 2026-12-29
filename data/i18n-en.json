@@ -45,7 +45,16 @@
     "privacyHeading": "Privacy Policy",
     "privacyBody": "We do not require accounts and do not collect personal information. Local calculation inputs stay in your browser. Online lookup tools send only the parameters needed for the query. Usage history, favorites, workflows and display preferences are stored locally in your browser.",
     "discoverHeading": "Discover",
-    "discoverBody": "Curated picks: home and car buying guides, health checks, finance toolkit, text utilities and daily tools."
+    "discoverBody": "Curated picks: home and car buying guides, health checks, finance toolkit, text utilities and daily tools.",
+    "authorDescription": "Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences."
+  },
+  "pages": {
+    "fortune/share": ["Reading Snapshot", "Read-only view of a shared astrology result snapshot valid for 24 hours; excludes birth date, time, coordinates and question text."],
+    "calculator/word-count": ["Word Count (Migrated)", "Word count has moved to our sister site Visitor Site · Text Processing, with live counts of characters, Chinese characters, words and paragraphs. This page redirects automatically."],
+    "calculator/ip-query": ["IP Lookup (Migrated)", "IP geolocation has moved to our sister site Visitor Site · IP Lookup for location and ISP queries. This page redirects automatically."],
+    "embed": ["Embed Guide", "Embed Yiheng Notes widgets in your blog, portfolio or dashboard with a single iframe snippet, showing popular online tools with attribution. Any site can embed without application or registration."],
+    "report": ["Monthly Tool Popularity Report", "Aggregated real visit popularity (PV / UV rankings) for tool pages on Yiheng Notes over the previous calendar month, updated monthly, free and open with no sign-up. Data reflects site browsing only."],
+    "mcp-guide": ["MCP Usage Guide", "Connect calendar conversion, color palettes, daily cards and more to your own AI projects via MCP. Free forever, no API key needed — copy the config and go."]
   },
   "tools": {
     "/calculator/tax.html": ["Income Tax Calculator", "Take-home pay, deductions and brackets"],

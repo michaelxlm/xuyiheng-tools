@@ -28,6 +28,62 @@ function loadPhrases() {
   }
   return merged;
 }
+/** 英文 FAQ 单一事实源：data/i18n/en-faq/*.json 与 data/pages.json 的 route.faq 逐条对齐 */
+function loadEnFaq() {
+  const dir = path.join(ROOT, 'data', 'i18n', 'en-faq');
+  const merged = {};
+  if (!fs.existsSync(dir)) return merged;
+  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+    Object.assign(merged, JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')));
+  }
+  return merged;
+}
+/** 用英文单一事实源整体替换 JSON-LD 的 FAQPage / WebApplication.description / Person.description */
+function applyEnJsonLd(html, route, enFaq, i18n) {
+  const zhFaq = Array.isArray(route.faq) && route.faq.filter((f) => f && f.q && f.a);
+  let mainEntity = null;
+  if (zhFaq && zhFaq.length) {
+    const en = enFaq[route.path];
+    if (!Array.isArray(en) || en.length !== zhFaq.length) {
+      throw new Error('英文 FAQ 映射缺失或条数不一致：' + route.path +
+        '（中文 ' + zhFaq.length + ' / 英文 ' + (en ? en.length : 0) + '）');
+    }
+    mainEntity = en.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a }
+    }));
+  }
+  const desc = englishDesc(route, i18n);
+  const title = englishTitle(route, i18n);
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/gi, (m, open, body, close) => {
+    let doc;
+    try { doc = JSON.parse(body); } catch (e) { return m; }
+    let changed = false;
+    const visit = (node) => {
+      if (!node || typeof node !== 'object') return;
+      if (node['@type'] === 'FAQPage' && mainEntity) {
+        node.mainEntity = mainEntity;
+        node.inLanguage = 'en';
+        changed = true;
+      } else if ((node['@type'] === 'WebApplication' || node['@type'] === 'WebPage') && desc) {
+        node.description = desc;
+        node.inLanguage = 'en';
+        if (title) node.name = node['@type'] === 'WebApplication' ? title.split(' - ')[0] : title;
+        changed = true;
+      } else if (node['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement) && title) {
+        const last = node.itemListElement[node.itemListElement.length - 1];
+        if (last && last.name) { last.name = title.split(' - ')[0]; changed = true; }
+      } else if (node['@type'] === 'Person' && i18n.ui.authorDescription) {
+        node.description = i18n.ui.authorDescription;
+        changed = true;
+      }
+      if (Array.isArray(node['@graph'])) node['@graph'].forEach(visit);
+    };
+    visit(doc);
+    return changed ? open + JSON.stringify(doc) + close : m;
+  });
+}
 /**
  * 两阶段替换：
  *  - substr：明确无歧义的长短语，可出现在句子或模板 JS 字面量中；
@@ -140,7 +196,9 @@ function applyPairs(html, pairs) {
 
 function englishTitle(route, i18n) {
   const tool = i18n.tools[route.path === 'index' ? '/' : '/' + route.path + '.html'];
+  const page = i18n.pages && i18n.pages[route.path];
   if (tool) return tool[0] + ' - ' + i18n.site.name;
+  if (page) return page[0] + ' - ' + i18n.site.name;
   if (route.path === 'index') return i18n.site.name + ' - ' + i18n.ui.allTools;
   if (route.path === 'tools') return i18n.ui.directory + ' - ' + i18n.site.name;
   if (route.path === 'search') return i18n.ui.search + ' - ' + i18n.site.name;
@@ -151,7 +209,9 @@ function englishTitle(route, i18n) {
 }
 function englishDesc(route, i18n) {
   const tool = i18n.tools[route.path === 'index' ? '/' : '/' + route.path + '.html'];
+  const page = i18n.pages && i18n.pages[route.path];
   if (tool) return tool[1] + '. ' + i18n.site.description;
+  if (page) return page[1];
   if (route.path === 'index') return i18n.site.description;
   if (route.path === 'tools') return i18n.ui.directoryDesc;
   if (route.path === 'search') return i18n.ui.search + ': ' + i18n.site.description;
@@ -205,6 +265,7 @@ function run() {
   const manifest = readJson('assets/manifest.json');
   const pairs = buildPairs(i18n);
   const phrases = loadPhrases();
+  const enFaq = loadEnFaq();
   const enRegistry = manifest['/assets/js/site-registry.en.min.js'] || '/assets/js/site-registry.en.min.js';
   const enPhrases = manifest['/assets/js/en-phrases.min.js'] || '/assets/js/en-phrases.min.js';
   const enI18n = manifest['/assets/js/site-i18n.en.min.js'] || '/assets/js/site-i18n.en.min.js';
@@ -258,6 +319,8 @@ function run() {
     // 短语词典 + 工具名精确映射（两阶段，避免短词切碎工具名）；head 内 JSON-LD/meta 用旧映射兜底
     h = applyPhrases(h, phrases, pairs);
     h = h.replace(/(<head[\s\S]*?<\/head>)/i, (part) => applyPairs(part, pairs));
+    // JSON-LD 用英文单一事实源整体替换（FAQPage / 应用描述 / 作者描述）
+    h = applyEnJsonLd(h, route, enFaq, i18n);
     // JSON-LD 语言标记同步英文化
     h = h.replace(/"inLanguage":"zh-CN"/g, '"inLanguage":"en"');
     // 工具页能力标签英文化（替换可能因 HTML 内嵌空格/顺序而漏网的中文标签）
@@ -295,4 +358,4 @@ function run() {
 }
 
 if (require.main === module) run();
-module.exports = { run, buildPairs };
+module.exports = { run, buildPairs, loadEnFaq };
