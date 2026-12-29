@@ -116,6 +116,7 @@ async function main() {
   // WO-370：注册表与 SVG 先于 fingerprint 物化，才能进入内容哈希；JSON-LD 改为内联。
   const prerender = require('./prerender');
   prerender.prepareToolsRegistry(site);
+  require('./build-en-phrases').run();
   cleanLegacyJsonLd();
   minify.run();
   const manifest = fingerprint.run();

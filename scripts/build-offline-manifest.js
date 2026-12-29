@@ -104,8 +104,12 @@ function build() {
       missing.push(page + ' → ' + rel);
       continue;
     }
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     push(pathnameOf(page));
-    assetsOfPage(fs.readFileSync(path.join(ROOT, rel), 'utf8')).forEach(push);
+    assetsOfPage(html).forEach(push);
+    // 按需加载的引擎不在 src/href 中，但离线页仍需预缓存（从构建期注入的 URL 变量读取）
+    const lazy = /window\.__PDF_LIB_URL__="(\/assets\/[^"]+)"/.exec(html);
+    if (lazy) push(lazy[1]);
   }
 
   const assets = urls.filter((url) => url.indexOf(ASSET_PREFIX) === 0 || EXTRA_ALLOW.indexOf(pathnameOf(url)) !== -1).sort();

@@ -6,7 +6,7 @@
   <title>本命星盘 - 太阳月亮上升在线排盘与白话解读</title>
   <meta name="description" content="填写出生日期、时间与城市生成星盘，先用白话读懂太阳、月亮、上升、宫位与相位，再查看十星位置、月相和完整明细。附术语解释、阅读顺序与常见误区，仅供占星文化娱乐参考。">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="49767e3b79181bec">
+  <meta name="xuyiheng-source-digest" content="48238c4ad58259ed">
   <meta name="keywords" content="本命星盘,星盘排盘,太阳星座,月亮星座,上升星座,白话解读,一珩成长笔记">
   <link rel="canonical" href="https://xuyiheng.com/fortune/natal.html">
   <meta name="robots" content="index, follow">
@@ -31,10 +31,10 @@
   <link rel="icon" href="/assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%232563eb%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
   <link rel="manifest" href="/site.webmanifest">
-  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){try{function m(q){return !!(window.matchMedia&&window.matchMedia(q).matches);}var k="mrx_theme",t=localStorage.getItem(k);if(t!=="auto"&&t!=="light"&&t!=="dark"){var o=["theme"];for(var i=0;i<o.length;i++){var v=localStorage.getItem(o[i]);if(v==="light"||v==="dark"){t=v;break;}}}if(t!=="light"&&t!=="dark"){t=m("(prefers-color-scheme: dark)")?"dark":m("(prefers-color-scheme: light)")?"light":(document.documentElement.getAttribute("data-theme-default")==="dark"?"dark":"light");}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <script src="/assets/js/site-registry.xA8JfqOEve.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
-    <link rel="stylesheet" href="/assets/css/theme.min.eP37ZMQLFv.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
     <link rel="stylesheet" href="/assets/css/fortune.min.hsRDCOP8Fg.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"本命星盘 - 太阳月亮上升在线排盘与白话解读","url":"https://xuyiheng.com/fortune/natal.html","description":"填写出生日期、时间与城市生成星盘，先用白话读懂太阳、月亮、上升、宫位与相位，再查看十星位置、月相和完整明细。附术语解释、阅读顺序与常见误区，仅供占星文化娱乐参考。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xuyiheng.com/"},{"@type":"ListItem","position":2,"name":"本命星盘","item":"https://xuyiheng.com/fortune/natal.html"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"需要哪些信息？","acceptedAnswer":{"@type":"Answer","text":"出生年月日、具体时间、出生地经纬度与 IANA 时区（如 Asia/Shanghai）。时间越准确，上升与月亮位置越可靠；时间未知时只排日期级行星，不生成上升与宫位。"}},{"@type":"Question","name":"时区和夏令时怎么处理？","acceptedAnswer":{"@type":"Answer","text":"当地时间按 IANA 时区历史规则解析为 UTC。若当地时间在夏令时跳时中不存在，会给出跳时前后的候选；若同一时间出现两次，会让你确认第一次或第二次。"}},{"@type":"Question","name":"用的是什么算法？","acceptedAnswer":{"@type":"Answer","text":"中台行星采用 JPL 近似开普勒轨道根数计算地心黄经，月亮采用低精度天文级数，上升与天顶由恒星时和纬度推算，宫位采用整宫制，并给出主要相位与元素分布。"}},{"@type":"Question","name":"精度如何？","acceptedAnswer":{"@type":"Answer","text":"适合星座与宫位的概览展示；在 1800–2050 年范围内有效，临界度数（0–1°）可能因出生时间误差或算法简化而落入相邻星座。"}},{"@type":"Question","name":"第一次看星盘，要先看什么？","acceptedAnswer":{"@type":"Answer","text":"先核对出生时间，再从太阳、月亮、上升建立整体印象，接着看落星较多的宫位，最后读相位与空宫；不需要一次记住所有术语。"}},{"@type":"Question","name":"刑、冲、逆行和空宫代表坏运气吗？","acceptedAnswer":{"@type":"Answer","text":"不代表。刑冲描述主题之间的张力，逆行是视运动现象，空宫只是没有行星直接落入，都不是吉凶判定或事件预测。"}},{"@type":"Question","name":"占星有科学依据吗？","acceptedAnswer":{"@type":"Answer","text":"没有。星盘属娱乐与文化内容，不能用于医疗、投资、择业等重大决策。"}},{"@type":"Question","name":"出生信息会被保存吗？","acceptedAnswer":{"@type":"Answer","text":"默认不留痕，出生信息仅用于本次排盘。只有主动勾选同意后才会在服务端留痕，最长保留 24 小时；删除凭证仅在当前页面内存中有效。出生信息不写入 URL、浏览器存储或分析事件。"}}]},{"@type":"Person","@id":"https://xuyiheng.com/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
@@ -240,7 +240,7 @@
         <input type="search" name="q" placeholder="搜索工具…" aria-label="搜索工具" autocomplete="off">
       </form>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg></button>
+        <button class="theme-toggle" id="themeToggle" data-theme-icon="auto" type="button" aria-label="切换主题" title="切换主题"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16"></path></svg></button>
               <a class="lang-toggle" href="/en/fortune/natal.html" hreflang="en">EN</a>
       </div>
     </div>
@@ -451,7 +451,7 @@
     <script>window.AdSlotsConfig={site:"xuyiheng-tools",fallbackSrc:"/assets/js/ad-slots.json"};window.TrackerConfig={project:'xuyiheng-tools'};</script>
     <script src="/assets/js/tracker.min.gTNiDnKyF1.js" defer></script>
     <script src="/assets/js/slot-loader.Bp9bxtSPcN.js" defer></script>
-    <script src="/assets/js/utils.min.idazDoYXJh.js" defer></script>
+    <script src="/assets/js/utils.min.xjy8HH9TsT.js" defer></script>
     <script src="/assets/js/tool-core.min.rVGoIvbW5F.js" defer></script>
     <script src="/assets/js/http-api.min.o4BEWsjTre.js" defer></script>
     <script src="/assets/js/layout.min.fdruZkueLf.js" defer></script>
@@ -464,6 +464,7 @@
     <script src="/assets/js/tool-state.min.ji9IfBbY4I.js" defer></script>
     <script src="/assets/js/a11y.min.pA_Px_NmfK.js" defer></script>
     <script src="/assets/js/compare.min.mSGw1MtDYx.js" defer></script>
+    <script src="/assets/js/history.min.NixonSsEeM.js" defer></script>
     <script src="/assets/js/combo-popularity.vg8ASoVfCI.js" defer></script>
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>

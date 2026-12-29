@@ -1,8 +1,9 @@
 /* ==========================================================================
    utils.js · 全站通用工具（零依赖）
    --------------------------------------------------------------------------
-   - 主题切换（亮/暗，localStorage 持久化 + data-theme）
    - 数字/金额格式化、防抖、DOM 简写
+   - 近期工具记录、⌘K 命令面板
+   （主题切换不在本文件：由 site-shell.js 单源按 WO-197 契约处理 mrx_theme 三态）
    - 各页 JS 复用；构建期注入到每页（在页面脚本之前）
    ========================================================================== */
 
@@ -11,32 +12,12 @@
 
   var doc = global.document;
 
-  /* ------------------------------ 主题 ------------------------------ */
-  var THEME_KEY = 'theme';
-
-  function currentTheme() {
-    return (doc.documentElement.getAttribute('data-theme')) || 'light';
-  }
-
-  function applyTheme(theme) {
-    doc.documentElement.setAttribute('data-theme', theme);
-    try { global.localStorage.setItem(THEME_KEY, theme); } catch (e) { /* 隐私模式忽略 */ }
-    // 通知已挂载组件（如 coupon-slot 的 MutationObserver 已自动处理，这里供页面自定义响应）
-    try { doc.dispatchEvent(new CustomEvent('themechange', { detail: { theme: theme } })); } catch (e) { /* ignore */ }
-  }
-
-  function toggleTheme() {
-    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
-  }
-
-  /** 绑定 #themeToggle 按钮（各页 header 统一 id） */
-  function bindThemeToggle() {
-    var btn = doc.getElementById('themeToggle');
-    if (btn && !btn.__bound) {
-      btn.__bound = true;
-      btn.addEventListener('click', toggleTheme);
-    }
-  }
+  /* ------------------------------ 主题 ------------------------------
+     2026-12-29 收口：此处曾有一套两态 theme 实现（THEME_KEY='theme' + 自动绑定
+     #themeToggle），与 site-shell.js 的 mrx_theme 三态契约同时存在：一次点击会
+     被两个处理器各翻一次，且多写一个无人再读的旧键。全仓检索（205 页 + 非指纹
+     源 JS）确认 U.applyTheme / U.toggleTheme / U.currentTheme / U.bindThemeToggle
+     零调用方，故整腿删除，主题口径只保留 site-shell.js 一处。 */
 
   /* ------------------------------ 数字/金额 ------------------------------ */
   /** 保留 n 位小数并去尾零（默认 2 位） */
@@ -166,7 +147,12 @@
         if (label) arr.push({ label: label, href: href });
       });
       arr.push({ label: '搜索全部工具', href: '/search.html' });
-      arr.push({ label: '切换深色 / 浅色主题', href: '', action: toggleTheme });
+      // 主题命令委派给页头控件：点击处理器由 site-shell.js 单源绑定（mrx_theme 三态），
+      // 本文件不再自持一套两态实现
+      arr.push({ label: '切换主题（自动 / 亮色 / 暗色）', href: '', action: function () {
+        var b = doc.getElementById('themeToggle') || doc.querySelector('.theme-toggle');
+        if (b) b.click();
+      } });
       return arr;
     })();
 
@@ -230,10 +216,6 @@
   }
 
   global.U = {
-    currentTheme: currentTheme,
-    applyTheme: applyTheme,
-    toggleTheme: toggleTheme,
-    bindThemeToggle: bindThemeToggle,
     round: round,
     money: money,
     thousands: thousands,
@@ -247,9 +229,8 @@
   };
 
   if (doc.readyState === 'loading') {
-    doc.addEventListener('DOMContentLoaded', function () { bindThemeToggle(); xtRecordRecent(); initPalette(); });
+    doc.addEventListener('DOMContentLoaded', function () { xtRecordRecent(); initPalette(); });
   } else {
-    bindThemeToggle();
     xtRecordRecent();
     initPalette();
   }

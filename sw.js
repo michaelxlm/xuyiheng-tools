@@ -23,7 +23,7 @@
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
 
-var CACHE_NAME = "xuyiheng-tools-d46b0c4f28";
+var CACHE_NAME = "xuyiheng-tools-7c09c49f59";
 var CACHE_PREFIX = 'xuyiheng-tools-';
 var PRECACHE_URLS = [
   "/",
@@ -57,7 +57,7 @@ var PRECACHE_URLS = [
   "/combo/workflow.html",
   "/assets/css/editorial-grid.SzNKhhpMqk.css",
   "/assets/css/site-shell.wEUZu-p64F.css",
-  "/assets/css/theme.min.eP37ZMQLFv.css",
+  "/assets/css/theme.min.Z8un1FHvG2.css",
   "/assets/css/tokens.min._hpeOaAgvZ.css",
   "/assets/css/ui-baseline.jeRegAWpk1.css",
   "/assets/img/favicon.svg",
@@ -94,6 +94,7 @@ var PRECACHE_URLS = [
   "/assets/js/compare.min.mSGw1MtDYx.js",
   "/assets/js/core/result-view.min.usyoABjs1d.js",
   "/assets/js/core/result.min.iKzMR7wFAt.js",
+  "/assets/js/history.min.NixonSsEeM.js",
   "/assets/js/http-api.min.o4BEWsjTre.js",
   "/assets/js/layout.min.fdruZkueLf.js",
   "/assets/js/pages/calculator-discount.min.puxB3-LhH2.js",
@@ -102,12 +103,13 @@ var PRECACHE_URLS = [
   "/assets/js/pages/calculator-unit.min.g2QqEf5pV5.js",
   "/assets/js/pages/combo-workflow.min.V5TCjHhyU6.js",
   "/assets/js/pages/home.min.4wKFEsyg0M.js",
+  "/assets/js/pages/lotto.min.JbSUzHpvei.js",
   "/assets/js/pages/random.min.F9X9Lyzlvl.js",
   "/assets/js/pages/tool-encoder.min.8N4DBr-y-m.js",
   "/assets/js/pages/tool-image-studio.min.DPPawwA9N5.js",
   "/assets/js/pages/tool-json-formatter.min.UoJ3uKTjK3.js",
   "/assets/js/pages/tool-markdown.min.wTr2kg6cgh.js",
-  "/assets/js/pages/tool-pdf-tools.min.TdlPHC5R6N.js",
+  "/assets/js/pages/tool-pdf-tools.min.CYK7I0tSxw.js",
   "/assets/js/pages/tool-regex-tester.min.c71up5uAre.js",
   "/assets/js/pages/tool-timestamp.min.HRDrwJaK0p.js",
   "/assets/js/pages/tool-uuid.min.j6dJRN9kJ4.js",
@@ -124,7 +126,7 @@ var PRECACHE_URLS = [
   "/assets/js/tools/scientific.min.HRCwXD5H81.js",
   "/assets/js/tools/vision.min.I_dGKv8dPf.js",
   "/assets/js/tracker.min.gTNiDnKyF1.js",
-  "/assets/js/utils.min.idazDoYXJh.js",
+  "/assets/js/utils.min.xjy8HH9TsT.js",
   "/assets/js/vendor/pdf-lib.min.D5pcrQeUHw.js",
   "/site.webmanifest"
 ];

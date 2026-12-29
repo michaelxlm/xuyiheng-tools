@@ -19,6 +19,22 @@
     a.className = 'btn btn-primary'; a.href = u; a.download = name; a.textContent = '下载 ' + name;
     $('pdf-downloads').appendChild(a);
   }
+  var pdfLibPromise = null;
+  function loadPdfLib() {
+    if (window.PDFLib) return Promise.resolve();
+    if (!pdfLibPromise) {
+      pdfLibPromise = new Promise(function (resolve, reject) {
+        var url = window.__PDF_LIB_URL__;
+        if (!url) { reject(new Error('缺少本地 PDF 引擎地址')); return; }
+        var s = document.createElement('script');
+        s.src = url;
+        s.onload = function () { window.PDFLib ? resolve() : reject(new Error('本地 PDF 引擎未就绪')); };
+        s.onerror = function () { pdfLibPromise = null; reject(new Error('本地 PDF 引擎加载失败，请重试')); };
+        document.head.appendChild(s);
+      });
+    }
+    return pdfLibPromise;
+  }
   function parseRange(s, total) {
     var out = [], seen = {};
     String(s || '').split(',').forEach(function (part) {
@@ -32,9 +48,11 @@
   }
   async function run(e) {
     e.preventDefault();
-    if (!window.PDFLib) { $('pdf-status').textContent = '✗ 本地 PDF 引擎未加载，请刷新重试'; $('pdf-result').hidden = false; return; }
     urlsOf(); $('pdf-downloads').innerHTML = '';
     $('pdf-result').hidden = false;
+    $('pdf-status').textContent = '正在加载本地 PDF 引擎…';
+    try { await loadPdfLib(); }
+    catch (err) { $('pdf-status').textContent = '✗ ' + (err && err.message ? err.message : '加载失败'); return; }
     $('pdf-status').textContent = '正在本地处理…';
     try {
       if (mode === 'merge') {

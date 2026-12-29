@@ -18,6 +18,55 @@ const ORIGIN = 'https://xuyiheng.com';
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
+/** 英文短语词典：data/i18n/en-phrases/*.json 合并为单一运行期字典（按长度降序替换） */
+function loadPhrases() {
+  const dir = path.join(ROOT, 'data', 'i18n', 'en-phrases');
+  const merged = {};
+  if (!fs.existsSync(dir)) return merged;
+  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+    Object.assign(merged, JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')));
+  }
+  return merged;
+}
+/**
+ * 两阶段替换：
+ *  - substr：明确无歧义的长短语，可出现在句子或模板 JS 字面量中；
+ *  - exact ：单字单位、短通用词与工具/站点名，只在「整个文本节点或整个属性值」匹配，
+ *            避免「计算」把「个人所得税计算器」拆成「个人所得税Calculate器」。
+ */
+function applyPhrases(html, dict, exactPairs) {
+  const reserved = exactPairs.map((p) => p[0]);
+  const exact = Object.assign({}, dict);
+  exactPairs.forEach(([zh, en]) => { exact[zh] = en; });
+  // 长工具名/站点名（≥4 字）可在包含前后缀的文本节点中安全子串替换
+  const longExact = {};
+  exactPairs.forEach(([zh, en]) => { if (zh.length >= 4) longExact[zh] = en; });
+  const substrMap = Object.assign({}, dict, longExact);
+  const substrKeys = Object.keys(substrMap).filter((k) =>
+    k.length > 1 && !reserved.some((r) => r !== k && r.includes(k))
+  ).sort((a, b) => b.length - a.length);
+  let out = html;
+  // 长整句（≥20 字，如 JSON-LD 作者/FAQ 说明）先精确整段替换，避免被短词切碎
+  for (const key of Object.keys(exact).filter((k) => k.length >= 20).sort((a, b) => b.length - a.length)) {
+    if (out.includes(key)) out = out.split(key).join(exact[key]);
+  }
+  for (const key of substrKeys) {
+    if (out.includes(key)) out = out.split(key).join(substrMap[key]);
+  }
+  const exactKeys = Object.keys(exact).sort((a, b) => b.length - a.length);
+  const exactMap = {};
+  exactKeys.forEach((k) => { exactMap[k] = exact[k]; });
+  const rep = (s) => {
+    const t = s.trim();
+    return Object.prototype.hasOwnProperty.call(exactMap, t) ? s.replace(t, exactMap[t]) : s;
+  };
+  out = out.replace(/>([^<>]+)</g, (m, inner) => '>' + rep(inner) + '<')
+    .replace(/\b(placeholder|title|aria-label|alt|content)=("[^"]*")/gi, (m, attr, qval) => {
+      const val = qval.slice(1, -1);
+      return attr + '="' + rep(val) + '"';
+    });
+  return out;
+}
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -55,6 +104,13 @@ function buildPairs(i18n) {
   (site.sidebar_categories || []).forEach((cat) => (cat.items || []).forEach((it) => {
     add(it.label, (i18n.tools[it.url] || [])[0]);
   }));
+  // 面包屑与 JSON-LD 使用 pages.json 的完整标题，与英文工具名建立精确映射
+  const pages = readJson('data/pages.json');
+  (pages.routes || []).forEach((r) => {
+    const url = r.path === 'index' ? '/' : '/' + r.path + '.html';
+    const zh = String(r.title || '').split(' - ')[0];
+    add(zh, (i18n.tools[url] || [])[0]);
+  });
   const extra = {
     '更多站点': 'Sister Sites', '热门工具': 'Popular Tools', '生活工具': 'Life Tools',
     '关于我们': 'About', '隐私政策': 'Privacy Policy', '实用工具箱': 'All Tools',
@@ -148,7 +204,10 @@ function run() {
   const routes = readJson('data/pages.json').routes || [];
   const manifest = readJson('assets/manifest.json');
   const pairs = buildPairs(i18n);
+  const phrases = loadPhrases();
   const enRegistry = manifest['/assets/js/site-registry.en.min.js'] || '/assets/js/site-registry.en.min.js';
+  const enPhrases = manifest['/assets/js/en-phrases.min.js'] || '/assets/js/en-phrases.min.js';
+  const enI18n = manifest['/assets/js/site-i18n.en.min.js'] || '/assets/js/site-i18n.en.min.js';
   let written = 0;
 
   for (const route of routes) {
@@ -196,8 +255,11 @@ function run() {
       h = h.replace(/(<section class="page-heading">\s*)<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>/,
         '$1' + heading + '\n          ' + lead);
     }
-    // 通用文本替换
-    h = applyPairs(h, pairs);
+    // 短语词典 + 工具名精确映射（两阶段，避免短词切碎工具名）；head 内 JSON-LD/meta 用旧映射兜底
+    h = applyPhrases(h, phrases, pairs);
+    h = h.replace(/(<head[\s\S]*?<\/head>)/i, (part) => applyPairs(part, pairs));
+    // JSON-LD 语言标记同步英文化
+    h = h.replace(/"inLanguage":"zh-CN"/g, '"inLanguage":"en"');
     // 工具页能力标签英文化（替换可能因 HTML 内嵌空格/顺序而漏网的中文标签）
     h = h.replace(/<div class="tool-cap"[^>]*>([\s\S]*?)<\/div>/, (m, inner) =>
       '<div class="tool-cap" aria-label="' + esc(i18n.ui.capabilities) + '">' +
@@ -218,6 +280,10 @@ function run() {
       .replace(/'其他工具'/g, "'" + i18n.categories.other + "'")
       .replace(/'命理星盘'/g, "'" + i18n.categories.fortune + "'")
       .replace(/'文本工具'/g, "'" + i18n.categories.text + "'");
+    // 运行期英文兜底翻译器 + 同单源短语词典（仅 /en/ 页加载，翻译动态生成的文案）
+    h = h.replace(/<\/body>/i,
+      '  <script src="' + enPhrases + '" defer></script>\n' +
+      '  <script src="' + enI18n + '" defer></script>\n</body>');
 
     const dest = outPathOf(route);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -229,4 +295,4 @@ function run() {
 }
 
 if (require.main === module) run();
-module.exports = { run };
+module.exports = { run, buildPairs };

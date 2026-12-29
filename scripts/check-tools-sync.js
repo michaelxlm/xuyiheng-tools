@@ -61,9 +61,9 @@ function run() {
       if (it.icon && !ICONS[it.icon]) errors.push('侧栏图标未在 icons.js 定义（会渲染为空白）: ' + it.icon + ' (' + it.label + ')');
     });
   });
-  // 敏感页豁免名单三处一致：tool-state（不编码 URL）/ a11y（不记默认参数）/ compare（不记对比摘要）
+  // 敏感页豁免名单四处一致：tool-state（不编码 URL）/ a11y（不记默认参数）/ compare（不记对比摘要）/ history（不记历史）
   const SENSITIVE_FILES = [
-    'assets/js/tool-state.js', 'assets/js/a11y.js', 'assets/js/compare.js'
+    'assets/js/tool-state.js', 'assets/js/a11y.js', 'assets/js/compare.js', 'assets/js/history.js'
   ];
   const sensitiveSets = SENSITIVE_FILES.map((rel) => {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -95,6 +95,18 @@ function run() {
     }
   };
   walkHtml(ROOT);
+
+  // 工具说明契约：每个独立工具页须有「关于本工具」区块（combo/index 是场景汇总页，豁免）
+  pageUrls.forEach((u) => {
+    if (u === '/combo/index.html') return;
+    const out = String(u).replace(/^\/+/, '');
+    const file = path.join(ROOT, out);
+    if (!fs.existsSync(file)) { errors.push('工具产物缺失：' + out); return; }
+    const html = fs.readFileSync(file, 'utf8');
+    if (!/class="tool-info"[\s\S]*?<h2[^>]*>关于本工具<\/h2>/.test(html)) {
+      errors.push('工具缺少「关于本工具」说明区块：' + out);
+    }
+  });
 
   // 英文镜像完整性：每个路由的 /en/ 页面须存在且声明 lang="en" 与双向 hreflang
   let enCount = 0;

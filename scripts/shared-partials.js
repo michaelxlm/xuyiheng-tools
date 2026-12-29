@@ -2,7 +2,8 @@
 /* ==========================================================================
    shared-partials.js · 公共 HTML 片段单一事实源
    构建期由各页 prerender 调用，生成 header / sidebar / footer / ad-slot 等片段。
-   对齐六站 shared-partials 范式（零依赖纯 Node）。
+   对齐六站 shared-partials 范式（页头页脚为本站专属，故列在单源漂移校验 EXCLUDE 内）；
+   主题控件例外：必须取自 static-build-kit 的 renderThemeToggle（WO-197 契约）。
    ========================================================================== */
 
 function escapeHtml(input) {
@@ -14,15 +15,17 @@ function escapeHtml(input) {
 }
 
 const I = require('./icons');
+/* 主题控件骨架走单源（与 build.js 取 minify/fingerprint 同一依赖），
+   避免本仓自写一套 sun/moon 两态图标而与站群 mrx_theme 三态契约长期并存 */
+const KIT = require('@xuyiheng/static-build-kit/shared-partials');
 
 /* 分类 → 色相键（与 theme.css 的 [data-cat] 规则对应） */
 const CAT_KEY = { '计算器': 'calc', '日历工具': 'cal', '场景组合': 'combo', '其他工具': 'other', '命理星盘': 'fortune', '文本工具': 'text' };
 function catKey(label) { return CAT_KEY[label] || ''; }
 
-/* 内联 SVG 图标（stroke=currentColor，随主题变色） */
+/* 内联 SVG 图标（stroke=currentColor，随主题变色）；
+   主题切换图标不在此列——由 KIT.renderThemeToggle 按 auto 态契约输出 */
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>';
-const ICON_SUN = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
-const ICON_MOON = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>';
 
 /**
  * 渲染站点头部（sticky header）
@@ -81,7 +84,7 @@ ${navCatsMobile}
         <input type="search" name="q" placeholder="搜索工具…" aria-label="搜索工具" autocomplete="off">
       </form>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题">${ICON_SUN}${ICON_MOON}</button>
+        ${KIT.renderThemeToggle({ id: 'themeToggle', label: '切换主题', wrapIcon: false })}
       </div>
     </div>
   </div>

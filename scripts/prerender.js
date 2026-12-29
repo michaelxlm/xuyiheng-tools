@@ -20,6 +20,10 @@ const path = require('path');
 const crypto = require('crypto');
 const P = require('./shared-partials');
 const I = require('./icons');
+/* 首屏主题 boot 走单源（WO-197 契约）：本行曾硬编码 localStorage.getItem("theme") 的两态
+   写法，使本站长期停留在站群旧键上。契约 boot 先把 auto 解析成 light/dark 再写
+   data-theme，并把本站历史键 theme 做一次性单向迁移到 mrx_theme。 */
+const KIT = require('@xuyiheng/static-build-kit/shared-partials');
 const { counts: toolCounts } = require('./tool-count');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -749,6 +753,10 @@ function renderRoute(site, route, ctx) {
   if (hasPageAsset('js', slug, 'js')) {
     scriptTags.push('    <script src="' + assetUrl('assets/js/pages/' + slug + '.min.js', manifest) + '" defer></script>');
   }
+  // 516 KB 的 pdf-lib 由 PDF 页在点击「开始合并/拆分」时按需加载，首屏不请求
+  if (route.path === 'tool/pdf-tools') {
+    scriptTags.push('    <script>window.__PDF_LIB_URL__=' + JSON.stringify(assetUrl('assets/js/vendor/pdf-lib.min.js', manifest)) + ';</script>');
+  }
   // WORKBENCH-2026：首页工具台复用随机数工具的完整脚本链（计算逻辑零改动）。
   // 顺序：result 契约 → result-view 渲染 → tools/random 计算 → pages/random 控制器。
   if (isHome) {
@@ -764,6 +772,8 @@ function renderRoute(site, route, ctx) {
   scriptTags.push('    <script src="' + assetUrl('assets/js/a11y.min.js', manifest) + '" defer></script>');
   // 计算方案对比（工具页结果区注入「存为对比方案」，最多 3 组）
   scriptTags.push('    <script src="' + assetUrl('assets/js/compare.min.js', manifest) + '" defer></script>');
+  // 全站计算历史（本地 60 条上限，自动记录非敏感页结果摘要）
+  scriptTags.push('    <script src="' + assetUrl('assets/js/history.min.js', manifest) + '" defer></script>');
   // 场景联盟位：localStorage 本地热度排序，替代六站共用 ad-slots.js 的 next 位
   scriptTags.push('    <script src="' + assetUrl('assets/js/combo-popularity.js', manifest) + '" defer></script>');
   // 离线 PWA：只注册站点根 /sw.js（预缓存清单由 build-offline-manifest 在构建期内联，
@@ -807,7 +817,7 @@ function renderRoute(site, route, ctx) {
     '  <link rel="icon" href="' + (site.favicon || '/assets/img/favicon.svg') + '">',
     '  <link rel="apple-touch-icon" href="' + BRAND_ICON_URI + '">',
     '  <link rel="manifest" href="/site.webmanifest">',
-    '  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>',
+    '  ' + KIT.renderThemeBoot({ legacy: ['theme'] }),
     buildToolsRegistryScript(site, manifest),
     cssLinks.join('\n'),
     buildJsonLdScript(route, { site }),

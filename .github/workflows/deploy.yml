@@ -119,6 +119,9 @@ jobs:
         shell: bash
         run: |
           TOP="$(dirname "$GITHUB_WORKSPACE")"
+          # packages 仓按设计忽略 package-lock.json；run-e2e.sh 需要 lock 才能 npm ci，
+          # 在 runner 上即时生成一次（不改共享单源仓），恢复 E2E 冒烟。
+          (cd "$TOP/packages/e2e" && npm install --package-lock-only --no-audit --no-fund --registry=https://registry.npmjs.org)
           bash "$TOP/packages/static-build-kit/deploy/run-e2e.sh" https://xuyiheng.com
 
       - name: SEO auto-fix (canonical / hreflang / JSON-LD / dead links / orphans)

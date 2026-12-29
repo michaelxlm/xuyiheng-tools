@@ -908,7 +908,7 @@
       "url": "/lotto.html",
       "category": "tools",
       "template": "templates/pages/lotto.html",
-      "entryScript": null,
+      "entryScript": "assets/js/pages/lotto.js",
       "module": null,
       "computationMode": "local",
       "sensitiveFields": [],

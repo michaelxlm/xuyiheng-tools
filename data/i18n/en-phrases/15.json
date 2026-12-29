@@ -1,0 +1,6 @@
+{
+  "分开核算指导价与开票价，按购置日期计算车辆购置税，再比较车贷月供、签约前现金需求、落地价格和持有期用车总成本。保险、费率与能源单价均按你填写的报价计算。": "Separates MSRP from invoice price, computes purchase tax by acquisition date, and compares auto loan payments, closing cash, on-road price and total ownership cost. Insurance, rates and energy prices use your own quotes.",
+  "默认不会。只有主动勾选同意后才会在服务端留痕，最长保留 24 小时；删除凭证仅在当前页面内存中有效，关闭或刷新后无法再删除。出生信息不写入 URL、浏览器存储或分析事件。": "Not by default. Only after you explicitly opt in is a server record kept for at most 24 hours; the deletion token exists only in this page's memory and cannot be used after closing or refresh. Birth details are never written to URL, browser storage or analytics.",
+  "先看白话导读里的关系标签，再看爱情、朋友、合作三个角度，最后把相处建议变成具体行动。下面的天干、纳音和权重是计算口径，供专业用户复核。年份按最近同名生肖年简化映射，未细化到立春当天。": "Start with the relation label in the plain-language intro, then the three angles of love, friendship and teamwork, and turn one tip into action. Stems, Na Yin and weights below are calculation references. Years map to the nearest same-sign year without refining to Start of Spring.",
+  "本地计算不上传输入，联网查询仅取所填条件": "Local computation never uploads inputs; lookups send only query parameters"
+}
