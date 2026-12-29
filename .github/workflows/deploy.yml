@@ -116,7 +116,7 @@ jobs:
 
       - name: E2E smoke (non-blocking)
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 5
         shell: bash
         run: |
           TOP="$(dirname "$GITHUB_WORKSPACE")"
@@ -126,6 +126,7 @@ jobs:
           [ -f "$E2E_DIR/package.json" ] || { echo "::warning::E2E skipped: packages/e2e 不存在"; exit 0; }
           (cd "$E2E_DIR" && npm install --no-audit --no-fund --fetch-timeout=30000 --fetch-retries=0) \
             || { echo "::warning::E2E skipped: npm install 失败"; exit 0; }
+          (cd "$E2E_DIR" && timeout 120 npx playwright install-deps chromium) || true
           (cd "$E2E_DIR" && timeout 90 npx playwright install chromium) || true
           (cd "$E2E_DIR" && E2E_BASE_URL=https://xuyiheng.com E2E_ROUTES=/ \
             timeout 90 npx playwright test tests/smoke.spec.js tests/layout-width.spec.js) \
