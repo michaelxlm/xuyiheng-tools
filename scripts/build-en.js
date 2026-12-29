@@ -116,6 +116,33 @@ function withLangToggle(html, href, label) {
   return html.replace('</div>\n    </div>\n  </div>\n</header>', '        ' + link + '\n      </div>\n    </div>\n  </div>\n</header>');
 }
 
+const EN_START = '<!-- EN-SITEMAP:START -->';
+const EN_END = '<!-- EN-SITEMAP:END -->';
+
+/** 把中文 sitemap 中可索引的 URL 对应英文镜像追加到 sitemap.xml（幂等，单源派生） */
+function appendEnSitemap() {
+  const file = path.join(ROOT, 'sitemap.xml');
+  if (!fs.existsSync(file)) return 0;
+  let xml = fs.readFileSync(file, 'utf8');
+  xml = xml.replace(/<!-- EN-SITEMAP:START -->[\s\S]*?<!-- EN-SITEMAP:END -->\s*/g, '');
+  const enUrls = [];
+  for (const m of xml.matchAll(/  <url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
+    const loc = m[1];
+    if (!loc.startsWith(ORIGIN + '/') || loc.startsWith(ORIGIN + '/en/')) continue;
+    const p = loc.slice(ORIGIN.length);
+    const enPath = p === '/' ? '/en/' : '/en' + p;
+    const enFile = path.join(ROOT, 'en', p === '/' ? 'index.html' : p.replace(/^\/+/, ''));
+    if (!fs.existsSync(enFile)) continue;
+    enUrls.push('  <url>\n    <loc>' + esc(ORIGIN + enPath) + '</loc>' + m[2] + '</url>');
+  }
+  if (enUrls.length) {
+    const block = EN_START + '\n' + enUrls.join('\n') + '\n' + EN_END + '\n';
+    xml = xml.replace(/<\/urlset>/i, block + '</urlset>');
+    fs.writeFileSync(file, xml);
+  }
+  return enUrls.length;
+}
+
 function run() {
   const i18n = readJson('data/i18n-en.json');
   const routes = readJson('data/pages.json').routes || [];
@@ -197,7 +224,8 @@ function run() {
     fs.writeFileSync(dest, h);
     written++;
   }
-  console.log('[build-en] 英文版镜像 ' + written + ' 页（/en/）· 中文页已补 hreflang 与语言切换');
+  const enSitemap = appendEnSitemap();
+  console.log('[build-en] 英文版镜像 ' + written + ' 页（/en/）· 中文页已补 hreflang 与语言切换 · sitemap 追加 ' + enSitemap + ' 条英文 URL');
 }
 
 if (require.main === module) run();
