@@ -1,0 +1,47 @@
+        <section class="page-heading">
+          <h1>自定义场景工作流</h1>
+          <p>从全站工具中自由挑选并编排自己的步骤清单，本地保存多个工作流，按顺序一键打开或复制分享，无需登录。</p>
+        </section>
+
+        <div class="card">
+          <h2 class="card-title">新建工作流</h2>
+          <div class="form-group">
+            <label class="form-label" for="wf-name">工作流名称</label>
+            <input class="form-input" id="wf-name" type="text" maxlength="40" placeholder="如：换房决策、体检复查、月度记账">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wf-pick">添加工具</label>
+            <div class="search-bar">
+              <input class="form-input" id="wf-pick" type="search" placeholder="输入工具名或分类筛选，如：房贷、个税、BMI…" autocomplete="off" aria-label="筛选要添加的工具">
+            </div>
+            <div class="chips mt-2" id="wf-cats"></div>
+            <div class="tool-grid mt-2" id="wf-candidates" style="max-height:320px;overflow:auto"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">当前步骤（按顺序执行）</label>
+            <div id="wf-steps" class="wf-steps"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="wf-save" data-track="calc_click" data-track-props='{"tool":"workflow"}'>保存工作流</button>
+            <button class="btn btn-secondary" type="button" id="wf-clear">清空步骤</button>
+          </div>
+        </div>
+
+        <section class="home-section mt-4">
+          <h2 class="section-title"><span class="dot" aria-hidden="true"></span>已保存的工作流<span class="count" id="wf-saved-count">0</span></h2>
+          <div id="wf-saved"></div>
+          <div class="btn-row mt-4">
+            <button class="btn btn-secondary" type="button" id="wf-export">导出全部 JSON</button>
+            <label class="btn btn-secondary" style="cursor:pointer">导入 JSON<input type="file" id="wf-import" accept="application/json,.json" hidden></label>
+          </div>
+        </section>
+
+        <div class="info-box mt-4"><span aria-hidden="true">ℹ️</span><div>工作流仅保存在当前浏览器的 localStorage，不上传服务器、不跨设备同步；清空浏览器数据会一并清除。</div></div>
+
+        <section class="tool-info">
+          <h2>关于本工具</h2>
+          <p>把「买房全攻略」这类固定场景升级为可自定义的流程：选好工具顺序，下次按顺序点开即可，也能导出清单交给家人使用。</p>
+          <h2 style="margin-top:1.5em">常见问题</h2>
+          <details><summary>能一次打开所有步骤吗？</summary><p>可以点「按顺序打开」，浏览器会依次打开新标签页；若被拦截请允许本站弹出窗口。</p></details>
+          <details><summary>换设备后工作流还在吗？</summary><p>不会自动同步。请用「导出全部 JSON」保存文件，在新设备导入即可。</p></details>
+        </section>

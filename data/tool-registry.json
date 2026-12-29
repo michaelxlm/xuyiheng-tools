@@ -1076,6 +1076,195 @@
         "retained"
       ],
       "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "json-formatter",
+      "name": "JSON 格式化",
+      "route": "tool/json-formatter",
+      "url": "/tool/json-formatter.html",
+      "category": "tools",
+      "template": "templates/pages/tool-json-formatter.html",
+      "entryScript": "assets/js/pages/tool-json-formatter.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "regex-tester",
+      "name": "正则测试",
+      "route": "tool/regex-tester",
+      "url": "/tool/regex-tester.html",
+      "category": "tools",
+      "template": "templates/pages/tool-regex-tester.html",
+      "entryScript": "assets/js/pages/tool-regex-tester.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "encoder",
+      "name": "Base64 / URL 编解码",
+      "route": "tool/encoder",
+      "url": "/tool/encoder.html",
+      "category": "tools",
+      "template": "templates/pages/tool-encoder.html",
+      "entryScript": "assets/js/pages/tool-encoder.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "timestamp",
+      "name": "时间戳转换",
+      "route": "tool/timestamp",
+      "url": "/tool/timestamp.html",
+      "category": "tools",
+      "template": "templates/pages/tool-timestamp.html",
+      "entryScript": "assets/js/pages/tool-timestamp.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "uuid",
+      "name": "UUID 生成",
+      "route": "tool/uuid",
+      "url": "/tool/uuid.html",
+      "category": "tools",
+      "template": "templates/pages/tool-uuid.html",
+      "entryScript": "assets/js/pages/tool-uuid.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "markdown",
+      "name": "Markdown 预览",
+      "route": "tool/markdown",
+      "url": "/tool/markdown.html",
+      "category": "tools",
+      "template": "templates/pages/tool-markdown.html",
+      "entryScript": "assets/js/pages/tool-markdown.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "image-studio",
+      "name": "本地图片工作台",
+      "route": "tool/image-studio",
+      "url": "/tool/image-studio.html",
+      "category": "tools",
+      "template": "templates/pages/tool-image-studio.html",
+      "entryScript": "assets/js/pages/tool-image-studio.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "pdf-tools",
+      "name": "PDF 合并与拆分",
+      "route": "tool/pdf-tools",
+      "url": "/tool/pdf-tools.html",
+      "category": "tools",
+      "template": "templates/pages/tool-pdf-tools.html",
+      "entryScript": "assets/js/pages/tool-pdf-tools.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
+    },
+    {
+      "id": "workflow",
+      "name": "自定义工作流",
+      "route": "combo/workflow",
+      "url": "/combo/workflow.html",
+      "category": "combo",
+      "template": "templates/pages/combo-workflow.html",
+      "entryScript": "assets/js/pages/combo-workflow.js",
+      "module": null,
+      "computationMode": "local",
+      "sensitiveFields": [],
+      "offlineEligible": true,
+      "policyDependencies": [],
+      "resultVersion": "2026.11",
+      "analyticsAllowlist": [
+        "mode",
+        "success",
+        "resultType"
+      ],
+      "mobileLayout": "stacked-cards"
     }
   ]
 }

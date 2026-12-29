@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Base64 与 URL 编解码 - UTF-8 安全</title>
+  <meta name="description" content="本地完成 Base64 与 URL 编解码，正确处理中文与 emoji 等 UTF-8 字符，支持文本与 URL 参数两种模式。">
+  <meta name="author" content="Michaelxlm">
+  <meta name="xuyiheng-source-digest" content="4dd772fbe46dc4f6">
+  <meta name="keywords" content="Base64编码,URL编码,编解码,UTF-8,本地工具">
+  <link rel="canonical" href="https://xuyiheng.com/tool/encoder.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Base64 与 URL 编解码 - UTF-8 安全">
+  <meta property="og:description" content="本地完成 Base64 与 URL 编解码，正确处理中文与 emoji 等 UTF-8 字符，支持文本与 URL 参数两种模式。">
+  <meta property="og:url" content="https://xuyiheng.com/tool/encoder.html">
+  <meta property="og:site_name" content="一珩成长笔记">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://xuyiheng.com/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Base64 与 URL 编解码 - UTF-8 安全">
+  <meta name="twitter:description" content="本地完成 Base64 与 URL 编解码，正确处理中文与 emoji 等 UTF-8 字符，支持文本与 URL 参数两种模式。">
+  <meta name="twitter:image" content="https://xuyiheng.com/og-cover.png">
+  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <link rel="dns-prefetch" href="//api.xuyiheng.com">
+  <link rel="preconnect" href="https://api.xuyiheng.com" crossorigin>
+  <link rel="icon" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%232563eb%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+<script src="/assets/js/site-registry.xA8JfqOEve.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.eP37ZMQLFv.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Base64 与 URL 编解码 - UTF-8 安全","url":"https://xuyiheng.com/tool/encoder.html","description":"本地完成 Base64 与 URL 编解码，正确处理中文与 emoji 等 UTF-8 字符，支持文本与 URL 参数两种模式。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xuyiheng.com/"},{"@type":"ListItem","position":2,"name":"Base64 与 URL 编解码","item":"https://xuyiheng.com/tool/encoder.html"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"中文会乱码吗？","acceptedAnswer":{"@type":"Answer","text":"不会。编码前先按 UTF-8 转为字节序列，解码时同样按 UTF-8 还原。"}},{"@type":"Question","name":"Base64 能编码图片吗？","acceptedAnswer":{"@type":"Answer","text":"本页面向文本；图片请拖入「本地图片工作台」处理。"}}]},{"@type":"Person","@id":"https://xuyiheng.com/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<!-- SITE-SHELL:CSS:START -->
+<link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
+<link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
+<link rel="stylesheet" href="/assets/css/editorial-grid.SzNKhhpMqk.css" data-editorial-grid="css">
+<!-- SITE-SHELL:CSS:END -->
+    <link rel="alternate" hreflang="zh-CN" href="https://xuyiheng.com/tool/encoder.html">
+    <link rel="alternate" hreflang="en" href="https://xuyiheng.com/en/tool/encoder.html">
+  </head>
+<body data-page="tool-encoder" data-page-id="tool-encoder" data-editorial="1">
+<a class="skip-link" href="#main">跳至内容</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-icon" aria-hidden="true">Y</span>
+      一珩工具
+    </a>
+    <nav class="nav-cats" aria-label="工具分类">
+        <details class="nav-cat" data-cat="calc">
+          <summary>计算器</summary>
+          <div class="nav-cat-panel">
+            <a href="/calculator/tax.html">个税计算器</a>
+            <a href="/calculator/unit.html">单位换算</a>
+            <a href="/calculator/prepay.html">房贷提前还款</a>
+            <a href="/calculator/pension.html">养老金计算器</a>
+            <a href="/calculator/social-insurance.html">五险一金</a>
+            <a href="/calculator/discount.html">折扣计算</a>
+            <a href="/calculator/percentage.html">百分比</a>
+            <a href="/calculator/overtime.html">加班费</a>
+            <a href="/calculator/body-fat.html">基础代谢体脂</a>
+            <a href="/calculator/pace.html">跑步配速</a>
+            <a href="/calculator/date-calc.html">日期计算</a>
+            <a href="/calculator/timezone.html">时区转换</a>
+            <a href="/calculator/size.html">衣服尺码</a>
+            <a href="/calculator/decoration.html">装修预算</a>
+            <a href="/calculator/due-date.html">预产期</a>
+            <a href="/calculator/height-predict.html">儿童身高预测</a>
+            <a href="/calculator/pet-age.html">宠物年龄</a>
+            <a href="/calculator/scientific.html">科学计算器</a>
+            <a href="/calculator/fuel-cost.html">油耗计算</a>
+            <a href="/calculator/baby-name.html">宝宝取名</a>
+            <a href="/calculator/secret-message.html">密语</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="cal">
+          <summary>日历工具</summary>
+          <div class="nav-cat-panel">
+            <a href="/calendar.html">万年历·老黄历</a>
+            <a href="/calendar/solar-term.html">二十四节气</a>
+            <a href="/calendar/daily-guide.html">今日指南</a>
+            <a href="/calendar/countdown.html">倒计时·纪念日</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="combo">
+          <summary>场景组合</summary>
+          <div class="nav-cat-panel">
+            <a href="/combo/buy-house.html">买房全攻略</a>
+            <a href="/combo/buy-car.html">买车全攻略</a>
+            <a href="/combo/health-check.html">健康体检站</a>
+            <a href="/combo/fun-test.html">趣味测试</a>
+            <a href="/combo/finance-toolkit.html">理财百宝箱</a>
+            <a href="/combo/life-plan.html">人生规划</a>
+            <a href="/combo/color-lab.html">色彩研究所</a>
+            <a href="/combo/index.html">场景组合总览</a>
+            <a href="/combo/workflow.html">自定义工作流</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="other">
+          <summary>其他工具</summary>
+          <div class="nav-cat-panel">
+            <a href="/probability.html">概率计算器</a>
+            <a href="/random.html">随机数生成</a>
+            <a href="/vision.html">视力测试</a>
+            <a href="/lotto.html">双色球</a>
+            <a href="/tool/air-quality.html">空气质量</a>
+            <a href="/tool/idiom.html">成语词典</a>
+            <a href="/tool/polyphone.html">多音字查询</a>
+            <a href="/tool/image-studio.html">本地图片工作台</a>
+            <a href="/tool/pdf-tools.html">PDF 合并与拆分</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="text">
+          <summary>文本工具</summary>
+          <div class="nav-cat-panel">
+            <a href="/tool/json-formatter.html">JSON 格式化</a>
+            <a href="/tool/regex-tester.html">正则测试</a>
+            <a href="/tool/encoder.html">Base64 / URL 编解码</a>
+            <a href="/tool/timestamp.html">时间戳转换</a>
+            <a href="/tool/uuid.html">UUID 生成</a>
+            <a href="/tool/markdown.html">Markdown 预览</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="fortune">
+          <summary>命理星盘</summary>
+          <div class="nav-cat-panel">
+            <a href="/fortune/bazi.html">八字排盘</a>
+            <a href="/fortune/ziwei.html">紫微斗数</a>
+            <a href="/fortune/natal.html">本命星盘</a>
+            <a href="/fortune/horoscope.html">星座运势</a>
+            <a href="/fortune/zodiac-match.html">生肖配对</a>
+            <a href="/fortune/tarot.html">塔罗占卜</a>
+          </div>
+        </details>
+      <a class="nav-cat-all" href="/tools.html">全部</a>
+      <details class="nav-cat-mobile">
+        <summary>分类</summary>
+        <div class="nav-cat-mobile-panel">
+          <div class="nav-cat-mobile-groups">
+            <div class="nav-cat-mobile-group" data-cat="calc">
+              <div class="nav-cat-mobile-title">计算器</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/calculator/tax.html">个税计算器</a>
+              <a href="/calculator/unit.html">单位换算</a>
+              <a href="/calculator/prepay.html">房贷提前还款</a>
+              <a href="/calculator/pension.html">养老金计算器</a>
+              <a href="/calculator/social-insurance.html">五险一金</a>
+              <a href="/calculator/discount.html">折扣计算</a>
+              <a href="/calculator/percentage.html">百分比</a>
+              <a href="/calculator/overtime.html">加班费</a>
+              <a href="/calculator/body-fat.html">基础代谢体脂</a>
+              <a href="/calculator/pace.html">跑步配速</a>
+              <a href="/calculator/date-calc.html">日期计算</a>
+              <a href="/calculator/timezone.html">时区转换</a>
+              <a href="/calculator/size.html">衣服尺码</a>
+              <a href="/calculator/decoration.html">装修预算</a>
+              <a href="/calculator/due-date.html">预产期</a>
+              <a href="/calculator/height-predict.html">儿童身高预测</a>
+              <a href="/calculator/pet-age.html">宠物年龄</a>
+              <a href="/calculator/scientific.html">科学计算器</a>
+              <a href="/calculator/fuel-cost.html">油耗计算</a>
+              <a href="/calculator/baby-name.html">宝宝取名</a>
+              <a href="/calculator/secret-message.html">密语</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="cal">
+              <div class="nav-cat-mobile-title">日历工具</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/calendar.html">万年历·老黄历</a>
+              <a href="/calendar/solar-term.html">二十四节气</a>
+              <a href="/calendar/daily-guide.html">今日指南</a>
+              <a href="/calendar/countdown.html">倒计时·纪念日</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="combo">
+              <div class="nav-cat-mobile-title">场景组合</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/combo/buy-house.html">买房全攻略</a>
+              <a href="/combo/buy-car.html">买车全攻略</a>
+              <a href="/combo/health-check.html">健康体检站</a>
+              <a href="/combo/fun-test.html">趣味测试</a>
+              <a href="/combo/finance-toolkit.html">理财百宝箱</a>
+              <a href="/combo/life-plan.html">人生规划</a>
+              <a href="/combo/color-lab.html">色彩研究所</a>
+              <a href="/combo/index.html">场景组合总览</a>
+              <a href="/combo/workflow.html">自定义工作流</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="other">
+              <div class="nav-cat-mobile-title">其他工具</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/probability.html">概率计算器</a>
+              <a href="/random.html">随机数生成</a>
+              <a href="/vision.html">视力测试</a>
+              <a href="/lotto.html">双色球</a>
+              <a href="/tool/air-quality.html">空气质量</a>
+              <a href="/tool/idiom.html">成语词典</a>
+              <a href="/tool/polyphone.html">多音字查询</a>
+              <a href="/tool/image-studio.html">本地图片工作台</a>
+              <a href="/tool/pdf-tools.html">PDF 合并与拆分</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="text">
+              <div class="nav-cat-mobile-title">文本工具</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/tool/json-formatter.html">JSON 格式化</a>
+              <a href="/tool/regex-tester.html">正则测试</a>
+              <a href="/tool/encoder.html">Base64 / URL 编解码</a>
+              <a href="/tool/timestamp.html">时间戳转换</a>
+              <a href="/tool/uuid.html">UUID 生成</a>
+              <a href="/tool/markdown.html">Markdown 预览</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="fortune">
+              <div class="nav-cat-mobile-title">命理星盘</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/fortune/bazi.html">八字排盘</a>
+              <a href="/fortune/ziwei.html">紫微斗数</a>
+              <a href="/fortune/natal.html">本命星盘</a>
+              <a href="/fortune/horoscope.html">星座运势</a>
+              <a href="/fortune/zodiac-match.html">生肖配对</a>
+              <a href="/fortune/tarot.html">塔罗占卜</a>
+              </nav>
+            </div>
+          </div>
+          <a class="nav-cat-mobile-all" href="/tools.html">查看全部工具</a>
+        </div>
+      </details>
+    </nav>
+    <div class="header-right">
+      <form class="header-search" action="/search.html" method="get" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input type="search" name="q" placeholder="搜索工具…" aria-label="搜索工具" autocomplete="off">
+      </form>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg></button>
+              <a class="lang-toggle" href="/en/tool/encoder.html" hreflang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="site-body">
+  <main class="site-main site-main--flat" id="main" data-wb="tool" data-wb-split="1">
+    <div class="main-inner">
+<section class="page-heading">
+          <h1>Base64 与 URL 编解码</h1>
+          <p>在浏览器本地完成 Base64、URL 与 URL 组件编解码，按 UTF-8 字节处理中文与 emoji，不乱码、不上传。</p>
+        </section>
+        <div class="tool-cap" aria-label="工具能力说明"><span class="cap-tag cap-tag--local">本地计算</span><span class="cap-tag cap-tag--offline">可离线</span></div>
+
+        <form class="card" id="encForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="enc-mode">编码方式</label>
+              <select class="form-select" id="enc-mode">
+                <option value="base64">Base64</option>
+                <option value="uri">URL 编码（encodeURI）</option>
+                <option value="uric">URL 组件（encodeURIComponent）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enc-action">操作</label>
+              <select class="form-select" id="enc-action">
+                <option value="encode">编码</option>
+                <option value="decode">解码</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enc-input">输入文本</label>
+            <textarea class="form-input" id="enc-input" rows="8" spellcheck="false" placeholder="输入要编码或解码的内容…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" data-track="calc_click" data-track-props='{"tool":"encoder"}'>立即转换</button>
+            <button class="btn btn-secondary" type="button" id="enc-swap">交换输入 / 输出</button>
+          </div>
+        </form>
+
+        <div class="result-box" id="enc-result" hidden aria-live="polite">
+          <div class="result-row"><div><div class="result-label" id="enc-status">转换结果</div></div></div>
+          <div class="form-group mt-4">
+            <label class="form-label" for="enc-output">输出</label>
+            <textarea class="form-input" id="enc-output" rows="8" spellcheck="false" readonly></textarea>
+          </div>
+          <div class="btn-row"><button class="btn btn-secondary" type="button" id="enc-copy">复制结果</button></div>
+        </div>
+
+        <div class="info-box"><span aria-hidden="true">ℹ️</span><div>Base64 使用 TextEncoder / TextDecoder 以 UTF-8 字节转换，中文与表情符号均可正确还原。</div></div>
+
+        <section class="tool-info">
+          <h2>关于本工具</h2>
+          <p>适合处理接口参数、URL 查询串、配置文件中的 Base64 字段与中文路径转义，全部计算在本地浏览器完成。</p>
+          <h2 style="margin-top:1.5em">常见问题</h2>
+          <details><summary>encodeURI 与 encodeURIComponent 怎么选？</summary><p>编码完整 URL 用 encodeURI；编码单个参数值（如包含 &amp;、=、/ 的查询值）用 encodeURIComponent。</p></details>
+          <details><summary>Base64 解码出现乱码？</summary><p>请确认源文本确实为 Base64 且由 UTF-8 编码生成；非 UTF-8 编码的旧数据可能无法正确还原。</p></details>
+        </section>
+        <section class="home-section" id="related" aria-label="相关工具">
+          <h2 class="section-title"><span class="dot" aria-hidden="true"></span>相关工具</h2>
+          <div class="tool-grid">
+                    <a class="tool-card" data-cat="text" href="/tool/json-formatter.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-braces"></use></svg></span><span class="tool-card-title">JSON 格式化</span><span class="tool-card-desc">在线美化、压缩与校验 JSON，定位语法错误行列，支持缩进切换与键排序，全部在浏览器本地完成。</span></a>
+                    <a class="tool-card" data-cat="text" href="/tool/regex-tester.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-code"></use></svg></span><span class="tool-card-title">正则测试</span><span class="tool-card-desc">实时测试正则表达式，高亮全部匹配与捕获组，支持常用标志与正则速查，纯本地运行。</span></a>
+                    <a class="tool-card" data-cat="text" href="/tool/timestamp.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-clock"></use></svg></span><span class="tool-card-title">时间戳转换</span><span class="tool-card-desc">Unix 时间戳与本地时间、ISO 8601 双向转换，自动识别秒与毫秒，显示 UTC 与本地时区对照。</span></a>
+                    <a class="tool-card" data-cat="text" href="/tool/uuid.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-fingerprint"></use></svg></span><span class="tool-card-title">UUID 生成</span><span class="tool-card-desc">使用浏览器加密安全随机数批量生成 UUID v4，支持大写、无连字符与数量设置，一次最多 200 个。</span></a>
+                    <a class="tool-card" data-cat="text" href="/tool/markdown.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-file-text"></use></svg></span><span class="tool-card-title">Markdown 预览</span><span class="tool-card-desc">在浏览器本地实时渲染 Markdown 为 HTML，支持标题、列表、表格、代码块、引用与链接，并提供源码复制。</span></a>
+          </div>
+        </section>
+        <div class="ad-slot" data-ad-slot="inline"></div>
+        <div class="coupon-slot" data-coupon-slot="strip"></div>
+    </div>
+  </main>
+</div>
+<nav class="bottom-nav" aria-label="底部导航">
+    <a href="/"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-home"></use></svg></span>首页</a>
+    <a href="/discover.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-compass"></use></svg></span>发现</a>
+    <a href="/tools.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-grid"></use></svg></span>工具</a>
+    <a href="/search.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-search"></use></svg></span>搜索</a>
+</nav>
+<!-- SITE-SHELL:FOOTER:START -->
+<footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="2.2.1">
+  <div class="ss-wrap">
+    <div class="ss-head">
+      <div class="ss-brand">
+        <a class="ss-brand-link" href="/">一珩成长笔记</a>
+        <p class="ss-tagline">生活计算、成长记录与实用工具</p>
+        <p class="ss-contact"><svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg><a href="mailto:xlm8826@gmail.com">xlm8826@gmail.com</a></p>
+      </div>
+      <section class="ss-related" aria-label="相关站点">
+        <div class="ss-related-head"><h2>接着逛</h2><a class="ss-all" href="/sites.html">全部 9 个站点<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+        <ul>
+        <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>cs调色盘</strong><em>2002cs.com</em></a></li>
+        <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>访客小站</strong><em>fangkelianmeng.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>明先生日常</strong><em>xuliming.com</em></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="ss-disclosure">本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。</p>
+    <div class="ss-bottom">
+      <span>© 2026 一珩成长笔记</span>
+      <nav aria-label="页脚链接"><a href="/about.html">关于</a><a href="/privacy.html">隐私</a><a href="/sitemap.xml">站点地图</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18062653号-13</a></nav>
+    </div>
+  </div>
+</footer>
+<!-- SITE-SHELL:FOOTER:END -->
+    <script>window.AdSlotsConfig={site:"xuyiheng-tools",fallbackSrc:"/assets/js/ad-slots.json"};window.TrackerConfig={project:'xuyiheng-tools'};</script>
+    <script src="/assets/js/tracker.min.gTNiDnKyF1.js" defer></script>
+    <script src="/assets/js/slot-loader.Bp9bxtSPcN.js" defer></script>
+    <script src="/assets/js/utils.min.idazDoYXJh.js" defer></script>
+    <script src="/assets/js/tool-core.min.rVGoIvbW5F.js" defer></script>
+    <script src="/assets/js/http-api.min.o4BEWsjTre.js" defer></script>
+    <script src="/assets/js/layout.min.fdruZkueLf.js" defer></script>
+    <script src="/assets/js/pages/tool-encoder.min.8N4DBr-y-m.js" defer></script>
+    <script src="/assets/js/tool-state.min.ji9IfBbY4I.js" defer></script>
+    <script src="/assets/js/a11y.min.brnjL1kJgL.js" defer></script>
+    <script src="/assets/js/compare.min.AhhC8nZO6e.js" defer></script>
+    <script src="/assets/js/combo-popularity.vg8ASoVfCI.js" defer></script>
+    <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
+    <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
+<!-- SITE-SHELL:RUNTIME:START -->
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"一珩成长笔记","tagline":"生活计算、成长记录与实用工具","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"明先生日常 · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"cs调色盘 · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"访客小站 · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"小满美图 · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"小满手记 · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"实测手记 · 585.ink","url":"https://585.ink/?src=hub"},{"label":"年表拾遗 · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"小满券仓 · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"cs调色盘","domain":"2002cs.com","tagline":"免费在线配色、取色与色彩工具","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"访客小站","domain":"fangkelianmeng.com","tagline":"纯静态、免登录的在线小工具集合","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"明先生日常","domain":"xuliming.com","tagline":"AI 建站教程与日常实操笔记","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
+<script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
+<script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
+<script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
+
+<!-- SITE-SHELL:RUNTIME:END -->
+</body>

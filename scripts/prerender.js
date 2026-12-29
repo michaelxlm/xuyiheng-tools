@@ -473,7 +473,17 @@ function buildHomeWorkbench(site) {
     '        </section>',
   ].join('\n');
 
-  return workbench + '\n' + lower;
+  const personal = [
+    '        <section class="wb-personal" id="homePersonal" hidden aria-label="我的收藏与最近使用">',
+    '          <div class="wb-section-title"><h2>我的收藏与最近使用</h2><a href="/combo/workflow.html">编排工作流 →</a></div>',
+    '          <div class="chips" id="homePersonalTabs" role="tablist">',
+    '            <button type="button" class="chip active" data-tab="fav" role="tab" aria-pressed="true">我的收藏</button>',
+    '            <button type="button" class="chip" data-tab="recent" role="tab" aria-pressed="false">最近使用</button>',
+    '          </div>',
+    '          <div class="tool-grid mt-2" id="homePersonalGrid"></div>',
+    '        </section>',
+  ].join('\n');
+  return workbench + '\n' + lower + '\n' + personal;
 }
 
 function buildHomeContent(site) {
@@ -619,6 +629,20 @@ function prepareToolsRegistry(site) {
   const sprite = path.join(ROOT, 'assets', 'img', 'icons.svg');
   fs.mkdirSync(path.dirname(sprite), { recursive: true });
   fs.writeFileSync(sprite, I.spriteDocument());
+  // 英文版注册表覆盖脚本：与中文版同源同能力字段，仅工具名/描述/分类改为英文，
+  // 由英文页在 site-registry.js 之后以 defer 加载，保证 tools.html / search.html 动态卡片英文化。
+  const i18nPath = path.join(ROOT, 'data', 'i18n-en.json');
+  if (fs.existsSync(i18nPath)) {
+    const en = JSON.parse(fs.readFileSync(i18nPath, 'utf8'));
+    const enItems = items.map((t) => {
+      const m = en.tools[t.url] || [];
+      return Object.assign({}, t, {
+        label: m[0] || t.label, desc: m[1] || t.desc, cat: en.categories[t.key] || t.cat
+      });
+    });
+    fs.writeFileSync(path.join(ROOT, 'assets', 'js', 'site-registry.en.js'),
+      'window.__TOOLS__=' + JSON.stringify(enItems) + ';window.__ENT__=' + JSON.stringify(ENTERTAINMENT) + ';');
+  }
 }
 
 function buildToolsRegistryScript(site, manifest) {
@@ -736,6 +760,10 @@ function renderRoute(site, route, ctx) {
   // WO-133 工具站留存钩子：分享链接（输入→#s=）+ 首页最近使用；置于页面脚本之后，
   // 使 restoreState 派发的事件能被已绑定的页面监听器接住（敏感页内部自行豁免）。
   scriptTags.push('    <script src="' + assetUrl('assets/js/tool-state.min.js', manifest) + '" defer></script>');
+  // 无障碍偏好与个人默认参数（仅本机 localStorage，敏感页豁免）
+  scriptTags.push('    <script src="' + assetUrl('assets/js/a11y.min.js', manifest) + '" defer></script>');
+  // 计算方案对比（工具页结果区注入「存为对比方案」，最多 3 组）
+  scriptTags.push('    <script src="' + assetUrl('assets/js/compare.min.js', manifest) + '" defer></script>');
   // 场景联盟位：localStorage 本地热度排序，替代六站共用 ad-slots.js 的 next 位
   scriptTags.push('    <script src="' + assetUrl('assets/js/combo-popularity.js', manifest) + '" defer></script>');
   // 离线 PWA：只注册站点根 /sw.js（预缓存清单由 build-offline-manifest 在构建期内联，

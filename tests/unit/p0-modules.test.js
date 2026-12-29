@@ -1350,9 +1350,9 @@ test('健康旧记录不向儿童或未知年龄回显成人体脂与 TDEE', () 
    assert.equal(tarot.shareUrl('bad'), '');
  });
  
- test('注册表包含 45 个独立工具与十五个 P0 工具模块', () => {
+ test('注册表包含 54 个独立工具与十五个 P0 工具模块', () => {
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tool-registry.json'), 'utf8'));
-  assert.equal(registry.tools.length, 45);
+  assert.equal(registry.tools.length, 54);
   const byId = new Map(registry.tools.map((tool) => [tool.id, tool]));
   for (const id of ['random', 'vision', 'secret-message', 'air-quality', 'tax', 'social-insurance', 'prepay', 'scientific', 'percentage', 'timezone', 'buy-house', 'buy-car', 'health-check', 'life-plan', 'bazi']) {
     const tool = byId.get(id);

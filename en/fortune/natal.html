@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Natal Chart - Yiheng Notes</title>
+  <meta name="description" content="Western astrology chart (entertainment). 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
+  <meta name="author" content="Michaelxlm">
+  <meta name="xuyiheng-source-digest" content="49767e3b79181bec">
+  <meta name="keywords" content="Natal Chart,星盘排盘,太阳星座,月亮星座,上升星座,白话解读,Yiheng Notes">
+  <link rel="canonical" href="https://xuyiheng.com/en/fortune/natal.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Natal Chart - Yiheng Notes">
+  <meta property="og:description" content="Western astrology chart (entertainment). 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
+  <meta property="og:url" content="https://xuyiheng.com/en/fortune/natal.html">
+  <meta property="og:site_name" content="Yiheng Notes">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://xuyiheng.com/en/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Natal Chart - Yiheng Notes">
+  <meta name="twitter:description" content="Western astrology chart (entertainment). 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
+  <meta name="twitter:image" content="https://xuyiheng.com/en/og-cover.png">
+  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <link rel="dns-prefetch" href="//api.xuyiheng.com">
+  <link rel="preconnect" href="https://api.xuyiheng.com" crossorigin>
+  <link rel="icon" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%232563eb%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+<script src="/assets/js/site-registry.xA8JfqOEve.js" defer></script>
+    <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.eP37ZMQLFv.css">
+    <link rel="stylesheet" href="/assets/css/fortune.min.hsRDCOP8Fg.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Natal Chart - 太阳月亮上升在线排盘与白话解读","url":"https://xuyiheng.com/en/fortune/natal.html","description":"填写出生日期、时间与城市生成星盘，先用白话读懂太阳、月亮、上升、宫位与相位，再查看十星位置、月相和完整明细。附术语解释、阅读顺序与常见误区，仅供占星文化Entertainment参考。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Natal Chart","item":"https://xuyiheng.com/en/fortune/natal.html"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"需要哪些信息？","acceptedAnswer":{"@type":"Answer","text":"出生年月日、具体时间、出生地经纬度与 IANA 时区（如 Asia/Shanghai）。时间越准确，上升与月亮位置越可靠；时间未知时只排日期级行星，不生成上升与宫位。"}},{"@type":"Question","name":"时区和夏令时怎么处理？","acceptedAnswer":{"@type":"Answer","text":"当地时间按 IANA 时区历史规则解析为 UTC。若当地时间在夏令时跳时中不存在，会给出跳时前后的候选；若同一时间出现两次，会让你确认第一次或第二次。"}},{"@type":"Question","name":"用的是什么算法？","acceptedAnswer":{"@type":"Answer","text":"中台行星采用 JPL 近似开普勒轨道根数计算地心黄经，月亮采用低精度天文级数，上升与天顶由恒星时和纬度推算，宫位采用整宫制，并给出主要相位与元素分布。"}},{"@type":"Question","name":"精度如何？","acceptedAnswer":{"@type":"Answer","text":"适合星座与宫位的概览展示；在 1800–2050 年范围内有效，临界度数（0–1°）可能因出生时间误差或算法简化而落入相邻星座。"}},{"@type":"Question","name":"第一次看星盘，要先看什么？","acceptedAnswer":{"@type":"Answer","text":"先核对出生时间，再从太阳、月亮、上升建立整体印象，接着看落星较多的宫位，最后读相位与空宫；不需要一次记住所有术语。"}},{"@type":"Question","name":"刑、冲、逆行和空宫代表坏运气吗？","acceptedAnswer":{"@type":"Answer","text":"不代表。刑冲描述主题之间的张力，逆行是视运动现象，空宫只是没有行星直接落入，都不是吉凶判定或事件预测。"}},{"@type":"Question","name":"占星有科学依据吗？","acceptedAnswer":{"@type":"Answer","text":"没有。星盘属Entertainment与文化内容，不能用于医疗、投资、择业等重大决策。"}},{"@type":"Question","name":"出生信息会被保存吗？","acceptedAnswer":{"@type":"Answer","text":"默认不留痕，出生信息仅用于本次排盘。只有主动勾选同意后才会在服务端留痕，最长保留 24 小时；删除凭证仅在当前页面内存中有效。出生信息不写入 URL、浏览器存储或分析事件。"}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、Yiheng Notes等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<!-- SITE-SHELL:CSS:START -->
+<link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
+<link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
+<link rel="stylesheet" href="/assets/css/editorial-grid.SzNKhhpMqk.css" data-editorial-grid="css">
+<!-- SITE-SHELL:CSS:END -->
+    <link rel="alternate" hreflang="zh-CN" href="https://xuyiheng.com/fortune/natal.html">
+    <link rel="alternate" hreflang="en" href="https://xuyiheng.com/en/fortune/natal.html">
+</head>
+<body data-page="fortune-natal" data-page-id="fortune-natal" data-editorial="1">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="/en/">
+      <span class="brand-icon" aria-hidden="true">Y</span>
+      Yiheng Tools
+    </a>
+    <nav class="nav-cats" aria-label="工具分类">
+        <details class="nav-cat" data-cat="calc">
+          <summary>Calculators</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/calculator/tax.html">Income Tax Calculator</a>
+            <a href="/en/calculator/unit.html">Unit Converter</a>
+            <a href="/en/calculator/prepay.html">Mortgage Prepayment</a>
+            <a href="/en/calculator/pension.html">Pension Calculator</a>
+            <a href="/en/calculator/social-insurance.html">Social Insurance</a>
+            <a href="/en/calculator/discount.html">Discount Calculator</a>
+            <a href="/en/calculator/percentage.html">Percentage Calculator</a>
+            <a href="/en/calculator/overtime.html">Overtime Pay</a>
+            <a href="/en/calculator/body-fat.html">BMR & Body Fat</a>
+            <a href="/en/calculator/pace.html">Running Pace</a>
+            <a href="/en/calculator/date-calc.html">Date Calculator</a>
+            <a href="/en/calculator/timezone.html">Time Zone Converter</a>
+            <a href="/en/calculator/size.html">Clothing Size</a>
+            <a href="/en/calculator/decoration.html">Renovation Budget</a>
+            <a href="/en/calculator/due-date.html">Due Date Calculator</a>
+            <a href="/en/calculator/height-predict.html">Child Height Predictor</a>
+            <a href="/en/calculator/pet-age.html">Pet Age Converter</a>
+            <a href="/en/calculator/scientific.html">Scientific Calculator</a>
+            <a href="/en/calculator/fuel-cost.html">Fuel Cost Calculator</a>
+            <a href="/en/calculator/baby-name.html">Baby Name Ideas</a>
+            <a href="/en/calculator/secret-message.html">Secret Message</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="cal">
+          <summary>Calendar</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/calendar.html">Chinese Almanac</a>
+            <a href="/en/calendar/solar-term.html">24 Solar Terms</a>
+            <a href="/en/calendar/daily-guide.html">Daily Guide</a>
+            <a href="/en/calendar/countdown.html">Countdown & Anniversary</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="combo">
+          <summary>Scenarios</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/combo/buy-house.html">Home Buying Guide</a>
+            <a href="/en/combo/buy-car.html">Car Buying Guide</a>
+            <a href="/en/combo/health-check.html">Health Check Station</a>
+            <a href="/en/combo/fun-test.html">Fun Tests</a>
+            <a href="/en/combo/finance-toolkit.html">Finance Toolkit</a>
+            <a href="/en/combo/life-plan.html">Life Planning</a>
+            <a href="/en/combo/color-lab.html">Color Lab</a>
+            <a href="/en/combo/index.html">Scenario Overview</a>
+            <a href="/en/combo/workflow.html">Custom Workflows</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="other">
+          <summary>Utilities</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/probability.html">Probability Calculator</a>
+            <a href="/en/random.html">Random Number Generator</a>
+            <a href="/en/vision.html">Eye Chart Test</a>
+            <a href="/en/lotto.html">Lotto Quick Pick</a>
+            <a href="/en/tool/air-quality.html">Air Quality</a>
+            <a href="/en/tool/idiom.html">Idiom Dictionary</a>
+            <a href="/en/tool/polyphone.html">Polyphone Lookup</a>
+            <a href="/en/tool/image-studio.html">Local Image Studio</a>
+            <a href="/en/tool/pdf-tools.html">Local PDF Tools</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="text">
+          <summary>Text Tools</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/tool/json-formatter.html">JSON Formatter</a>
+            <a href="/en/tool/regex-tester.html">Regex Tester</a>
+            <a href="/en/tool/encoder.html">Base64 & URL Encoder</a>
+            <a href="/en/tool/timestamp.html">Unix Timestamp</a>
+            <a href="/en/tool/uuid.html">UUID Generator</a>
+            <a href="/en/tool/markdown.html">Markdown Preview</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="fortune">
+          <summary>Astrology & Fun</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/fortune/bazi.html">BaZi Chart</a>
+            <a href="/en/fortune/ziwei.html">Purple Star Astrology</a>
+            <a href="/en/fortune/natal.html">Natal Chart</a>
+            <a href="/en/fortune/horoscope.html">Horoscope</a>
+            <a href="/en/fortune/zodiac-match.html">Zodiac Compatibility</a>
+            <a href="/en/fortune/tarot.html">Tarot Reading</a>
+          </div>
+        </details>
+      <a class="nav-cat-all" href="/en/tools.html">All</a>
+      <details class="nav-cat-mobile">
+        <summary>分类</summary>
+        <div class="nav-cat-mobile-panel">
+          <div class="nav-cat-mobile-groups">
+            <div class="nav-cat-mobile-group" data-cat="calc">
+              <div class="nav-cat-mobile-title">Calculators</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/calculator/tax.html">Income Tax Calculator</a>
+              <a href="/en/calculator/unit.html">Unit Converter</a>
+              <a href="/en/calculator/prepay.html">Mortgage Prepayment</a>
+              <a href="/en/calculator/pension.html">Pension Calculator</a>
+              <a href="/en/calculator/social-insurance.html">Social Insurance</a>
+              <a href="/en/calculator/discount.html">Discount Calculator</a>
+              <a href="/en/calculator/percentage.html">Percentage Calculator</a>
+              <a href="/en/calculator/overtime.html">Overtime Pay</a>
+              <a href="/en/calculator/body-fat.html">BMR & Body Fat</a>
+              <a href="/en/calculator/pace.html">Running Pace</a>
+              <a href="/en/calculator/date-calc.html">Date Calculator</a>
+              <a href="/en/calculator/timezone.html">Time Zone Converter</a>
+              <a href="/en/calculator/size.html">Clothing Size</a>
+              <a href="/en/calculator/decoration.html">Renovation Budget</a>
+              <a href="/en/calculator/due-date.html">Due Date Calculator</a>
+              <a href="/en/calculator/height-predict.html">Child Height Predictor</a>
+              <a href="/en/calculator/pet-age.html">Pet Age Converter</a>
+              <a href="/en/calculator/scientific.html">Scientific Calculator</a>
+              <a href="/en/calculator/fuel-cost.html">Fuel Cost Calculator</a>
+              <a href="/en/calculator/baby-name.html">Baby Name Ideas</a>
+              <a href="/en/calculator/secret-message.html">Secret Message</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="cal">
+              <div class="nav-cat-mobile-title">Calendar</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/calendar.html">Chinese Almanac</a>
+              <a href="/en/calendar/solar-term.html">24 Solar Terms</a>
+              <a href="/en/calendar/daily-guide.html">Daily Guide</a>
+              <a href="/en/calendar/countdown.html">Countdown & Anniversary</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="combo">
+              <div class="nav-cat-mobile-title">Scenarios</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/combo/buy-house.html">Home Buying Guide</a>
+              <a href="/en/combo/buy-car.html">Car Buying Guide</a>
+              <a href="/en/combo/health-check.html">Health Check Station</a>
+              <a href="/en/combo/fun-test.html">Fun Tests</a>
+              <a href="/en/combo/finance-toolkit.html">Finance Toolkit</a>
+              <a href="/en/combo/life-plan.html">Life Planning</a>
+              <a href="/en/combo/color-lab.html">Color Lab</a>
+              <a href="/en/combo/index.html">Scenario Overview</a>
+              <a href="/en/combo/workflow.html">Custom Workflows</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="other">
+              <div class="nav-cat-mobile-title">Utilities</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/probability.html">Probability Calculator</a>
+              <a href="/en/random.html">Random Number Generator</a>
+              <a href="/en/vision.html">Eye Chart Test</a>
+              <a href="/en/lotto.html">Lotto Quick Pick</a>
+              <a href="/en/tool/air-quality.html">Air Quality</a>
+              <a href="/en/tool/idiom.html">Idiom Dictionary</a>
+              <a href="/en/tool/polyphone.html">Polyphone Lookup</a>
+              <a href="/en/tool/image-studio.html">Local Image Studio</a>
+              <a href="/en/tool/pdf-tools.html">Local PDF Tools</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="text">
+              <div class="nav-cat-mobile-title">Text Tools</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/tool/json-formatter.html">JSON Formatter</a>
+              <a href="/en/tool/regex-tester.html">Regex Tester</a>
+              <a href="/en/tool/encoder.html">Base64 & URL Encoder</a>
+              <a href="/en/tool/timestamp.html">Unix Timestamp</a>
+              <a href="/en/tool/uuid.html">UUID Generator</a>
+              <a href="/en/tool/markdown.html">Markdown Preview</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="fortune">
+              <div class="nav-cat-mobile-title">Astrology & Fun</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/fortune/bazi.html">BaZi Chart</a>
+              <a href="/en/fortune/ziwei.html">Purple Star Astrology</a>
+              <a href="/en/fortune/natal.html">Natal Chart</a>
+              <a href="/en/fortune/horoscope.html">Horoscope</a>
+              <a href="/en/fortune/zodiac-match.html">Zodiac Compatibility</a>
+              <a href="/en/fortune/tarot.html">Tarot Reading</a>
+              </nav>
+            </div>
+          </div>
+          <a class="nav-cat-mobile-all" href="/en/tools.html">View All Tools</a>
+        </div>
+      </details>
+    </nav>
+    <div class="header-right">
+      <form class="header-search" action="/en/search.html" method="get" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search Tools" autocomplete="off">
+      </form>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg></button>
+              <a class="lang-toggle" href="/fortune/natal.html" hreflang="zh-CN">中文版</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="site-body">
+  <main class="site-main site-main--flat" id="main" data-wb="tool" data-wb-split="1">
+    <div class="main-inner">
+    <div class="en-banner">English edition · Tool forms remain in Chinese for parity with the Chinese site. Input stays on your device. <a href="/fortune/natal.html">中文版</a></div>
+<section class="page-heading">
+  <h1>Natal Chart</h1>
+          <p>Western astrology chart (entertainment). English edition · Tool forms remain in Chinese for parity with the Chinese site. Input stays on your device.</p>
+</section>
+        <div class="tool-cap" aria-label="Capabilities"><span class="cap-tag cap-tag--api">Online lookup</span><span class="cap-tag cap-tag--ent">Entertainment</span></div>
+
+<form class="card" id="ntForm" novalidate>
+  <div class="ft-form-grid ft-grid-3">
+    <div class="form-group">
+      <label class="form-label" for="nt-date">出生日期</label>
+      <input class="form-input" id="nt-date" type="date" min="1800-01-01" max="2050-12-31" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="nt-precision">时间精确度</label>
+      <select class="form-select" id="nt-precision">
+        <option value="exact">精确到分钟</option>
+        <option value="approximate">大约时间（低置信度）</option>
+        <option value="unknown">出生时间未知</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="nt-time">出生时间（当地）</label>
+      <input class="form-input" id="nt-time" type="time" value="12:00" step="60">
+    </div>
+    <div class="form-group" id="nt-occurrence-group" hidden>
+      <label class="form-label" for="nt-occurrence">夏令时重复时间</label>
+      <select class="form-select" id="nt-occurrence">
+        <option value="">请选择第一次或第二次</option>
+        <option value="first">第一次（夏令时生效前）</option>
+        <option value="second">第二次（夏令时生效后）</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="nt-city">出生城市</label>
+      <select class="form-select" id="nt-city">
+        <option value="Asia/Shanghai" data-lat="39.9" data-lon="116.4" selected>北京</option>
+        <option value="Asia/Shanghai" data-lat="31.2" data-lon="121.5">上海</option>
+        <option value="Asia/Shanghai" data-lat="23.1" data-lon="113.3">广州</option>
+        <option value="Asia/Shanghai" data-lat="22.5" data-lon="114.1">深圳</option>
+        <option value="Asia/Shanghai" data-lat="30.7" data-lon="104.1">成都</option>
+        <option value="Asia/Hong_Kong" data-lat="22.3" data-lon="114.2">香港</option>
+        <option value="Asia/Taipei" data-lat="25.0" data-lon="121.6">台北</option>
+        <option value="Asia/Tokyo" data-lat="35.7" data-lon="139.7">东京</option>
+        <option value="Europe/London" data-lat="51.5" data-lon="-0.1">伦敦</option>
+        <option value="America/New_York" data-lat="40.7" data-lon="-74.0">纽约</option>
+        <option value="America/Los_Angeles" data-lat="34.1" data-lon="-118.2">洛杉矶</option>
+        <option value="Australia/Sydney" data-lat="-33.9" data-lon="151.2">悉尼</option>
+      </select>
+    </div>
+  </div>
+  <details class="ft-advanced"><summary>出生地不在列表？手动设置 IANA 时区与经纬度</summary>
+    <div class="ft-form-grid">
+      <div class="form-group">
+        <label class="form-label" for="nt-tz">IANA 时区</label>
+        <select class="form-select" id="nt-tz">
+          <option value="Asia/Shanghai" selected>Asia/Shanghai（中国标准时间）</option>
+          <option value="Asia/Hong_Kong">Asia/Hong_Kong</option>
+          <option value="Asia/Taipei">Asia/Taipei</option>
+          <option value="Asia/Tokyo">Asia/Tokyo</option>
+          <option value="Asia/Seoul">Asia/Seoul</option>
+          <option value="Asia/Singapore">Asia/Singapore</option>
+          <option value="Asia/Bangkok">Asia/Bangkok</option>
+          <option value="Asia/Kolkata">Asia/Kolkata</option>
+          <option value="Asia/Dubai">Asia/Dubai</option>
+          <option value="Europe/London">Europe/London</option>
+          <option value="Europe/Paris">Europe/Paris</option>
+          <option value="Europe/Moscow">Europe/Moscow</option>
+          <option value="America/New_York">America/New_York</option>
+          <option value="America/Chicago">America/Chicago</option>
+          <option value="America/Denver">America/Denver</option>
+          <option value="America/Los_Angeles">America/Los_Angeles</option>
+          <option value="America/Sao_Paulo">America/Sao_Paulo</option>
+          <option value="Australia/Sydney">Australia/Sydney</option>
+          <option value="Pacific/Auckland">Pacific/Auckland</option>
+          <option value="UTC">UTC</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="nt-lat">纬度（北正南负）</label>
+        <input class="form-input" id="nt-lat" type="number" step="0.1" min="-90" max="90" value="39.9">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="nt-lon">经度（东正西负）</label>
+        <input class="form-input" id="nt-lon" type="number" step="0.1" min="-180" max="180" value="116.4">
+      </div>
+    </div>
+  </details>
+  <label class="checkbox-label mt-3" for="nt-retain">
+    <input id="nt-retain" type="checkbox">
+    <span>我了解出生信息属于敏感数据，同意本次测算在服务端留痕，最长保留 24 小时，并理解关闭页面后删除凭证不会保留。</span>
+  </label>
+  <div class="btn-row mt-3">
+    <button class="btn btn-primary" id="nt-submit" type="submit" data-track="calc_click" data-track-props='{"tool":"natal"}'>一键排盘</button>
+    <button class="btn btn-outline" id="nt-delete" type="button" hidden>物理删除本次留痕</button>
+  </div>
+  <p class="text-sm text-muted mt-3">默认不留痕：出生日期、时间、时区与经纬度仅用于本次计算，不写入 URL、浏览器存储或分析事件。出生时间未知时不生成上升、天顶与宫位；时间越准确，四轴越可靠。</p>
+  <p class="ft-disclaimer">占星无科学依据，星盘仅为文化Entertainment内容，请勿用于医疗、投资或择业等决策。</p>
+  <p class="form-error" id="nt-error" role="alert" hidden></p>
+  <p class="text-sm mt-2" id="nt-status" role="status" aria-live="polite" hidden></p>
+  <div id="nt-candidates" hidden>
+    <h3 class="ft-section-title">当地时间边界</h3>
+    <div id="ntCandidates"></div>
+  </div>
+</form>
+
+<p class="card text-sm" id="fortune-share" hidden role="status" aria-live="polite"></p>
+
+<div class="result-box" id="nt-result" hidden>
+  <div id="ntPlain" aria-live="polite"></div>
+  <div class="ft-trio" id="ntTrio"></div>
+  <dl class="result-detail mt-3" id="nt-detail"></dl>
+  <div class="ft-natal-grid mt-4">
+    <div id="ntWheel"></div>
+    <div>
+      <h3>行星位置</h3>
+      <div id="ntPlanets"></div>
+      <p class="text-sm text-muted mt-3" id="ntNote"></p>
+    </div>
+  </div>
+  <h3 class="ft-section-title">月相与逆行</h3>
+  <div id="ntSky"></div>
+  <h3 class="ft-section-title">行星守护（宫主星）</h3>
+  <div id="ntRulers"></div>
+  <h3 class="ft-section-title">元素与模态分布</h3>
+  <div id="ntDist"></div>
+  <h3 class="ft-section-title">主要相位明细</h3>
+  <div id="ntAspects"></div>
+  <div class="mt-3" id="ntAspectStats"></div>
+  <div class="mt-2" id="ntEmpty"></div>
+  <h3 class="ft-section-title">行星关键词</h3>
+  <div class="ft-kv-grid" id="ntNotes"></div>
+  <h3 class="ft-section-title">十二宫落星</h3>
+  <div id="ntHouses"></div>
+  <h3 class="ft-section-title">星盘解读</h3>
+  <ul class="ft-note-list" id="ntReading"></ul>
+  <h3 class="ft-section-title">计算口径与限制</h3>
+  <div id="ntExplain"></div>
+</div>
+
+<div class="info-box mt-4"><span>ℹ️</span><div><strong>怎么读：</strong>先核对出生时间与地点，再从太阳、月亮、上升建立整体印象，接着看行星落在哪些宫位，最后读相位与空宫。轮盘与表格是计算明细，供复核，不需要背。出生时间误差 15 分钟约影响上升 1°；完全不确定时间时，先补资料再判断上升与宫位。</div></div>
+
+<section class="tool-info">
+  <h2>About This Tool</h2>
+  <p>星盘把出生时刻的天体位置画成一张象征地图：行星代表不同主题，宫位代表生活领域，相位代表主题之间的互动。本页先给通俗解读，再保留天文位置与完整表格，帮助你理解符号，而不是给自己或别人贴标签。</p>
+  <h2 style="margin-top:1.5em">FAQ</h2>
+  <details><summary>为什么需要精确出生时间？</summary><p>上升星座约每两小时换一个，时间偏差会直接改变第一宫与行星宫位。时间不确定时可选“大约时间”降低置信度标注，或选“出生时间未知”只排日期级行星，不生成上升与宫位。</p></details>
+  <details><summary>时区和夏令时怎么处理？</summary><p>本页要求 IANA 时区（例如 Asia/Shanghai、America/New_York），由本站按当地历史规则解析为 UTC。若当地时间在夏令时跳时中不存在，会给出跳时前后的候选时间；若同一当地时间出现两次，会让你确认第一次或第二次。</p></details>
+  <details><summary>城市选择后还需要改经纬度吗？</summary><p>选城市会自动带入 IANA 时区与大致经纬度；出生地不在列表时，请在“手动设置”中选择最近的 IANA 时区并填写当地经纬度。经纬度只影响上升、天顶与宫位。</p></details>
+  <details><summary>行星度数会随时间变化吗？</summary><p>会。月亮每天约行 13°，因此出生时间对月亮影响明显；外行星变化很慢，日期准确即可。</p></details>
+  <details><summary>刑、冲、逆行和空宫代表坏运气吗？</summary><p>不代表。刑冲描述主题之间的张力，逆行是视运动现象，空宫只是没有行星直接落入。它们都不是吉凶判定，也不能预测具体事件。</p></details>
+  <details><summary>出生信息会被保存吗？</summary><p>默认不会。只有主动勾选同意后才会在服务端留痕，最长保留 24 小时；删除凭证仅在当前页面内存中有效，关闭或刷新后无法再删除。出生信息不写入 URL、浏览器存储或分析事件。</p></details>
+</section>
+        <section class="home-section" id="related" aria-label="相关工具">
+          <h2 class="section-title"><span class="dot" aria-hidden="true"></span>相关工具</h2>
+          <div class="tool-grid">
+                    <a class="tool-card" data-cat="fortune" href="/en/fortune/bazi.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-taiji"></use></svg></span><span class="tool-card-title">BaZi Chart<span class="ent-badge" title="Entertainment向内容，结果仅供Entertainment参考">Entertainment</span></span><span class="tool-card-desc">不懂八字也能看：填写出生日期后，先用白话读懂日主、格局、五行和当前阶段，再查看四柱、十神、用神、大运等完整明细。附阅读顺</span></a>
+                    <a class="tool-card" data-cat="fortune" href="/en/fortune/ziwei.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-star"></use></svg></span><span class="tool-card-title">Purple Star Astrology<span class="ent-badge" title="Entertainment向内容，结果仅供Entertainment参考">Entertainment</span></span><span class="tool-card-desc">在线Purple Star Astrology排盘，先用日常语言解释命宫主星、当前大限与四化，把十二宫讲成容易理解的人生地图；同时保留十四主星、辅煞曜、庙</span></a>
+                    <a class="tool-card" data-cat="fortune" href="/en/fortune/horoscope.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-sun"></use></svg></span><span class="tool-card-title">Horoscope<span class="ent-badge" title="Entertainment向内容，结果仅供Entertainment参考">Entertainment</span></span><span class="tool-card-desc">点选星座查看每日白话建议：先了解今天总体节奏，再看爱情、事业、财运与健康的相对状态，最后选一件可执行的小事。星级不是好运</span></a>
+                    <a class="tool-card" data-cat="fortune" href="/en/fortune/zodiac-match.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-heart"></use></svg></span><span class="tool-card-title">Zodiac Compatibility<span class="ent-badge" title="Entertainment向内容，结果仅供Entertainment参考">Entertainment</span></span><span class="tool-card-desc">点选双方生肖即可配对，用白话解释传统关系标签、爱情朋友合作三个相处角度和具体沟通建议，再展示规则分数与明细。分数不是匹配</span></a>
+                    <a class="tool-card" data-cat="fortune" href="/en/fortune/tarot.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-cards"></use></svg></span><span class="tool-card-title">Tarot Reading<span class="ent-badge" title="Entertainment向内容，结果仅供Entertainment参考">Entertainment</span></span><span class="tool-card-desc">点选问题方向即可抽牌，逐张读懂正逆位关键词，再把单张或三张牌连成日常建议与可执行的小动作。附术语解释、阅读顺序与常见误区</span></a>
+          </div>
+        </section>
+        <div class="ad-slot" data-ad-slot="inline"></div>
+        <div class="coupon-slot" data-coupon-slot="strip"></div>
+    </div>
+  </main>
+</div>
+<nav class="bottom-nav" aria-label="底部导航">
+    <a href="/en/"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-home"></use></svg></span>Home</a>
+    <a href="/en/discover.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-compass"></use></svg></span>Discover</a>
+    <a href="/en/tools.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-grid"></use></svg></span>工具</a>
+    <a href="/en/search.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-search"></use></svg></span>Search</a>
+</nav>
+<!-- SITE-SHELL:FOOTER:START -->
+<footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="2.2.1">
+  <div class="ss-wrap">
+    <div class="ss-head">
+      <div class="ss-brand">
+        <a class="ss-brand-link" href="/en/">Yiheng Notes</a>
+        <p class="ss-tagline">生活计算、成长记录与实用工具</p>
+        <p class="ss-contact"><svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg><a href="mailto:xlm8826@gmail.com">xlm8826@gmail.com</a></p>
+      </div>
+      <section class="ss-related" aria-label="相关站点">
+        <div class="ss-related-head"><h2>接着逛</h2><a class="ss-all" href="/sites.html">All 9 个站点<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+        <ul>
+        <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>cs调色盘</strong><em>2002cs.com</em></a></li>
+        <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>访客小站</strong><em>fangkelianmeng.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>明先生日常</strong><em>xuliming.com</em></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="ss-disclosure">本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。</p>
+    <div class="ss-bottom">
+      <span>© 2026 Yiheng Notes</span>
+      <nav aria-label="页脚链接"><a href="/en/about.html">About</a><a href="/en/privacy.html">隐私</a><a href="/sitemap.xml">站点地图</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18062653号-13</a></nav>
+    </div>
+  </div>
+</footer>
+<!-- SITE-SHELL:FOOTER:END -->
+    <script>window.AdSlotsConfig={site:"xuyiheng-tools",fallbackSrc:"/assets/js/ad-slots.json"};window.TrackerConfig={project:'xuyiheng-tools'};</script>
+    <script src="/assets/js/tracker.min.gTNiDnKyF1.js" defer></script>
+    <script src="/assets/js/slot-loader.Bp9bxtSPcN.js" defer></script>
+    <script src="/assets/js/utils.min.idazDoYXJh.js" defer></script>
+    <script src="/assets/js/tool-core.min.rVGoIvbW5F.js" defer></script>
+    <script src="/assets/js/http-api.min.o4BEWsjTre.js" defer></script>
+    <script src="/assets/js/layout.min.fdruZkueLf.js" defer></script>
+    <script src="/assets/js/core/result.min.iKzMR7wFAt.js" defer></script>
+    <script src="/assets/js/core/result-view.min.usyoABjs1d.js" defer></script>
+    <script>window.__TOOL_POLICIES__={};</script>
+    <script src="/assets/js/fortune-api.min.cL_5DyUQIe.js" defer></script>
+    <script src="/assets/js/tools/natal.min.nhu1G2BknJ.js" defer></script>
+    <script src="/assets/js/pages/fortune-natal.min.6DrSMXcxI0.js" defer></script>
+    <script src="/assets/js/tool-state.min.ji9IfBbY4I.js" defer></script>
+    <script src="/assets/js/a11y.min.brnjL1kJgL.js" defer></script>
+    <script src="/assets/js/compare.min.AhhC8nZO6e.js" defer></script>
+    <script src="/assets/js/combo-popularity.vg8ASoVfCI.js" defer></script>
+    <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
+    <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
+<!-- SITE-SHELL:RUNTIME:START -->
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"生活计算、成长记录与实用工具","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"明先生日常 · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"cs调色盘 · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"访客小站 · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"小满美图 · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"小满手记 · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"实测手记 · 585.ink","url":"https://585.ink/?src=hub"},{"label":"年表拾遗 · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"小满券仓 · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"cs调色盘","domain":"2002cs.com","tagline":"免费在线配色、取色与色彩工具","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"访客小站","domain":"fangkelianmeng.com","tagline":"纯静态、免登录的在线小工具集合","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"明先生日常","domain":"xuliming.com","tagline":"AI 建站教程与日常实操笔记","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
+<script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
+<script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
+<script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
+
+<!-- SITE-SHELL:RUNTIME:END -->
+</body>

@@ -1,0 +1,49 @@
+        <section class="page-heading">
+          <h1>Unix 时间戳转换</h1>
+          <p>时间戳与日期双向互转，自动识别秒 / 毫秒，同时给出本地时间、UTC 与 ISO 8601 对照，全部在本地计算。</p>
+        </section>
+
+        <div class="card">
+          <div class="result-row"><div><div class="result-label">当前时间戳</div><div class="result-value" id="ts-now">--</div></div><button class="btn btn-secondary" type="button" id="ts-now-copy">复制</button></div>
+        </div>
+
+        <form class="card mt-4" id="tsForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ts-unit">时间戳单位</label>
+              <select class="form-select" id="ts-unit">
+                <option value="auto">自动识别（10 位秒 / 13 位毫秒）</option>
+                <option value="s">秒</option>
+                <option value="ms">毫秒</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ts-input">Unix 时间戳</label>
+              <input class="form-input" id="ts-input" type="text" inputmode="numeric" placeholder="如 1767000000">
+            </div>
+          </div>
+          <div class="btn-row"><button class="btn btn-primary" type="button" id="ts-to-date" data-track="calc_click" data-track-props='{"tool":"timestamp","mode":"toDate"}'>时间戳 → 日期</button></div>
+        </form>
+
+        <form class="card mt-4" id="tsForm2">
+          <div class="form-group">
+            <label class="form-label" for="ts-date">日期时间（本地时区）</label>
+            <input class="form-input" id="ts-date" type="datetime-local" step="1">
+          </div>
+          <div class="btn-row"><button class="btn btn-primary" type="button" id="date-to-ts" data-track="calc_click" data-track-props='{"tool":"timestamp","mode":"toTs"}'>日期 → 时间戳</button></div>
+        </form>
+
+        <div class="result-box" id="ts-result" hidden aria-live="polite">
+          <div class="result-row"><div><div class="result-label" id="ts-label">转换结果</div><div class="result-value" id="ts-value">--</div></div></div>
+          <dl class="result-detail" id="ts-detail"></dl>
+        </div>
+
+        <div class="info-box"><span aria-hidden="true">ℹ️</span><div>时间戳以 UTC 1970-01-01 00:00:00 为起点，与时区无关；展示时会同时给出本地时间与 UTC 时间。</div></div>
+
+        <section class="tool-info">
+          <h2>关于本工具</h2>
+          <p>适用于日志排查、接口调试、缓存过期时间核对与跨时区排期，转换使用浏览器内置 Date 对象，无网络请求。</p>
+          <h2 style="margin-top:1.5em">常见问题</h2>
+          <details><summary>为什么时间戳差 8 小时？</summary><p>时间戳本身无时区，显示为本地时间时会自动按设备时区偏移；请以 UTC 对照值核对。</p></details>
+          <details><summary>支持毫秒精度吗？</summary><p>支持。13 位毫秒时间戳会自动识别，也可在下拉框中手动指定单位。</p></details>
+        </section>

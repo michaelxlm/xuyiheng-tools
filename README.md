@@ -15,7 +15,7 @@ tags: [xuyiheng-tools, 静态站]
 
 ## 定位
 
-- 45 个在线工具 + 1 个场景组合总览（计数单一源为 `data/tool-registry.json`，由 `scripts/tool-count.js` 派生）：计算器 / 日历工具 / 场景组合 / 其他工具（个税、房贷、单位换算、万年历老黄历、买房买车攻略、概率、随机数、视力测试等）。
+- 54 个在线工具 + 1 个场景组合总览（计数单一源为 `data/tool-registry.json`，由 `scripts/tool-count.js` 派生）：计算器 / 日历工具 / 场景组合 / 其他工具（含本地图片工作台与 PDF 工具）/ 命理星盘 / 文本工具（JSON 格式化、正则测试、Base64/URL 编解码、时间戳、UUID、Markdown 预览）。
 - 构建期预渲染为完整 HTML，运行时不依赖任何框架；页面脚本为原生 JS。
 - 复用旧 `main-tool` 的同域与广告分片键（`ad_site_key` = `main-tool`，广告/券位分片键不改，改了会取不到分片）；埋点自 WO-219 起改用本站独立代号 `tracker_project` = `xuyiheng-tools`（旧代号 `main-tool` 与 uni-app 小程序共用，性能腿无法把本站 cwv 归因），中台 `seoPerfAudit.PROJECT_SITE_MAP` 已登记本代号。sourceGuard 按域名匹配，与埋点代号无关。
 
@@ -116,6 +116,21 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 ## 功能体系与能力透明
 
 - **分类单源**：`data/site.json.sidebar_categories` 是全站导航、首页应用方案、工具箱、搜索页与 `window.__TOOLS__` 的唯一展示清单；`data/tool-registry.json` 是工具能力（`computationMode` / `offlineEligible` / `policyDependencies`）的唯一事实源。
-- **目录枢纽**：`/tools.html` 覆盖全部 5 个分类与 46 个工具条目，支持分类 chips、关键词即时筛选（含「本地计算 / 联网查询 / 可离线」能力词）与 `?cat=` / `?q=` 联动；`/search.html` 同构支持分类筛选与能力标签。
+- **目录枢纽**：`/tools.html` 覆盖全部 6 个分类与 55 个工具条目（54 独立工具 + 1 汇总页），支持分类 chips、关键词即时筛选（含「本地计算 / 联网查询 / 可离线」能力词）与 `?cat=` / `?q=` 联动；`/search.html` 同构支持分类筛选与能力标签。
 - **能力透明**：每个工具页在标题下由构建期注入能力条（本地计算 / 联网查询 / 本地+联网、可离线、娱乐、含政策快照），工具箱与搜索卡片同步展示；不再笼统宣称「全部纯本地运行」。
 - **门禁补强**：`scripts/check-tools-sync.js` 除工具清单双向一致外，还校验侧栏与页面的 `#i-` 图标均在 `scripts/icons.js` 定义，杜绝空白图标。
+
+## 热门功能矩阵（全部本地优先、零后端）
+
+| 能力 | 入口 | 实现 |
+|---|---|---|
+| 文本 / 开发者工具 | 「文本工具」分类 6 页 | JSON 格式化校验、正则测试高亮、Base64/URL UTF-8 编解码、Unix 时间戳、UUID v4、Markdown 预览（HTML 转义防注入） |
+| 本地图片工作台 | `/tool/image-studio.html` | Canvas 压缩、1:1/16:9/4:3/3:4 裁剪、缩放与 PNG/JPEG/WebP 转换，原图不上传 |
+| 本地 PDF 合并与拆分 | `/tool/pdf-tools.html` | 构建期落盘的 `assets/js/vendor/pdf-lib.min.js`（devDependency `pdf-lib`），合并排序与页码范围拆分，文件不上传 |
+| 首页收藏 / 最近使用 | 首页 `#homePersonal` | 读取 `qn_favs` 与 `xt_recent` 持久化键，无记录时自动隐藏 |
+| 自定义工作流 | `/combo/workflow.html` | 自选工具编排多个流程，本地 `xt_workflows` 存储，支持一键按序打开、复制清单、JSON 导入导出 |
+| 方案对比 | 工具页结果区「存为对比方案」 | `assets/js/compare.js` 保存最近 3 组输入与结果摘要，敏感页豁免 |
+| 无障碍与个人默认参数 | 头部「A」面板 | 字号四档、高对比度、减少动效、记住默认参数；仅存 `xt_a11y`，敏感页永不记住输入 |
+| 英文版站点层 | `/en/`（68 页镜像） | `scripts/build-en.js` 从中文产物派生，英文化 SEO/hreflang/导航/分类/目录/搜索/能力标签，工具表单保留中文并配英文横幅说明 |
+
+`scripts/build-en.js` 在 `apply-site-shell` 之后、`build-offline-manifest` 之前运行；英文动态卡片由 `assets/js/site-registry.en.js`（与中文注册表同单源）覆盖。

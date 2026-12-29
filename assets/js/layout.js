@@ -183,6 +183,46 @@
     }
   }
 
+  /* ---------- 4c. 首页「我的收藏 / 最近使用」可见区（本地存储，零后端） ---------- */
+  var personal = doc.getElementById('homePersonal');
+  if (personal && win.__TOOLS__) {
+    var byUrl = {};
+    win.__TOOLS__.forEach(function (t) { byUrl[t.url] = t; });
+    var tabs = doc.getElementById('homePersonalTabs');
+    var grid = doc.getElementById('homePersonalGrid');
+    var personalTab = 'fav';
+    function normUrl(u) { try { return new URL(u, win.location.href).pathname; } catch (e) { return String(u); } }
+    function stored(key) {
+      try { var v = JSON.parse(win.localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }
+      catch (e) { return []; }
+    }
+    function renderPersonal() {
+      var raw = personalTab === 'fav'
+        ? stored('qn_favs').map(function (x) { return x && x.url; })
+        : stored('xt_recent');
+      var seen = {}, items = [];
+      (raw || []).forEach(function (u) {
+        var p = normUrl(u);
+        if (byUrl[p] && !seen[p] && items.length < 12) { seen[p] = 1; items.push(byUrl[p]); }
+      });
+      if (!items.length) { personal.hidden = true; return; }
+      personal.hidden = false;
+      grid.innerHTML = items.map(cardHtml).join('');
+    }
+    if (tabs && grid) {
+      tabs.addEventListener('click', function (e) {
+        var b = e.target.closest('.chip[data-tab]');
+        if (!b) return;
+        personalTab = b.getAttribute('data-tab');
+        Array.prototype.slice.call(tabs.querySelectorAll('.chip')).forEach(function (c) {
+          var on = c === b; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderPersonal();
+      });
+      renderPersonal();
+    }
+  }
+
   /* ---------- 5. 工具页「相关工具」（同分类推荐） ---------- */
   var isHome = doc.body.getAttribute('data-page') === 'home';
   if (!isHome && win.__TOOLS__) {

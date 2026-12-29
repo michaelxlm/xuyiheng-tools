@@ -1,0 +1,31 @@
+        <section class="page-heading">
+          <h1>Markdown 预览</h1>
+          <p>在浏览器本地实时把 Markdown 渲染为 HTML，支持标题、列表、表格、代码块、引用与链接；原始 HTML 会被转义，不执行脚本。</p>
+        </section>
+
+        <form class="card" id="mdForm">
+          <div class="form-group">
+            <label class="form-label" for="md-input">Markdown 源码</label>
+            <textarea class="form-input" id="md-input" rows="12" spellcheck="false" placeholder="# 标题&#10;&#10;支持 **粗体**、*斜体*、`行内代码` 与表格…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="md-render" data-track="calc_click" data-track-props='{"tool":"markdown"}'>渲染预览</button>
+            <button class="btn btn-secondary" type="button" id="md-sample">填入示例</button>
+            <button class="btn btn-secondary" type="button" id="md-copy">复制 HTML</button>
+          </div>
+        </form>
+
+        <div class="result-box" id="md-result" hidden aria-live="polite">
+          <div class="result-row"><div><div class="result-label" id="md-status">渲染结果</div></div></div>
+          <div class="card prose mt-4" id="md-preview" style="overflow:auto"></div>
+        </div>
+
+        <div class="info-box"><span aria-hidden="true">ℹ️</span><div>所有解析与渲染都在本地完成；为防注入，源码中的 HTML 标签会被转义后输出。</div></div>
+
+        <section class="tool-info">
+          <h2>关于本工具</h2>
+          <p>适合快速预览 README、接口文档与笔记片段，或把 Markdown 转成安全 HTML 贴入支持 HTML 的编辑器。</p>
+          <h2 style="margin-top:1.5em">常见问题</h2>
+          <details><summary>支持 GFM 表格吗？</summary><p>支持标准管道表格、任务列表与围栏代码块，不依赖任何外部渲染库。</p></details>
+          <details><summary>为什么 HTML 标签原样显示？</summary><p>这是安全设计：转义原始 HTML 可避免粘贴不可信文本时执行脚本。</p></details>
+        </section>

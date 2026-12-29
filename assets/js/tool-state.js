@@ -37,7 +37,11 @@
     'fortune-natal': 1,
     'fortune-tarot': 1,
     'combo-finance-toolkit': 1,
-    'vision': 1
+    'vision': 1,
+    // 新工具处理自由文本/二进制文件/个人工作流，输入一律不编码进 URL
+    'tool-json-formatter': 1, 'tool-regex-tester': 1, 'tool-encoder': 1,
+    'tool-timestamp': 1, 'tool-uuid': 1, 'tool-markdown': 1,
+    'tool-image-studio': 1, 'tool-pdf-tools': 1, 'combo-workflow': 1
   };
 
   function pageSlug() { return (doc.body && doc.body.getAttribute('data-page')) || ''; }

@@ -32,6 +32,7 @@
     "@xuyiheng/static-build-kit": "file:../packages/static-build-kit"
   },
   "devDependencies": {
-    "lunar-javascript": "^1.7.3"
+    "lunar-javascript": "^1.7.3",
+    "pdf-lib": "^1.17.1"
   }
 }

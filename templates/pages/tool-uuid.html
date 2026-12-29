@@ -1,0 +1,40 @@
+        <section class="page-heading">
+          <h1>UUID 生成器</h1>
+          <p>使用浏览器加密安全随机数批量生成 UUID v4，支持标准、大写与无连字符格式，一次最多 200 个，完全本地离线。</p>
+        </section>
+
+        <form class="card" id="uuidForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="uuid-count">生成数量</label>
+              <input class="form-input" id="uuid-count" type="number" min="1" max="200" step="1" value="5">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="uuid-format">输出格式</label>
+              <select class="form-select" id="uuid-format">
+                <option value="lower">标准小写（8-4-4-4-12）</option>
+                <option value="upper">标准大写</option>
+                <option value="nohyphen">无连字符（32 位）</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" data-track="calc_click" data-track-props='{"tool":"uuid"}'>生成 UUID</button>
+            <button class="btn btn-secondary" type="button" id="uuid-copy">复制全部</button>
+          </div>
+        </form>
+
+        <div class="result-box" id="uuid-result" hidden aria-live="polite">
+          <div class="result-row"><div><div class="result-label" id="uuid-count-label">已生成</div></div></div>
+          <textarea class="form-input mt-4" id="uuid-output" rows="10" spellcheck="false" readonly></textarea>
+        </div>
+
+        <div class="info-box"><span aria-hidden="true">ℹ️</span><div>优先使用 crypto.randomUUID，旧浏览器回退到 crypto.getRandomValues；不依赖服务端，可离线使用。</div></div>
+
+        <section class="tool-info">
+          <h2>关于本工具</h2>
+          <p>用于生成数据库主键、请求追踪 ID、临时文件名与测试数据时，122 位随机值来自浏览器安全随机源。</p>
+          <h2 style="margin-top:1.5em">常见问题</h2>
+          <details><summary>会被重复生成吗？</summary><p>v4 有 122 位随机熵，在常规业务规模下碰撞概率可忽略。</p></details>
+          <details><summary>适合做密码吗？</summary><p>UUID 结构固定且部分位为版本标记，不建议直接作为口令或密钥使用。</p></details>
+        </section>

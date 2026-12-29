@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Air Quality - Yiheng Notes</title>
+  <meta name="description" content="AQI lookup and health advice. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
+  <meta name="author" content="Michaelxlm">
+  <meta name="xuyiheng-source-digest" content="fd0ace6294908f24">
+  <meta name="keywords" content="Air Quality,AQI查询,PM2.5,空气污染指数,Air Quality指数,Yiheng Notes">
+  <link rel="canonical" href="https://xuyiheng.com/en/tool/air-quality.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Air Quality - Yiheng Notes">
+  <meta property="og:description" content="AQI lookup and health advice. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
+  <meta property="og:url" content="https://xuyiheng.com/en/tool/air-quality.html">
+  <meta property="og:site_name" content="Yiheng Notes">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://xuyiheng.com/en/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Air Quality - Yiheng Notes">
+  <meta name="twitter:description" content="AQI lookup and health advice. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
+  <meta name="twitter:image" content="https://xuyiheng.com/en/og-cover.png">
+  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <link rel="dns-prefetch" href="//api.xuyiheng.com">
+  <link rel="preconnect" href="https://api.xuyiheng.com" crossorigin>
+  <link rel="icon" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%232563eb%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+<script src="/assets/js/site-registry.xA8JfqOEve.js" defer></script>
+    <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.eP37ZMQLFv.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Air Quality查询 - AQI指数与PM2.5实时查询","url":"https://xuyiheng.com/en/tool/air-quality.html","description":"按城市查询实时Air Quality指数 AQI、等级、首要污染物及 PM2.5、PM10 等分项浓度，数据来自天行数据接口。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Air Quality查询","item":"https://xuyiheng.com/en/tool/air-quality.html"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"AQI 数值代表什么？","acceptedAnswer":{"@type":"Answer","text":"AQI 是综合多种污染物的无量纲指数：0~50 优、51~100 良、101~150 轻度污染，数值越高对健康影响越大。"}},{"@type":"Question","name":"小城市为什么查不到自己的监测点？","acceptedAnswer":{"@type":"Answer","text":"接口覆盖全国三百多个城市，较小地区通常返回其上级城市的监测数据，结果会标明实际监测地区。"}},{"@type":"Question","name":"数据多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"监测数据按站点实际频率刷新，结果中标注了数据时间；工具对查询结果做 30 分钟缓存。"}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、Yiheng Notes等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<!-- SITE-SHELL:CSS:START -->
+<link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
+<link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
+<link rel="stylesheet" href="/assets/css/editorial-grid.SzNKhhpMqk.css" data-editorial-grid="css">
+<!-- SITE-SHELL:CSS:END -->
+    <link rel="alternate" hreflang="zh-CN" href="https://xuyiheng.com/tool/air-quality.html">
+    <link rel="alternate" hreflang="en" href="https://xuyiheng.com/en/tool/air-quality.html">
+</head>
+<body data-page="tool-air-quality" data-page-id="tool-air-quality" data-editorial="1">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="/en/">
+      <span class="brand-icon" aria-hidden="true">Y</span>
+      Yiheng Tools
+    </a>
+    <nav class="nav-cats" aria-label="工具分类">
+        <details class="nav-cat" data-cat="calc">
+          <summary>Calculators</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/calculator/tax.html">Income Tax Calculator</a>
+            <a href="/en/calculator/unit.html">Unit Converter</a>
+            <a href="/en/calculator/prepay.html">Mortgage Prepayment</a>
+            <a href="/en/calculator/pension.html">Pension Calculator</a>
+            <a href="/en/calculator/social-insurance.html">Social Insurance</a>
+            <a href="/en/calculator/discount.html">Discount Calculator</a>
+            <a href="/en/calculator/percentage.html">Percentage Calculator</a>
+            <a href="/en/calculator/overtime.html">Overtime Pay</a>
+            <a href="/en/calculator/body-fat.html">BMR & Body Fat</a>
+            <a href="/en/calculator/pace.html">Running Pace</a>
+            <a href="/en/calculator/date-calc.html">Date Calculator</a>
+            <a href="/en/calculator/timezone.html">Time Zone Converter</a>
+            <a href="/en/calculator/size.html">Clothing Size</a>
+            <a href="/en/calculator/decoration.html">Renovation Budget</a>
+            <a href="/en/calculator/due-date.html">Due Date Calculator</a>
+            <a href="/en/calculator/height-predict.html">Child Height Predictor</a>
+            <a href="/en/calculator/pet-age.html">Pet Age Converter</a>
+            <a href="/en/calculator/scientific.html">Scientific Calculator</a>
+            <a href="/en/calculator/fuel-cost.html">Fuel Cost Calculator</a>
+            <a href="/en/calculator/baby-name.html">Baby Name Ideas</a>
+            <a href="/en/calculator/secret-message.html">Secret Message</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="cal">
+          <summary>Calendar</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/calendar.html">Chinese Almanac</a>
+            <a href="/en/calendar/solar-term.html">24 Solar Terms</a>
+            <a href="/en/calendar/daily-guide.html">Daily Guide</a>
+            <a href="/en/calendar/countdown.html">Countdown & Anniversary</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="combo">
+          <summary>Scenarios</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/combo/buy-house.html">Home Buying Guide</a>
+            <a href="/en/combo/buy-car.html">Car Buying Guide</a>
+            <a href="/en/combo/health-check.html">Health Check Station</a>
+            <a href="/en/combo/fun-test.html">Fun Tests</a>
+            <a href="/en/combo/finance-toolkit.html">Finance Toolkit</a>
+            <a href="/en/combo/life-plan.html">Life Planning</a>
+            <a href="/en/combo/color-lab.html">Color Lab</a>
+            <a href="/en/combo/index.html">Scenario Overview</a>
+            <a href="/en/combo/workflow.html">Custom Workflows</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="other">
+          <summary>Utilities</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/probability.html">Probability Calculator</a>
+            <a href="/en/random.html">Random Number Generator</a>
+            <a href="/en/vision.html">Eye Chart Test</a>
+            <a href="/en/lotto.html">Lotto Quick Pick</a>
+            <a href="/en/tool/air-quality.html">Air Quality</a>
+            <a href="/en/tool/idiom.html">Idiom Dictionary</a>
+            <a href="/en/tool/polyphone.html">Polyphone Lookup</a>
+            <a href="/en/tool/image-studio.html">Local Image Studio</a>
+            <a href="/en/tool/pdf-tools.html">Local PDF Tools</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="text">
+          <summary>Text Tools</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/tool/json-formatter.html">JSON Formatter</a>
+            <a href="/en/tool/regex-tester.html">Regex Tester</a>
+            <a href="/en/tool/encoder.html">Base64 & URL Encoder</a>
+            <a href="/en/tool/timestamp.html">Unix Timestamp</a>
+            <a href="/en/tool/uuid.html">UUID Generator</a>
+            <a href="/en/tool/markdown.html">Markdown Preview</a>
+          </div>
+        </details>
+        <details class="nav-cat" data-cat="fortune">
+          <summary>Astrology & Fun</summary>
+          <div class="nav-cat-panel">
+            <a href="/en/fortune/bazi.html">BaZi Chart</a>
+            <a href="/en/fortune/ziwei.html">Purple Star Astrology</a>
+            <a href="/en/fortune/natal.html">Natal Chart</a>
+            <a href="/en/fortune/horoscope.html">Horoscope</a>
+            <a href="/en/fortune/zodiac-match.html">Zodiac Compatibility</a>
+            <a href="/en/fortune/tarot.html">Tarot Reading</a>
+          </div>
+        </details>
+      <a class="nav-cat-all" href="/en/tools.html">All</a>
+      <details class="nav-cat-mobile">
+        <summary>分类</summary>
+        <div class="nav-cat-mobile-panel">
+          <div class="nav-cat-mobile-groups">
+            <div class="nav-cat-mobile-group" data-cat="calc">
+              <div class="nav-cat-mobile-title">Calculators</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/calculator/tax.html">Income Tax Calculator</a>
+              <a href="/en/calculator/unit.html">Unit Converter</a>
+              <a href="/en/calculator/prepay.html">Mortgage Prepayment</a>
+              <a href="/en/calculator/pension.html">Pension Calculator</a>
+              <a href="/en/calculator/social-insurance.html">Social Insurance</a>
+              <a href="/en/calculator/discount.html">Discount Calculator</a>
+              <a href="/en/calculator/percentage.html">Percentage Calculator</a>
+              <a href="/en/calculator/overtime.html">Overtime Pay</a>
+              <a href="/en/calculator/body-fat.html">BMR & Body Fat</a>
+              <a href="/en/calculator/pace.html">Running Pace</a>
+              <a href="/en/calculator/date-calc.html">Date Calculator</a>
+              <a href="/en/calculator/timezone.html">Time Zone Converter</a>
+              <a href="/en/calculator/size.html">Clothing Size</a>
+              <a href="/en/calculator/decoration.html">Renovation Budget</a>
+              <a href="/en/calculator/due-date.html">Due Date Calculator</a>
+              <a href="/en/calculator/height-predict.html">Child Height Predictor</a>
+              <a href="/en/calculator/pet-age.html">Pet Age Converter</a>
+              <a href="/en/calculator/scientific.html">Scientific Calculator</a>
+              <a href="/en/calculator/fuel-cost.html">Fuel Cost Calculator</a>
+              <a href="/en/calculator/baby-name.html">Baby Name Ideas</a>
+              <a href="/en/calculator/secret-message.html">Secret Message</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="cal">
+              <div class="nav-cat-mobile-title">Calendar</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/calendar.html">Chinese Almanac</a>
+              <a href="/en/calendar/solar-term.html">24 Solar Terms</a>
+              <a href="/en/calendar/daily-guide.html">Daily Guide</a>
+              <a href="/en/calendar/countdown.html">Countdown & Anniversary</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="combo">
+              <div class="nav-cat-mobile-title">Scenarios</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/combo/buy-house.html">Home Buying Guide</a>
+              <a href="/en/combo/buy-car.html">Car Buying Guide</a>
+              <a href="/en/combo/health-check.html">Health Check Station</a>
+              <a href="/en/combo/fun-test.html">Fun Tests</a>
+              <a href="/en/combo/finance-toolkit.html">Finance Toolkit</a>
+              <a href="/en/combo/life-plan.html">Life Planning</a>
+              <a href="/en/combo/color-lab.html">Color Lab</a>
+              <a href="/en/combo/index.html">Scenario Overview</a>
+              <a href="/en/combo/workflow.html">Custom Workflows</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="other">
+              <div class="nav-cat-mobile-title">Utilities</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/probability.html">Probability Calculator</a>
+              <a href="/en/random.html">Random Number Generator</a>
+              <a href="/en/vision.html">Eye Chart Test</a>
+              <a href="/en/lotto.html">Lotto Quick Pick</a>
+              <a href="/en/tool/air-quality.html">Air Quality</a>
+              <a href="/en/tool/idiom.html">Idiom Dictionary</a>
+              <a href="/en/tool/polyphone.html">Polyphone Lookup</a>
+              <a href="/en/tool/image-studio.html">Local Image Studio</a>
+              <a href="/en/tool/pdf-tools.html">Local PDF Tools</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="text">
+              <div class="nav-cat-mobile-title">Text Tools</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/tool/json-formatter.html">JSON Formatter</a>
+              <a href="/en/tool/regex-tester.html">Regex Tester</a>
+              <a href="/en/tool/encoder.html">Base64 & URL Encoder</a>
+              <a href="/en/tool/timestamp.html">Unix Timestamp</a>
+              <a href="/en/tool/uuid.html">UUID Generator</a>
+              <a href="/en/tool/markdown.html">Markdown Preview</a>
+              </nav>
+            </div>
+            <div class="nav-cat-mobile-group" data-cat="fortune">
+              <div class="nav-cat-mobile-title">Astrology & Fun</div>
+              <nav class="nav-cat-mobile-links">
+              <a href="/en/fortune/bazi.html">BaZi Chart</a>
+              <a href="/en/fortune/ziwei.html">Purple Star Astrology</a>
+              <a href="/en/fortune/natal.html">Natal Chart</a>
+              <a href="/en/fortune/horoscope.html">Horoscope</a>
+              <a href="/en/fortune/zodiac-match.html">Zodiac Compatibility</a>
+              <a href="/en/fortune/tarot.html">Tarot Reading</a>
+              </nav>
+            </div>
+          </div>
+          <a class="nav-cat-mobile-all" href="/en/tools.html">View All Tools</a>
+        </div>
+      </details>
+    </nav>
+    <div class="header-right">
+      <form class="header-search" action="/en/search.html" method="get" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search Tools" autocomplete="off">
+      </form>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换主题"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg></button>
+              <a class="lang-toggle" href="/tool/air-quality.html" hreflang="zh-CN">中文版</a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="site-body">
+  <main class="site-main site-main--flat" id="main" data-wb="tool">
+    <div class="main-inner">
+    <div class="en-banner">English edition · Tool forms remain in Chinese for parity with the Chinese site. Input stays on your device. <a href="/tool/air-quality.html">中文版</a></div>
+<section class="page-heading">
+          <h1>Air Quality</h1>
+          <p>AQI lookup and health advice. English edition · Tool forms remain in Chinese for parity with the Chinese site. Input stays on your device.</p>
+        </section>
+        <div class="tool-cap" aria-label="Capabilities"><span class="cap-tag cap-tag--api">Online lookup</span><span class="cap-tag cap-tag--policy">Policy snapshot</span></div>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label" for="aq-area">城市 / 地区</label>
+            <div class="input-with-unit"><input class="form-input" id="aq-area" type="text" maxlength="50" placeholder="如 上海、北京、武汉" autocomplete="off"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="aq-query" data-track="calc_click" data-track-props='{"tool":"air-quality"}'>查询Air Quality</button>
+          </div>
+          <div class="chip-row mt-3" id="aq-hot" style="display:flex;flex-wrap:wrap;gap:.5rem"></div>
+        </div>
+
+        <p id="aq-status" class="form-status" role="status" aria-live="polite" hidden></p>
+
+        <div class="result-box" id="aq-result" hidden aria-live="polite">
+          <div class="result-row">
+            <div><div class="result-label">AQI 指数</div><div class="result-value" id="aq-aqi">--</div></div>
+            <div><div class="result-label">Air Quality</div><div class="result-value" id="aq-quality">--</div></div>
+          </div>
+          <dl class="result-detail" id="aq-detail"></dl>
+          <div id="aq-explain" class="mt-4"></div>
+        </div>
+
+        <div class="info-box mt-4"><span aria-hidden="true">i</span><div>AQI 为Air Quality指数，数值越低空气越好：0~50 优、51~100 良、101~150 轻度污染、151~200 中度污染、201~300 重度污染、&gt;300 严重污染。较小地区可能返回其上级地区的监测数据。</div></div>
+
+        <section class="tool-info">
+          <h2>AboutAir Quality查询</h2>
+          <p>本工具按城市名查询 AQI 与各污染物分项浓度，帮助了解空气状况。AQI 分级读取页面内的政策快照，第三方返回字段只按文本展示，不拼接为 HTML。</p>
+          <h2 style="margin-top:1.5em">FAQ</h2>
+          <details>
+            <summary>AQI 数值代表什么？</summary>
+            <p>AQI 是综合多种污染物浓度的无量纲指数。本页面只按 AQI 数值映射等级，不替代标准中的污染物浓度与敏感人群健康建议判定。</p>
+          </details>
+          <details>
+            <summary>为什么小城市查不到自己的监测点？</summary>
+            <p>接口覆盖城市与地区有限，较小地区通常返回其上级城市的监测数据，结果中的“监测地区”会标明实际口径。</p>
+          </details>
+          <details>
+            <summary>数据多久更新一次？</summary>
+            <p>监测数据按站点实际频率刷新，结果中标注“数据时间”。</p>
+          </details>
+          <details>
+            <summary>PM2.5 和 PM10 有什么区别？</summary>
+            <p>PM2.5 是直径小于等于 2.5 微米的细颗粒物，PM10 是直径小于等于 10 微米的可吸入颗粒物。两者都是Air Quality评价的重要指标。</p>
+          </details>
+        </section>
+        <section class="home-section" id="related" aria-label="相关工具">
+          <h2 class="section-title"><span class="dot" aria-hidden="true"></span>相关工具</h2>
+          <div class="tool-grid">
+                    <a class="tool-card" data-cat="other" href="/en/probability.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-target"></use></svg></span><span class="tool-card-title">Probability Calculator</span><span class="tool-card-desc">在线Probability Calculator，计算各种事件发生的概率，辅助数学学习和决策分析。</span></a>
+                    <a class="tool-card" data-cat="other" href="/en/random.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-shuffle"></use></svg></span><span class="tool-card-title">Random Number Generator</span><span class="tool-card-desc">在线Random Number Generator器，快速生成指定范围的随机数字，实用小工具。</span></a>
+                    <a class="tool-card" data-cat="other" href="/en/vision.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-eye"></use></svg></span><span class="tool-card-title">Eye Chart Test</span><span class="tool-card-desc">免费在线Eye Chart Test，快速检测视力水平，支持动态视力检测。</span></a>
+                    <a class="tool-card" data-cat="other" href="/en/lotto.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-star"></use></svg></span><span class="tool-card-title">Lotto Quick Pick</span><span class="tool-card-desc">Lotto Quick Pick工具：随机机选、走势分析、贴近真实开奖形态的仿真选号（Entertainment）。历史统计不能提高选中机会。</span></a>
+                    <a class="tool-card" data-cat="other" href="/en/tool/idiom.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-book-open"></use></svg></span><span class="tool-card-title">Idiom Dictionary</span><span class="tool-card-desc">按名称查询成语的拼音、释义、典故出处与例句，语文学习与写作参考工具，词库来自天行数据接口。</span></a>
+                    <a class="tool-card" data-cat="other" href="/en/tool/polyphone.html"><span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-type"></use></svg></span><span class="tool-card-title">Polyphone Lookup</span><span class="tool-card-desc">输入汉字查询其在不同词语中的读音示例，辨析多音字、纠正朗读发音，数据来自天行数据接口。</span></a>
+          </div>
+        </section>
+        <div class="ad-slot" data-ad-slot="inline"></div>
+        <div class="coupon-slot" data-coupon-slot="strip"></div>
+    </div>
+  </main>
+</div>
+<nav class="bottom-nav" aria-label="底部导航">
+    <a href="/en/"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-home"></use></svg></span>Home</a>
+    <a href="/en/discover.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-compass"></use></svg></span>Discover</a>
+    <a href="/en/tools.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-grid"></use></svg></span>工具</a>
+    <a href="/en/search.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.52xuZz_Aas.svg#i-search"></use></svg></span>Search</a>
+</nav>
+<!-- SITE-SHELL:FOOTER:START -->
+<footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="2.2.1">
+  <div class="ss-wrap">
+    <div class="ss-head">
+      <div class="ss-brand">
+        <a class="ss-brand-link" href="/en/">Yiheng Notes</a>
+        <p class="ss-tagline">生活计算、成长记录与实用工具</p>
+        <p class="ss-contact"><svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg><a href="mailto:xlm8826@gmail.com">xlm8826@gmail.com</a></p>
+      </div>
+      <section class="ss-related" aria-label="相关站点">
+        <div class="ss-related-head"><h2>接着逛</h2><a class="ss-all" href="/sites.html">All 9 个站点<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+        <ul>
+        <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>cs调色盘</strong><em>2002cs.com</em></a></li>
+        <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>访客小站</strong><em>fangkelianmeng.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>明先生日常</strong><em>xuliming.com</em></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="ss-disclosure">本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。</p>
+    <div class="ss-bottom">
+      <span>© 2026 Yiheng Notes</span>
+      <nav aria-label="页脚链接"><a href="/en/about.html">About</a><a href="/en/privacy.html">隐私</a><a href="/sitemap.xml">站点地图</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18062653号-13</a></nav>
+    </div>
+  </div>
+</footer>
+<!-- SITE-SHELL:FOOTER:END -->
+    <script>window.AdSlotsConfig={site:"xuyiheng-tools",fallbackSrc:"/assets/js/ad-slots.json"};window.TrackerConfig={project:'xuyiheng-tools'};</script>
+    <script src="/assets/js/tracker.min.gTNiDnKyF1.js" defer></script>
+    <script src="/assets/js/slot-loader.Bp9bxtSPcN.js" defer></script>
+    <script src="/assets/js/utils.min.idazDoYXJh.js" defer></script>
+    <script src="/assets/js/tool-core.min.rVGoIvbW5F.js" defer></script>
+    <script src="/assets/js/http-api.min.o4BEWsjTre.js" defer></script>
+    <script src="/assets/js/layout.min.fdruZkueLf.js" defer></script>
+    <script src="/assets/js/core/result.min.iKzMR7wFAt.js" defer></script>
+    <script src="/assets/js/core/result-view.min.usyoABjs1d.js" defer></script>
+    <script>window.__TOOL_POLICIES__={"aqi":{"id":"aqi","title":"环境Air Quality指数（AQI）技术规定","standard":"HJ 633—2026","jurisdiction":"中国内地","publishedDate":"2026-02-14","effectiveDate":"2026-03-01","version":"2026.11","replaces":"HJ 633—2012","levels":[{"min":0,"max":50,"label":"优"},{"min":51,"max":100,"label":"良"},{"min":101,"max":150,"label":"轻度污染"},{"min":151,"max":200,"label":"中度污染"},{"min":201,"max":300,"label":"重度污染"},{"min":301,"max":null,"label":"严重污染"}],"rules":{"aqiZeroIsValid":true,"primaryPollutantWhenExcellent":"无","healthAdviceRequiresPollutantsAndSensitiveGroups":true},"sources":[{"title":"生态环境部：HJ 633—2026 发布信息","url":"https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202602/t20260224_1144403.html"},{"title":"生态环境部：HJ 633—2026 标准页","url":"https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/jcffbz/202602/t20260225_1144441.shtml"}],"limitations":["页面等级按 AQI 数值映射，不替代标准中的污染物浓度与健康建议判定","第三方接口的数据时间、监测地区与首要污染物以原始结果为准"]}};</script>
+    <script src="/assets/js/tools/air-quality.min.5W0TajH48a.js" defer></script>
+    <script src="/assets/js/pages/tool-air-quality.min.lSk7POElow.js" defer></script>
+    <script src="/assets/js/tool-state.min.ji9IfBbY4I.js" defer></script>
+    <script src="/assets/js/a11y.min.brnjL1kJgL.js" defer></script>
+    <script src="/assets/js/compare.min.AhhC8nZO6e.js" defer></script>
+    <script src="/assets/js/combo-popularity.vg8ASoVfCI.js" defer></script>
+    <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
+    <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
+<!-- SITE-SHELL:RUNTIME:START -->
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"生活计算、成长记录与实用工具","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"明先生日常 · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"cs调色盘 · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"访客小站 · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"小满美图 · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"小满手记 · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"实测手记 · 585.ink","url":"https://585.ink/?src=hub"},{"label":"年表拾遗 · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"小满券仓 · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"cs调色盘","domain":"2002cs.com","tagline":"免费在线配色、取色与色彩工具","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"访客小站","domain":"fangkelianmeng.com","tagline":"纯静态、免登录的在线小工具集合","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"明先生日常","domain":"xuliming.com","tagline":"AI 建站教程与日常实操笔记","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
+<script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
+<script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
+<script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
+
+<!-- SITE-SHELL:RUNTIME:END -->
+</body>

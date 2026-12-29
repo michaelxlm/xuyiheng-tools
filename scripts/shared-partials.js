@@ -16,7 +16,7 @@ function escapeHtml(input) {
 const I = require('./icons');
 
 /* 分类 → 色相键（与 theme.css 的 [data-cat] 规则对应） */
-const CAT_KEY = { '计算器': 'calc', '日历工具': 'cal', '场景组合': 'combo', '其他工具': 'other', '命理星盘': 'fortune' };
+const CAT_KEY = { '计算器': 'calc', '日历工具': 'cal', '场景组合': 'combo', '其他工具': 'other', '命理星盘': 'fortune', '文本工具': 'text' };
 function catKey(label) { return CAT_KEY[label] || ''; }
 
 /* 内联 SVG 图标（stroke=currentColor，随主题变色） */

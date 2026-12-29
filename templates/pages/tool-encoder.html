@@ -1,0 +1,51 @@
+        <section class="page-heading">
+          <h1>Base64 与 URL 编解码</h1>
+          <p>在浏览器本地完成 Base64、URL 与 URL 组件编解码，按 UTF-8 字节处理中文与 emoji，不乱码、不上传。</p>
+        </section>
+
+        <form class="card" id="encForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="enc-mode">编码方式</label>
+              <select class="form-select" id="enc-mode">
+                <option value="base64">Base64</option>
+                <option value="uri">URL 编码（encodeURI）</option>
+                <option value="uric">URL 组件（encodeURIComponent）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="enc-action">操作</label>
+              <select class="form-select" id="enc-action">
+                <option value="encode">编码</option>
+                <option value="decode">解码</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enc-input">输入文本</label>
+            <textarea class="form-input" id="enc-input" rows="8" spellcheck="false" placeholder="输入要编码或解码的内容…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" data-track="calc_click" data-track-props='{"tool":"encoder"}'>立即转换</button>
+            <button class="btn btn-secondary" type="button" id="enc-swap">交换输入 / 输出</button>
+          </div>
+        </form>
+
+        <div class="result-box" id="enc-result" hidden aria-live="polite">
+          <div class="result-row"><div><div class="result-label" id="enc-status">转换结果</div></div></div>
+          <div class="form-group mt-4">
+            <label class="form-label" for="enc-output">输出</label>
+            <textarea class="form-input" id="enc-output" rows="8" spellcheck="false" readonly></textarea>
+          </div>
+          <div class="btn-row"><button class="btn btn-secondary" type="button" id="enc-copy">复制结果</button></div>
+        </div>
+
+        <div class="info-box"><span aria-hidden="true">ℹ️</span><div>Base64 使用 TextEncoder / TextDecoder 以 UTF-8 字节转换，中文与表情符号均可正确还原。</div></div>
+
+        <section class="tool-info">
+          <h2>关于本工具</h2>
+          <p>适合处理接口参数、URL 查询串、配置文件中的 Base64 字段与中文路径转义，全部计算在本地浏览器完成。</p>
+          <h2 style="margin-top:1.5em">常见问题</h2>
+          <details><summary>encodeURI 与 encodeURIComponent 怎么选？</summary><p>编码完整 URL 用 encodeURI；编码单个参数值（如包含 &amp;、=、/ 的查询值）用 encodeURIComponent。</p></details>
+          <details><summary>Base64 解码出现乱码？</summary><p>请确认源文本确实为 Base64 且由 UTF-8 编码生成；非 UTF-8 编码的旧数据可能无法正确还原。</p></details>
+        </section>

@@ -42,7 +42,8 @@ test('敏感本地工具与需要联网的工具一律不进离线清单', () =>
     assert.equal(toolById(id).offlineEligible, false, id + ' 不得离线缓存');
   }
   const eligible = registry.tools.filter((tool) => tool.offlineEligible);
-  assert.equal(eligible.length, 18);
+  // 18 个基线离线工具 + 9 个新增本地工具（6 文本 + 图片 + PDF + 工作流）
+  assert.equal(eligible.length, 27);
   assert.ok(eligible.every((tool) => tool.computationMode === 'local' && tool.sensitiveFields.length === 0));
 });
 

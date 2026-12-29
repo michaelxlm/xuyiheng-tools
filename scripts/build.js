@@ -133,6 +133,7 @@ async function main() {
   buildSitemap.run();
   buildLlms.run();
   require('./apply-site-shell').run();
+  require('./build-en').run();
 
   // 离线 PWA 清单：必须在 prerender 与 apply-site-shell 之后运行（要读已渲染、已套壳的
   // 根级 HTML 才能拿到文件名内容哈希的真实资源 URL），且必须在门禁之前（清单本身要被校验）。

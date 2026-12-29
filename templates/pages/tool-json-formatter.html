@@ -1,0 +1,54 @@
+        <section class="page-heading">
+          <h1>JSON 格式化与校验</h1>
+          <p>粘贴 JSON 即刻美化、压缩与语法校验，定位错误行列，支持缩进切换与键排序。解析全过程在浏览器本地完成，输入不上传。</p>
+        </section>
+
+        <form class="card" id="jfForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="jf-indent">缩进方式</label>
+              <select class="form-select" id="jf-indent">
+                <option value="2">2 空格</option>
+                <option value="4">4 空格</option>
+                <option value="tab">Tab</option>
+                <option value="min">压缩（无缩进）</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+              <label class="checkbox-label"><input type="checkbox" id="jf-sort"> 按键名排序</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="jf-input">JSON 内容</label>
+            <textarea class="form-input" id="jf-input" rows="12" spellcheck="false" placeholder='{"name": "一珩工具", "tools": 54}'></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" data-track="calc_click" data-track-props='{"tool":"json-formatter"}'>格式化 / 校验</button>
+            <button class="btn btn-secondary" type="button" id="jf-sample">填入示例</button>
+            <button class="btn btn-secondary" type="button" id="jf-clear">清空</button>
+          </div>
+        </form>
+
+        <div class="result-box" id="jf-result" hidden aria-live="polite">
+          <div class="result-row">
+            <div>
+              <div class="result-label" id="jf-status">校验通过</div>
+              <div class="result-detail" id="jf-meta"></div>
+            </div>
+          </div>
+          <div class="form-group mt-4">
+            <label class="form-label" for="jf-output">处理结果</label>
+            <textarea class="form-input" id="jf-output" rows="12" spellcheck="false" readonly></textarea>
+          </div>
+          <div class="btn-row"><button class="btn btn-secondary" type="button" id="jf-copy">复制结果</button></div>
+        </div>
+
+        <div class="info-box"><span aria-hidden="true">ℹ️</span><div>JSON 在浏览器本地解析，不会发送到服务器；语法错误会给出行号与列号提示。</div></div>
+
+        <section class="tool-info">
+          <h2>关于本工具</h2>
+          <p>JSON 格式化工具用于美化接口响应、压缩配置文件、校验语法合法性，并可按字典序递归排序对象键名，便于版本对比。</p>
+          <h2 style="margin-top:1.5em">常见问题</h2>
+          <details><summary>报「Unexpected token」怎么定位？</summary><p>错误信息会附带行列号，请检查对应位置是否缺少引号、逗号或存在尾随逗号（标准 JSON 不允许尾随逗号）。</p></details>
+          <details><summary>支持 JSON5 或注释吗？</summary><p>本工具严格遵循标准 JSON 规范，含注释或单引号的 JSON5 需先转为标准 JSON。</p></details>
+        </section>

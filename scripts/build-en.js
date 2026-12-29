@@ -1,0 +1,204 @@
+#!/usr/bin/env node
+'use strict';
+/* ==========================================================================
+   build-en.js · 英文版站点层（构建期由中文产物派生，零运行时依赖）
+   --------------------------------------------------------------------------
+   - 为每个中文 HTML 产物生成 /en/<output> 英文镜像：英文 SEO 元数据、hreflang、
+     英文标题/导航/分类/工具卡、能力标签与语言切换；工具表单保留中文并在横幅说明。
+   - 中文页同步补 hreflang="en" 与 EN 切换按钮。
+   - 英文动态卡片由 assets/js/site-registry.en.js（prerender 同单源生成）覆盖。
+   用法：node scripts/build-en.js（由 build.js 在 apply-site-shell 之后调用）
+   ========================================================================== */
+
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const ORIGIN = 'https://xuyiheng.com';
+
+function readJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function stripTags(s) {
+  return String(s || '').replace(/<[^>]+>/g, '').trim();
+}
+function enUrlOf(route) {
+  const p = String(route.path || '');
+  return p === 'index' ? ORIGIN + '/en/' : ORIGIN + '/en/' + p.replace(/^\/+|\/+$/g, '') + '.html';
+}
+function zhUrlOf(route) {
+  const p = String(route.path || '');
+  return p === 'index' ? ORIGIN + '/' : ORIGIN + '/' + p.replace(/^\/+|\/+$/g, '') + '.html';
+}
+function outPathOf(route) {
+  const out = String(route.output || (route.path === 'index' ? 'index.html' : route.path + '.html'));
+  return path.join(ROOT, 'en', out.replace(/\//g, path.sep));
+}
+function zhPathOf(route) {
+  const out = String(route.output || (route.path === 'index' ? 'index.html' : route.path + '.html'));
+  return path.join(ROOT, out.replace(/\//g, path.sep));
+}
+
+function buildPairs(i18n) {
+  const pairs = [];
+  const add = (zh, en) => { if (zh && en && zh !== en) pairs.push([String(zh), String(en)]); };
+  add('一珩成长笔记', i18n.site.name);
+  add('一珩工具', i18n.site.short);
+  Object.keys(i18n.nav || {}).forEach((u) => add(u === '/' ? '首页' : '', i18n.nav[u]));
+  Object.keys(i18n.categories || {}).forEach((k) => {
+    const zh = { calc: '计算器', cal: '日历工具', combo: '场景组合', other: '其他工具', fortune: '命理星盘', text: '文本工具' }[k];
+    add(zh, i18n.categories[k]);
+  });
+  const site = readJson('data/site.json');
+  (site.sidebar_categories || []).forEach((cat) => (cat.items || []).forEach((it) => {
+    add(it.label, (i18n.tools[it.url] || [])[0]);
+  }));
+  const extra = {
+    '更多站点': 'Sister Sites', '热门工具': 'Popular Tools', '生活工具': 'Life Tools',
+    '关于我们': 'About', '隐私政策': 'Privacy Policy', '实用工具箱': 'All Tools',
+    '全部工具': 'All Tools', '查看全部工具': 'View All Tools', '查看全部工具 →': 'View All Tools →',
+    '关于本工具': 'About This Tool', '常见问题': 'FAQ', '本地计算': i18n.ui.local,
+    '联网查询': i18n.ui.api, '本地+联网': i18n.ui.hybrid, '可离线': i18n.ui.offline,
+    '娱乐': i18n.ui.entertainment, '含政策快照': i18n.ui.policy,
+    '首页': 'Home', '发现': 'Discover', '搜索': 'Search', '关于': 'About', '搜索工具': 'Search Tools',
+    '按场景进入 · 一站算清': 'Scenario Flows', '应用方案': 'Scenario Picks',
+    '使用提示': 'Tips', '大家常用': 'Popular', '全部': 'All',
+    '工具箱': 'All Tools', '数据在本地': 'Local-first', '能力透明·按需选择': 'Transparent capabilities',
+    '能力透明': 'Transparent capabilities', '实用工具平台': 'Practical Tools',
+    '返回首页': 'Back to Home', '页面不存在': 'Page Not Found', '跳至内容': 'Skip to content',
+    '回到顶部': 'Back to top', '搜索工具…': 'Search tools…',
+    'Copyright': 'Copyright', '备案号': 'ICP'
+  };
+  Object.keys(extra).forEach((k) => add(k, extra[k]));
+  // 按中文长度降序，避免短词先替换破坏长词
+  return pairs.filter((p) => p[1]).sort((a, b) => b[0].length - a[0].length);
+}
+const ROOT_ONLY = new Set([ '/site.webmanifest', '/sitemap.xml', '/sites.html', '/robots.txt', '/llms.txt', '/og-cover.png', '/ads.txt' ]);
+function applyPairs(html, pairs) {
+  let out = html;
+  for (const [zh, en] of pairs) out = out.split(zh).join(en);
+  return out;
+}
+
+function englishTitle(route, i18n) {
+  const tool = i18n.tools[route.path === 'index' ? '/' : '/' + route.path + '.html'];
+  if (tool) return tool[0] + ' - ' + i18n.site.name;
+  if (route.path === 'index') return i18n.site.name + ' - ' + i18n.ui.allTools;
+  if (route.path === 'tools') return i18n.ui.directory + ' - ' + i18n.site.name;
+  if (route.path === 'search') return i18n.ui.search + ' - ' + i18n.site.name;
+  if (route.path === 'about') return i18n.ui.aboutHeading + ' - ' + i18n.site.name;
+  if (route.path === 'privacy') return i18n.ui.privacyHeading + ' - ' + i18n.site.name;
+  if (route.path === 'discover') return i18n.ui.discoverHeading + ' - ' + i18n.site.name;
+  return (route.title || i18n.site.name).split(' - ')[0] + ' - ' + i18n.site.name;
+}
+function englishDesc(route, i18n) {
+  const tool = i18n.tools[route.path === 'index' ? '/' : '/' + route.path + '.html'];
+  if (tool) return tool[1] + '. ' + i18n.site.description;
+  if (route.path === 'index') return i18n.site.description;
+  if (route.path === 'tools') return i18n.ui.directoryDesc;
+  if (route.path === 'search') return i18n.ui.search + ': ' + i18n.site.description;
+  if (route.path === 'about') return i18n.ui.aboutBody;
+  if (route.path === 'privacy') return i18n.ui.privacyBody;
+  return i18n.ui.discoverBody;
+}
+
+function withAlternates(html, zh, en) {
+  const tag = '<link rel="alternate" hreflang="zh-CN" href="' + zh + '">\n' +
+    '    <link rel="alternate" hreflang="en" href="' + en + '">';
+  if (html.includes('hreflang="en"')) return html.replace(/[ \t]*<link rel="alternate" hreflang="zh-CN"[^>]*>\s*<link rel="alternate" hreflang="en"[^>]*>\s*/gi, '    ' + tag + '\n');
+  return html.replace('</head>', '    ' + tag + '\n  </head>');
+}
+function withLangToggle(html, href, label) {
+  const link = '<a class="lang-toggle" href="' + href + '" hreflang="' + (label === 'EN' ? 'en' : 'zh-CN') + '">' + label + '</a>';
+  if (html.includes('class="lang-toggle"')) return html.replace(/<a class="lang-toggle"[^>]*>[^<]*<\/a>/, link);
+  return html.replace('</div>\n    </div>\n  </div>\n</header>', '        ' + link + '\n      </div>\n    </div>\n  </div>\n</header>');
+}
+
+function run() {
+  const i18n = readJson('data/i18n-en.json');
+  const routes = readJson('data/pages.json').routes || [];
+  const manifest = readJson('assets/manifest.json');
+  const pairs = buildPairs(i18n);
+  const enRegistry = manifest['/assets/js/site-registry.en.min.js'] || '/assets/js/site-registry.en.min.js';
+  let written = 0;
+
+  for (const route of routes) {
+    const zhFile = zhPathOf(route);
+    if (!fs.existsSync(zhFile)) continue;
+    let zhHtml = fs.readFileSync(zhFile, 'utf8');
+    const zh = zhUrlOf(route), en = enUrlOf(route);
+    const zhRel = route.path === 'index' ? '/' : '/' + route.path + '.html';
+    const enRel = route.path === 'index' ? '/en/' : '/en/' + route.path + '.html';
+
+    // 中文页补 hreflang 与 EN 按钮
+    const zhUpdated = withLangToggle(withAlternates(zhHtml, zh, en), enRel, 'EN');
+    if (zhUpdated !== zhHtml) { fs.writeFileSync(zhFile, zhUpdated); }
+    zhHtml = zhUpdated;
+
+    // 英文页以中文产物为基础派生
+    let h = zhHtml
+      .replace('<html lang="zh-CN">', '<html lang="en">')
+      .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(englishTitle(route, i18n)) + '</title>')
+      .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(englishDesc(route, i18n)) + '">')
+      .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(englishTitle(route, i18n)) + '">')
+      .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(englishDesc(route, i18n)) + '">')
+      .replace(/<meta name="twitter:title" content="[^"]*">/, '<meta name="twitter:title" content="' + esc(englishTitle(route, i18n)) + '">')
+      .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + esc(englishDesc(route, i18n)) + '">')
+      .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + en + '">');
+    // 英文动态卡片覆盖脚本（defer 顺序在中文注册表之后）
+    h = h.replace(/(<script src="[^"]*site-registry[^"]*" defer><\/script>)/,
+      '$1\n    <script src="' + enRegistry + '" defer></script>');
+
+    // 站内链接指向英文镜像（资源 /assets/ 不动）
+    h = h.replace(/(href|action)="\/"/g, '$1="/en/"')
+      .replace(/(href|action)="\/([^"#?]+)"/g, (m, attr, p) =>
+        p[0] === '/' || p.startsWith('assets/') || p.startsWith('en/') || ROOT_ONLY.has('/' + p)
+          ? m : attr + '="/en/' + p + '"');
+    // JSON-LD 中的绝对 URL 英文化
+    h = h.split(ORIGIN + '/en/').join('__EN_ORIGIN__/')
+      .split(ORIGIN + '/').join(ORIGIN + '/en/')
+      .split('__EN_ORIGIN__/').join(ORIGIN + '/en/');
+
+    // 页面标题与导语文案
+    const tool = i18n.tools[route.path === 'index' ? '/' : '/' + route.path + '.html'];
+    const heading = tool ? '<h1>' + esc(tool[0]) + '</h1>' : '';
+    const lead = tool ? '<p>' + esc(tool[1] + '. ' + i18n.ui.banner) + '</p>' : '';
+    if (tool) {
+      h = h.replace(/(<section class="page-heading">\s*)<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>/,
+        '$1' + heading + '\n          ' + lead);
+    }
+    // 通用文本替换
+    h = applyPairs(h, pairs);
+    // 工具页能力标签英文化（替换可能因 HTML 内嵌空格/顺序而漏网的中文标签）
+    h = h.replace(/<div class="tool-cap"[^>]*>([\s\S]*?)<\/div>/, (m, inner) =>
+      '<div class="tool-cap" aria-label="' + esc(i18n.ui.capabilities) + '">' +
+      inner.replace(/本地计算/g, i18n.ui.local).replace(/联网查询/g, i18n.ui.api)
+        .replace(/本地\+联网/g, i18n.ui.hybrid).replace(/可离线/g, i18n.ui.offline)
+        .replace(/娱乐/g, i18n.ui.entertainment).replace(/含政策快照/g, i18n.ui.policy) + '</div>');
+
+    // 头部语言切换、hreflang 与英文说明横幅（须在 URL 重写之后插入，避免中文 alternate 被改写）
+    h = withAlternates(h, zh, en);
+    h = withLangToggle(h, zhRel, i18n.ui.switchZh);
+    const banner = '    <div class="en-banner">' + esc(i18n.ui.banner) +
+      ' <a href="' + zhRel + '">' + esc(i18n.ui.switchZh) + '</a></div>';
+    h = h.replace(/(<div class="main-inner">\s*)/, '$1' + banner + '\n');
+    // 英文页内的分类筛选数组文案
+    h = h.replace(/'计算器'/g, "'" + i18n.categories.calc + "'")
+      .replace(/'日历工具'/g, "'" + i18n.categories.cal + "'")
+      .replace(/'场景组合'/g, "'" + i18n.categories.combo + "'")
+      .replace(/'其他工具'/g, "'" + i18n.categories.other + "'")
+      .replace(/'命理星盘'/g, "'" + i18n.categories.fortune + "'")
+      .replace(/'文本工具'/g, "'" + i18n.categories.text + "'");
+
+    const dest = outPathOf(route);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, h);
+    written++;
+  }
+  console.log('[build-en] 英文版镜像 ' + written + ' 页（/en/）· 中文页已补 hreflang 与语言切换');
+}
+
+if (require.main === module) run();
+module.exports = { run };
