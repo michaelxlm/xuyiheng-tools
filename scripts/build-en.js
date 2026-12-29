@@ -4,7 +4,10 @@
    build-en.js · 英文版站点层（构建期由中文产物派生，零运行时依赖）
    --------------------------------------------------------------------------
    - 为每个中文 HTML 产物生成 /en/<output> 英文镜像：英文 SEO 元数据、hreflang、
-     英文标题/导航/分类/工具卡、能力标签与语言切换；工具表单保留中文并在横幅说明。
+     英文标题/导航/分类/工具卡、能力标签与语言切换；表单与动态结果由英文短语词典
+     （data/i18n/en-phrases/*.json）+ 运行期 site-i18n.en.js 完整英文化。
+   - JSON-LD 用 data/i18n/en-faq/*.json 与 data/i18n-en.json 整体替换 FAQPage /
+     应用描述 / 作者描述 / 面包屑，不靠短语子串逐词翻译。
    - 中文页同步补 hreflang="en" 与 EN 切换按钮。
    - 英文动态卡片由 assets/js/site-registry.en.js（prerender 同单源生成）覆盖。
    用法：node scripts/build-en.js（由 build.js 在 apply-site-shell 之后调用）

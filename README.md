@@ -1,7 +1,7 @@
 ---
 title: xuyiheng-tools · 一珩成长笔记
 owner: Michaelxlm
-updated: 2026-11-04
+updated: 2026-12-29
 scope: xuyiheng-tools
 status: 有效
 tags: [xuyiheng-tools, 静态站]
@@ -27,6 +27,7 @@ tags: [xuyiheng-tools, 静态站]
 
 ```
 data/            站点与路由配置（site.json / pages.json）+ 开放数据集镜像（llms-api.json）
+                 英文单一事实源：i18n-en.json、i18n/en-phrases/*.json、i18n/en-faq/*.json
 templates/pages/ 各页正文模板（构建期注入外壳）
 assets/          css / js / img 源资源（构建期压缩 + fingerprint）
 scripts/         构建与门禁脚本（见下）
@@ -37,18 +38,23 @@ robots.txt / llms.txt / sitemap.xml / site.webmanifest / og-cover.png  根级公
 
 ## 构建管线（`scripts/build.js` 串起全流程）
 
-1. `minify.js` — 压缩 CSS/JS
-2. `fingerprint.js` — 资源内容哈希版本化，产出 manifest
-3. `prerender.js` — 逐路由生成 HTML（head SEO/OG/Twitter/canonical/JSON-LD、header/sidebar/footer/广告券位、FOUC 防护）
-4. `build-sitemap.js` / `build-llms.js` — 生成 sitemap.xml / llms.txt（llms.txt 含 `## Datasets` 开放数据 API 区块，读 `data/llms-api.json`，WO-124 DaaS 免费曝光腿）
-5. `inject-scripts.js` — 公共脚本注入守卫
-6. `check-links.js` — 站内死链门禁（缺目标页则构建失败）
+1. `prerender.prepareToolsRegistry(site)` + `build-en-phrases.js` — 派生工具注册表、`site-registry.en.js` 与英文短语共享资源 `assets/js/en-phrases.js`
+2. `minify.js` — 压缩 CSS/JS（含 `en-phrases`、`site-i18n.en`、`history`、拆出的 `pages/lotto.js`）
+3. `fingerprint.js` — 资源内容哈希版本化，产出 manifest
+4. `prerender.js` — 逐路由生成 HTML（head SEO/OG/Twitter/canonical/JSON-LD、header/sidebar/footer/广告券位、能力条与个人区、FOUC 防护）
+5. `build-sitemap.js` / `build-llms.js` — 生成 sitemap.xml / llms.txt（llms.txt 含 `## Datasets` 开放数据 API 区块，读 `data/llms-api.json`，WO-124 DaaS 免费曝光腿）
+6. `apply-site-shell.js` → `build-en.js` — 注入统一站点外壳，再派生 `/en/` 68 页镜像并向 `sitemap.xml` 幂等追加 64 条英文 URL（`<!-- EN-SITEMAP:START/END -->` 块）
+7. `build-offline-manifest.js` — 由 `offlineEligible` 派生离线清单与 `sw.js`（含 `window.__PDF_LIB_URL__` 懒加载引擎）
+8. `inject-scripts.js` → 门禁链 → `clean-orphan-assets.js` — 公共脚本注入守卫、全量门禁、末尾清理孤儿哈希产物
+
+> 构建顺序不可调换：`build-en` 必须在 `apply-site-shell` 之后、`build-offline-manifest` 之前；英文 hreflang 必须在绝对 URL 重写之后注入。`scripts/build-sitemap.js` 是 `packages/static-build-kit/src/build-sitemap.js` 的逐字节同步副本，英文 sitemap 只能由站内 `build-en.js` 派生，不得改共享单源（CI `WO-447` 会报 `DRIFT`）。
 
 ## 常用命令
 
 ```bash
 npm run dev            # 本地静态预览
-npm run build          # 全量构建（含死链门禁）
+npm run build          # 全量构建（含门禁链与孤儿产物清理）
+npm test               # 75 个单元测试 + npm run check 全部门禁
 npm run check:encoding # UTF-8 编码门禁（禁 GBK/双重乱码/BOM）
 ```
 
@@ -56,13 +62,17 @@ npm run check:encoding # UTF-8 编码门禁（禁 GBK/双重乱码/BOM）
 
 - **编码门禁** `check-encoding.js`：所有文本文件必须为无 BOM 的 UTF-8，杜绝 Windows 侧 GBK/双重乱码。
 - **死链门禁** `check-links.js`：产物 HTML 的站内绝对链接逐条校验目标文件存在。
+- **工具与英文门禁** `check-tools-sync.js`：`data/pages.json` ↔ `data/site.json.sidebar_categories` 双向一致；侧栏与页面 `#i-` 图标均在 `scripts/icons.js` 定义；`tool-state.js` / `a11y.js` / `compare.js` / `history.js` 四处 `SENSITIVE` 名单一致；工具页均含「关于本工具」说明区块；68 页英文镜像具备 `lang="en"` 与双向 `hreflang`；230 条英文 FAQ 与 `data/pages.json` 逐条一致且英文 JSON-LD 无中文残留（仅 `tool/polyphone` 汉字读音示例例外）。
+- **其余门禁**：`check-tool-registry.js`（54 工具与模板/入口/模块一致）、`check-build-artifacts.js`（min/manifest/页面源一致）、`check-error-pages.js`、`check-robots.js`、`check-wcag.js`。
 - 换行符由 `.gitattributes` 统一为 LF。
 
 ## 部署
 
-`.github/workflows/deploy.yml`（`push` 到 `main` 或手动触发）在**仓库级 self-hosted runner**（标签 `self-hosted,linux,x64,static-deploy`）上执行：编码门禁 → 构建 → 死链门禁 → `tar` 同步产物到 `39.107.225.222:/www/wwwroot/uni-web/`。
+`.github/workflows/deploy.yml`（`push` 到 `main` 或手动触发）在**仓库级 self-hosted runner**（标签 `self-hosted,linux,x64,static-deploy`）上执行：单源门禁（WO-447）→ WCAG → 构建 → 统一外壳 → 单测 → sitemap lastmod → E2E smoke（非阻断、有界 5 分钟）→ SEO auto-fix → 孤儿内链注入 → `tar` 同步产物到 `39.107.225.222:/www/wwwroot/uni-web/` → 孤儿哈希清理与 nginx 403 加固。
 
 > 新克隆本仓库需先在生产机注册对应仓库的 runner，否则 run 会永久 `queued`。
+>
+> **E2E 环境前提**：`packages/e2e` 按设计忽略 `package-lock.json`，故站内 `deploy.yml` 用免 lock 的 `npm install` + `timeout` 有界执行而非 `run-e2e.sh` 的 `npm ci`；runner 为 Alibaba Cloud Linux 3（无 `apt-get`，`playwright install-deps` 不可用），需在宿主用 `yum` 预装 Chromium 运行库（`atk at-spi2-atk at-spi2-core mesa-libgbm libdrm` 等，以 `ldd chrome-headless-shell` 无 `not found` 为准）。
 
 ### URL 形态与旧链接兼容
 
@@ -98,7 +108,7 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 | 优惠券位 | 同上 `slot-loader.js` + `data-coupon-slot` 标记 |
 | 后端 API | `assets/js/http-api.js` → `https://api.xuyiheng.com`，带 `X-Source-Guard` 头 |
 | 开放数据集（DaaS） | `llms.txt` 的 `## Datasets` 区块由 `scripts/build-llms.js` 读 `data/llms-api.json` 生成（事实源 = main-api `config.apiGateway.match` + `config.mcp.datasets`，本期免费接入、不含单价 · WO-124）；Key 申请走 `https://api.xuyiheng.com/public/developer.html` |
-| 结构化数据 | 构建期写入 JSON-LD（WebSite/Organization/WebApplication/BreadcrumbList） |
+| 结构化数据 | 构建期写入 JSON-LD（WebSite/Organization/WebApplication/BreadcrumbList/FAQPage/Person）；英文镜像由 `applyEnJsonLd` 整体替换为英文 FAQ（230 条）与英文描述，中文页互不污染 |
 
 ## 页脚与站点公共内容（对齐全站）
 
@@ -118,7 +128,18 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 - **分类单源**：`data/site.json.sidebar_categories` 是全站导航、首页应用方案、工具箱、搜索页与 `window.__TOOLS__` 的唯一展示清单；`data/tool-registry.json` 是工具能力（`computationMode` / `offlineEligible` / `policyDependencies`）的唯一事实源。
 - **目录枢纽**：`/tools.html` 覆盖全部 6 个分类与 55 个工具条目（54 独立工具 + 1 汇总页），支持分类 chips、关键词即时筛选（含「本地计算 / 联网查询 / 可离线」能力词）与 `?cat=` / `?q=` 联动；`/search.html` 同构支持分类筛选与能力标签。
 - **能力透明**：每个工具页在标题下由构建期注入能力条（本地计算 / 联网查询 / 本地+联网、可离线、娱乐、含政策快照），工具箱与搜索卡片同步展示；不再笼统宣称「全部纯本地运行」。
-- **门禁补强**：`scripts/check-tools-sync.js` 除工具清单双向一致外，还校验侧栏与页面的 `#i-` 图标均在 `scripts/icons.js` 定义、以及 `tool-state` / `a11y` / `compare` 三处敏感页豁免名单一致；并核对全部路由的 `/en/` 英文镜像存在且具备 `lang="en"` 与双向 `hreflang`。`scripts/clean-orphan-assets.js` 在构建末尾清理未被 manifest、离线清单或页面/CSS 引用的历史哈希产物，防止部署包持续堆积。
+- **门禁补强**：`scripts/check-tools-sync.js` 校验工具清单双向一致、图标契约、四处敏感页豁免名单（`tool-state` / `a11y` / `compare` / `history`）、工具说明区块，以及全部路由的 `/en/` 英文镜像与英文 FAQ/JSON-LD；`scripts/clean-orphan-assets.js` 在构建末尾清理未被 manifest、离线清单或页面/CSS 引用的历史哈希产物，防止部署包持续堆积。
+
+## 英文版与 SEO 单一事实源
+
+| 事实源 | 用途 |
+|---|---|
+| `data/i18n-en.json` | 站点与 UI 文案、导航、分类、6 个非工具页英文标题/描述、55 个工具英文映射、作者描述 |
+| `data/i18n/en-phrases/01.json`～`21.json` | 约 2500 条表单/结果/提示/FAQ 可见文案；由 `build-en-phrases.js` 派生 `assets/js/en-phrases.min.<hash>.js`，向英文页提供 `window.__EN_PHRASES__`（长短语子串）、`__EN_EXACT__`（整节点精确）、`__EN_RESERVED__`（工具名保护） |
+| `data/i18n/en-faq/01.json`～`03.json` | 57 路由 / 230 条 FAQPage 英文问答，与 `data/pages.json` 逐条对齐；`build-en.js` 的 `applyEnJsonLd()` 整体替换 JSON-LD 节点，杜绝中英混杂 |
+| `assets/js/site-i18n.en.js` | 仅 `/en/` 加载，用 `MutationObserver` 翻译运行期动态 DOM（含 `childList` 新增文本节点与 `characterData`），不改写用户输入值 |
+
+英文版可见正文、表单、结果与 JSON-LD 均为全英文，仅保留「中文版」切换、ICP 备案号与第三方合作广告原文；`tool/polyphone` 的汉字读音示例为必要中文。中英文 URL 同源写入 `sitemap.xml`（129 条 = 65 中文 + 64 英文）。
 
 ## 热门功能矩阵（全部本地优先、零后端）
 
@@ -126,11 +147,12 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 |---|---|---|
 | 文本 / 开发者工具 | 「文本工具」分类 6 页 | JSON 格式化校验、正则测试高亮、Base64/URL UTF-8 编解码、Unix 时间戳、UUID v4、Markdown 预览（HTML 转义防注入） |
 | 本地图片工作台 | `/tool/image-studio.html` | Canvas 压缩、1:1/16:9/4:3/3:4 裁剪、缩放与 PNG/JPEG/WebP 转换，原图不上传 |
-| 本地 PDF 合并与拆分 | `/tool/pdf-tools.html` | 构建期落盘的 `assets/js/vendor/pdf-lib.min.js`（devDependency `pdf-lib`），合并排序与页码范围拆分，文件不上传 |
+| 本地 PDF 合并与拆分 | `/tool/pdf-tools.html` | 构建期落盘的 `assets/js/vendor/pdf-lib.min.js`（devDependency `pdf-lib`）由 `window.__PDF_LIB_URL__` 点击时按需注入（首屏不加载 516 KB 引擎，离线清单同步覆盖），合并排序与页码范围拆分，文件不上传 |
 | 首页收藏 / 最近使用 | 首页 `#homePersonal` | 读取 `qn_favs` 与 `xt_recent` 持久化键，无记录时自动隐藏 |
 | 自定义工作流 | `/combo/workflow.html` | 自选工具编排多个流程，本地 `xt_workflows` 存储，支持一键按序打开、复制清单、JSON 导入导出 |
+| 本地计算历史 | 头部「历史」面板 | `assets/js/history.js` 自动记录非敏感工具页结果/输入摘要，最多 60 条；支持筛选、按工具跳转、单条删除、清空与 JSON 导入导出，仅存 `xt_history` |
 | 方案对比 | 工具页结果区「存为对比方案」 | `assets/js/compare.js` 保存最近 3 组输入与结果摘要，敏感页豁免 |
 | 无障碍与个人默认参数 | 头部「A」面板 | 字号四档、高对比度、减少动效、记住默认参数；仅存 `xt_a11y`，敏感页永不记住输入 |
-| 英文版站点层 | `/en/`（68 页镜像） | `scripts/build-en.js` 从中文产物派生，英文化 SEO/hreflang/导航/分类/目录/搜索/能力标签，工具表单保留中文并配英文横幅说明；可索引路由的中英文 URL 同源写入 `sitemap.xml` |
+| 英文版站点层 | `/en/`（68 页镜像） | `scripts/build-en.js` 从中文产物派生，英文表单/结果/动态 DOM 由短语词典 + 运行期 i18n 完整英文化，JSON-LD 230 条 FAQ 全英；英文动态卡片由 `site-registry.en.js` 覆盖，可索引路由的中英文 URL 同源写入 `sitemap.xml` |
 
-`scripts/build-en.js` 在 `apply-site-shell` 之后、`build-offline-manifest` 之前运行；英文动态卡片由 `assets/js/site-registry.en.js`（与中文注册表同单源）覆盖。
+`scripts/build-en.js` 在 `apply-site-shell` 之后、`build-offline-manifest` 之前运行；`assets/js/pages/lotto.js` 已从 `lotto.html` 拆出走 minify/fingerprint，减小首屏体积。
