@@ -61,6 +61,26 @@ function run() {
       if (it.icon && !ICONS[it.icon]) errors.push('侧栏图标未在 icons.js 定义（会渲染为空白）: ' + it.icon + ' (' + it.label + ')');
     });
   });
+  // 敏感页豁免名单三处一致：tool-state（不编码 URL）/ a11y（不记默认参数）/ compare（不记对比摘要）
+  const SENSITIVE_FILES = [
+    'assets/js/tool-state.js', 'assets/js/a11y.js', 'assets/js/compare.js'
+  ];
+  const sensitiveSets = SENSITIVE_FILES.map((rel) => {
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const block = /SENSITIVE\s*=\s*\{([\s\S]*?)\};/.exec(text);
+    if (!block) { errors.push('敏感页名单缺失：' + rel); return new Set(); }
+    return new Set((block[1].match(/'([a-z0-9-]+)'/g) || []).map((s) => s.slice(1, -1)));
+  });
+  sensitiveSets.slice(1).forEach((set, i) => {
+    const base = sensitiveSets[0];
+    const miss = [...base].filter((x) => !set.has(x));
+    const extra = [...set].filter((x) => !base.has(x));
+    if (miss.length || extra.length) {
+      errors.push('敏感页名单漂移：' + SENSITIVE_FILES[0] + ' 与 ' + SENSITIVE_FILES[i + 1] +
+        ' 不一致（缺 ' + miss.join(',') + ' / 多 ' + extra.join(',') + '）');
+    }
+  });
+
   const walkHtml = (dir) => {
     for (const name of fs.readdirSync(dir)) {
       if (name === '.git' || name === 'node_modules') continue;
@@ -76,11 +96,25 @@ function run() {
   };
   walkHtml(ROOT);
 
+  // 英文镜像完整性：每个路由的 /en/ 页面须存在且声明 lang="en" 与双向 hreflang
+  let enCount = 0;
+  routes.forEach((r) => {
+    const out = String(r.output || (r.path === 'index' ? 'index.html' : r.path + '.html'));
+    const enFile = path.join(ROOT, 'en', out);
+    if (!fs.existsSync(enFile)) { errors.push('英文版镜像缺失：en/' + out); return; }
+    const html = fs.readFileSync(enFile, 'utf8');
+    if (!/<html lang="en"(?:\s|>)/.test(html)) errors.push('英文版 html lang 错误：en/' + out);
+    if (!html.includes('hreflang="zh-CN"') || !html.includes('hreflang="en"')) {
+      errors.push('英文版缺少双向 hreflang：en/' + out);
+    }
+    enCount++;
+  });
+
   if (errors.length) {
     console.error('[check-tools-sync] 失败（' + errors.length + ' 处不一致）：\n  ' + errors.join('\n  '));
     process.exit(1);
   }
-  console.log('[check-tools-sync] 通过：' + toolUrls.size + ' 个独立工具 + 1 个汇总页全部在侧栏可见，侧栏无死链');
+  console.log('[check-tools-sync] 通过：' + toolUrls.size + ' 个独立工具 + 1 个汇总页全部在侧栏可见，侧栏无死链；英文镜像 ' + enCount + ' 页完整');
 }
 
 module.exports = { run };

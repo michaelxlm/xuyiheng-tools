@@ -28,6 +28,8 @@ const DYN_START = '<!-- DYNAMIC-SITEMAP:START -->';
 const DYN_END = '<!-- DYNAMIC-SITEMAP:END -->';
 const ENT_START = '<!-- ENTITY-PAGES-SITEMAP:START -->';
 const ENT_END = '<!-- ENTITY-PAGES-SITEMAP:END -->';
+const SHELL_START = '<!-- SITE-SHELL:SITEMAP:START -->';
+const SHELL_END = '<!-- SITE-SHELL:SITEMAP:END -->';
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -116,9 +118,12 @@ function run(argv) {
     mode === 'explicit' ? !!r.sitemap : r.indexable !== false
   );
 
+  const urlEntry = (loc, lastmod, freq, pri) =>
+    '  <url>\n    <loc>' + esc(loc) + '</loc>\n    <lastmod>' + lastmod +
+    '</lastmod>\n    <changefreq>' + freq + '</changefreq>\n    <priority>' + pri + '</priority>\n  </url>';
+
   const urls = routes.map((r) => {
     const urlPath = urlPathOf(r);
-    const loc = esc(origin + urlPath);
     // /sites.html 由 apply-site-shell.js 注入并带自身 mtime；主索引不得重复生成
     const relPath = urlPath === '/' ? 'index.html' : String(urlPath).replace(/^\/+/, '');
     const lastmod = lastmodFor(ROOT, relPath, r.updated || r.lastmod || r.date, today);
@@ -131,10 +136,9 @@ function run(argv) {
     } else {
       pri = r.path === 'index' ? '1.0' : r.type === 'tool' ? '0.8' : '0.6';
     }
-    return (
-      '  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>' + lastmod +
-      '</lastmod>\n    <changefreq>' + freq + '</changefreq>\n    <priority>' + pri + '</priority>\n  </url>'
-    );
+    // 英文镜像与中文页同源同批产出，共用 lastmod/locale -neutral 优先级，由 hreflang 配对
+    const enPath = urlPath === '/' ? '/en/' : '/en' + urlPath;
+    return [urlEntry(origin + urlPath, lastmod, freq, pri), urlEntry(origin + enPath, lastmod, freq, pri)].join('\n');
   }).join('\n');
 
   let xml =
@@ -147,7 +151,7 @@ function run(argv) {
   try {
     const old = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
     const blocks = [];
-    [[DYN_START, DYN_END], [ENT_START, ENT_END]].forEach((pair) => {
+    [[DYN_START, DYN_END], [ENT_START, ENT_END], [SHELL_START, SHELL_END]].forEach((pair) => {
       const i = old.indexOf(pair[0]), j = old.indexOf(pair[1]);
       if (i !== -1 && j !== -1 && j > i) {
         blocks.push({ at: i, text: old.slice(i, j + pair[1].length) });

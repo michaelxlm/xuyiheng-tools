@@ -118,7 +118,7 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 - **分类单源**：`data/site.json.sidebar_categories` 是全站导航、首页应用方案、工具箱、搜索页与 `window.__TOOLS__` 的唯一展示清单；`data/tool-registry.json` 是工具能力（`computationMode` / `offlineEligible` / `policyDependencies`）的唯一事实源。
 - **目录枢纽**：`/tools.html` 覆盖全部 6 个分类与 55 个工具条目（54 独立工具 + 1 汇总页），支持分类 chips、关键词即时筛选（含「本地计算 / 联网查询 / 可离线」能力词）与 `?cat=` / `?q=` 联动；`/search.html` 同构支持分类筛选与能力标签。
 - **能力透明**：每个工具页在标题下由构建期注入能力条（本地计算 / 联网查询 / 本地+联网、可离线、娱乐、含政策快照），工具箱与搜索卡片同步展示；不再笼统宣称「全部纯本地运行」。
-- **门禁补强**：`scripts/check-tools-sync.js` 除工具清单双向一致外，还校验侧栏与页面的 `#i-` 图标均在 `scripts/icons.js` 定义，杜绝空白图标。
+- **门禁补强**：`scripts/check-tools-sync.js` 除工具清单双向一致外，还校验侧栏与页面的 `#i-` 图标均在 `scripts/icons.js` 定义、以及 `tool-state` / `a11y` / `compare` 三处敏感页豁免名单一致；并核对全部路由的 `/en/` 英文镜像存在且具备 `lang="en"` 与双向 `hreflang`。`scripts/clean-orphan-assets.js` 在构建末尾清理未被 manifest、离线清单或页面/CSS 引用的历史哈希产物，防止部署包持续堆积。
 
 ## 热门功能矩阵（全部本地优先、零后端）
 
@@ -131,6 +131,6 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 | 自定义工作流 | `/combo/workflow.html` | 自选工具编排多个流程，本地 `xt_workflows` 存储，支持一键按序打开、复制清单、JSON 导入导出 |
 | 方案对比 | 工具页结果区「存为对比方案」 | `assets/js/compare.js` 保存最近 3 组输入与结果摘要，敏感页豁免 |
 | 无障碍与个人默认参数 | 头部「A」面板 | 字号四档、高对比度、减少动效、记住默认参数；仅存 `xt_a11y`，敏感页永不记住输入 |
-| 英文版站点层 | `/en/`（68 页镜像） | `scripts/build-en.js` 从中文产物派生，英文化 SEO/hreflang/导航/分类/目录/搜索/能力标签，工具表单保留中文并配英文横幅说明 |
+| 英文版站点层 | `/en/`（68 页镜像） | `scripts/build-en.js` 从中文产物派生，英文化 SEO/hreflang/导航/分类/目录/搜索/能力标签，工具表单保留中文并配英文横幅说明；可索引路由的中英文 URL 同源写入 `sitemap.xml` |
 
 `scripts/build-en.js` 在 `apply-site-shell` 之后、`build-offline-manifest` 之前运行；英文动态卡片由 `assets/js/site-registry.en.js`（与中文注册表同单源）覆盖。

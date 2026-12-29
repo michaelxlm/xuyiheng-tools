@@ -139,7 +139,7 @@ function run() {
 
     // 英文页以中文产物为基础派生
     let h = zhHtml
-      .replace('<html lang="zh-CN">', '<html lang="en">')
+      .replace('<html lang="zh-CN"', '<html lang="en"')
       .replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(englishTitle(route, i18n)) + '</title>')
       .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(englishDesc(route, i18n)) + '">')
       .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(englishTitle(route, i18n)) + '">')

@@ -149,6 +149,7 @@ async function main() {
   require('./check-tools-sync').run();
   const wcagProblems = require('./check-wcag')();
   if (wcagProblems.length) throw new Error('WCAG 门禁失败：' + wcagProblems.join('；'));
+  require('./clean-orphan-assets').run(false);
 
   console.log('== 完成，用时 ' + ((Date.now() - t0) / 1000).toFixed(2) + 's ==');
 }
