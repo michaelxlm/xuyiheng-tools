@@ -112,3 +112,10 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 ## 视觉与布局
 
 对标一线工具站的极简克制风：毛玻璃吸顶头部 + 顶栏搜索、首页 Hero 搜索 + 热门 Bento 卡墙 + 分类色相系统（`data-cat` 驱动图标/圆点着色）、靛紫主色 `#4f46e5` + 青绿点缀 `#0d9488`、完整深色模式与 `reduced-motion` 适配。品牌/布局令牌 override 全放 `assets/css/theme.css`，`tokens.css` 保持六站共享不动；改版严格保留既有页面依赖的类名契约，故工具页零改动即刷新观感。
+
+## 功能体系与能力透明
+
+- **分类单源**：`data/site.json.sidebar_categories` 是全站导航、首页应用方案、工具箱、搜索页与 `window.__TOOLS__` 的唯一展示清单；`data/tool-registry.json` 是工具能力（`computationMode` / `offlineEligible` / `policyDependencies`）的唯一事实源。
+- **目录枢纽**：`/tools.html` 覆盖全部 5 个分类与 46 个工具条目，支持分类 chips、关键词即时筛选（含「本地计算 / 联网查询 / 可离线」能力词）与 `?cat=` / `?q=` 联动；`/search.html` 同构支持分类筛选与能力标签。
+- **能力透明**：每个工具页在标题下由构建期注入能力条（本地计算 / 联网查询 / 本地+联网、可离线、娱乐、含政策快照），工具箱与搜索卡片同步展示；不再笼统宣称「全部纯本地运行」。
+- **门禁补强**：`scripts/check-tools-sync.js` 除工具清单双向一致外，还校验侧栏与页面的 `#i-` 图标均在 `scripts/icons.js` 定义，杜绝空白图标。

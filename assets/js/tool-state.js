@@ -51,6 +51,7 @@
       if (!el.id) return false;
       if (SKIP_TYPE[(el.type || '').toLowerCase()]) return false;
       if (el.disabled || el.readOnly) return false;
+      if (el.getAttribute('data-no-state')) return false;
       if (el.closest && el.closest('.xt-share')) return false;
       return true;
     });

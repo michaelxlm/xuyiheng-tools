@@ -25,6 +25,20 @@ const { counts: toolCounts } = require('./tool-count');
 const ROOT = path.resolve(__dirname, '..');
 const TPL_DIR = path.join(ROOT, 'templates', 'pages');
 
+/** 工具能力单一事实源：从 data/tool-registry.json 派生，供注册表、工具页与统计共用 */
+let _registryCache = null;
+function registryTools() {
+  if (!_registryCache) {
+    const file = path.join(ROOT, 'data', 'tool-registry.json');
+    _registryCache = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')).tools || []) : [];
+  }
+  return _registryCache;
+}
+const CAP_MODE_LABEL = { local: '本地计算', api: '联网查询', hybrid: '本地+联网' };
+function capClass(mode) {
+  return mode === 'api' ? 'api' : (mode === 'hybrid' ? 'hybrid' : 'local');
+}
+
 /** 品牌图标（apple-touch-icon / manifest 共用，字体无关的内联 SVG） */
 const BRAND_ICON_URI = 'data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%232563eb%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E';
 
@@ -348,7 +362,7 @@ function buildNoscriptToolList(site) {
       lines.push('        <li><a href="' + P.escapeHtml(it.url) + '">' + P.escapeHtml(it.label) + '</a></li>');
     });
   });
-  lines.push('      </ul>', '      <p>以上工具全部在浏览器本地运行，无需注册登录。启用 JavaScript 可使用搜索与分类定位。</p>', '    </div>', '  </noscript>');
+  lines.push('      </ul>', '      <p>本地计算工具的输入不上传服务器，实时查询类工具需联网获取公开数据；无需注册登录。启用 JavaScript 可使用搜索与分类定位。</p>', '    </div>', '  </noscript>');
   return lines.join('\n');
 }
 
@@ -405,14 +419,21 @@ function buildHomeWorkbench(site) {
     '        </section>',
   ].join('\n');
 
-  // 应用方案：场景组合单源派生（图标网格，打开即用）
+  // 应用方案：场景组合单源派生（图标网格，打开即用）；描述按句读收尾，避免硬切半句
+  const briefDesc = (s, max) => {
+    const t = String(s || '').trim();
+    if (t.length <= max) return t;
+    const cut = t.slice(0, max);
+    const stop = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('，'), cut.lastIndexOf('；'));
+    return (stop >= max * 0.55 ? cut.slice(0, stop + 1) : cut) + '…';
+  };
   const comboCat = (site.sidebar_categories || []).find((c) => c.label === '场景组合');
   const apps = comboCat ? (comboCat.items || []).map((item) => {
     const r = idx[item.url] || {};
     return '          <a class="wb-app" href="' + P.escapeHtml(item.url) + '">' +
       '<span class="wb-app-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-' + (item.icon || 'tool') + '"></use></svg></span>' +
       '<span class="wb-app-name">' + P.escapeHtml(item.label) + '</span>' +
-      '<span class="wb-app-desc">' + P.escapeHtml((r.description || '').slice(0, 34)) + '</span></a>';
+      '<span class="wb-app-desc">' + P.escapeHtml(briefDesc(r.description, 46)) + '</span></a>';
   }).join('\n') : '';
 
   // 侧栏：常用工具取真实点击数据（无数据时回退到热门硬编码），不编造更新公告
@@ -438,7 +459,7 @@ function buildHomeWorkbench(site) {
     '            <div class="wb-mini-card">',
     '              <h3>使用提示</h3>',
     '              <ul>',
-    '                <li><a href="/about.html">全部工具本地运行<small>输入不上传服务器，打开即用</small></a></li>',
+    '                <li><a href="/about.html">能力透明·按需选择<small>本地计算不上传输入，联网查询仅取所填条件</small></a></li>',
     '                <li><a href="/privacy.html">隐私说明<small>无注册登录，结果仅存本地</small></a></li>',
     '              </ul>',
     '            </div>',
@@ -465,7 +486,7 @@ function buildHomeContent(site) {
 
   const hero = [
     '        <section class="home-hero">',
-    '          <span class="hero-badge">✦ ' + total + ' 个免费在线工具 · 纯本地运行</span>',
+    '          <span class="hero-badge">✦ ' + total + ' 个免费在线工具 · 本地计算 + 联网查询</span>',
     '          <h1>' + P.escapeHtml(site.site_name) + '</h1>',
     '          <p class="hero-sub">' + P.escapeHtml(site.description) + '</p>',
     '          <form class="hero-search" action="/search.html" method="get" role="search">',
@@ -557,25 +578,39 @@ function buildHomeContent(site) {
 }
 
 /* ---------------------------- 工具注册表（供前端动态拼卡片） ----------------------------
-   输出 window.__TOOLS__（全量工具 {url,label,icon,cat,key,desc}）与 window.__ENT__（娱乐向 URL 列表），
-   供 layout.js 渲染「最近使用 / 相关工具」、并支持无后端即时拼卡。 */
+   输出 window.__TOOLS__（全量工具 {url,label,icon,cat,key,desc,mode,offline}）、
+   window.__TOOL_STATS__（能力分布）与 window.__ENT__（娱乐向 URL 列表），
+   供 layout.js 渲染「最近使用 / 相关工具」、工具箱 / 搜索页能力标签与无后端即时拼卡。
+   能力字段由 data/tool-registry.json 单源派生，不另建第二份清单。 */
 function prepareToolsRegistry(site) {
   const idx = routesIndex();
+  const caps = {};
+  registryTools().forEach((t) => { caps[t.url] = t; });
   const items = [];
   (site.sidebar_categories || []).forEach(function (cat) {
     const key = P.catKey(cat.label);
     (cat.items || []).forEach(function (it) {
       const r = idx[it.url] || {};
+      const cap = caps[it.url] || {};
       items.push({
         url: it.url, label: it.label, icon: it.icon,
-        cat: cat.label, key: key, desc: (r.description || '').slice(0, 60)
+        cat: cat.label, key: key, desc: (r.description || '').slice(0, 60),
+        mode: cap.computationMode || 'local', offline: !!cap.offlineEligible
       });
     });
   });
+  const stats = {
+    total: items.length,
+    local: items.filter((t) => t.mode === 'local').length,
+    api: items.filter((t) => t.mode === 'api').length,
+    hybrid: items.filter((t) => t.mode === 'hybrid').length,
+    offline: items.filter((t) => t.offline).length
+  };
   // WO-191：注入决策页 next 位的站内自营库存与硬配额（供 combo-popularity.js 择优、限量渲染）
   const invJson = JSON.stringify(affiliateInventory()).replace(/</g, '\\u003c');
   // WO-370：全站共用注册表外置为可缓存脚本，避免每个 HTML 重复携带大块数据。
-  const body = 'window.__TOOLS__=' + JSON.stringify(items) + ';window.__ENT__=' + JSON.stringify(ENTERTAINMENT)
+  const body = 'window.__TOOLS__=' + JSON.stringify(items) + ';window.__TOOL_STATS__=' + JSON.stringify(stats)
+    + ';window.__ENT__=' + JSON.stringify(ENTERTAINMENT)
     + ';window.__AFFILIATE_INVENTORY__=' + invJson
     + ';window.__NEXT_QUOTA__=' + JSON.stringify(nextQuota()) + ';';
   const file = path.join(ROOT, 'assets', 'js', 'site-registry.js');
@@ -751,7 +786,19 @@ function renderRoute(site, route, ctx) {
   ].filter(Boolean).join('\n');
 
   // body 内容
-  const content = versionTemplateAssets(loadContent(route, site), manifest);
+  let content = versionTemplateAssets(loadContent(route, site), manifest);
+  // 能力透明：由 tool-registry.json 单源派生，在工具页 page-heading 之后展示
+  if (tool) {
+    const tags = [
+      '<span class="cap-tag cap-tag--' + capClass(tool.computationMode) + '">' +
+        (CAP_MODE_LABEL[tool.computationMode] || '本地计算') + '</span>'
+    ];
+    if (tool.offlineEligible) tags.push('<span class="cap-tag cap-tag--offline">可离线</span>');
+    if (ENTERTAINMENT.indexOf(urlPath) >= 0) tags.push('<span class="cap-tag cap-tag--ent">娱乐</span>');
+    if ((tool.policyDependencies || []).length) tags.push('<span class="cap-tag cap-tag--policy">含政策快照</span>');
+    const capBar = '<div class="tool-cap" aria-label="工具能力说明">' + tags.join('') + '</div>';
+    content = content.replace(/(<section class="page-heading">[\s\S]*?<\/section>)/, '$1\n        ' + capBar);
+  }
   const header = P.renderHeader(site, route);
   const bottomNav = P.renderBottomNav(site, route);
   const footer = P.renderFooter(site);

@@ -6,7 +6,7 @@
   <title>实用工具箱 - 生活必备在线工具</title>
   <meta name="description" content="精选实用在线工具合集，涵盖计算、查询、生活等各类工具，一站满足日常需求。">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="c2ebbf9ea395b1b0">
+  <meta name="xuyiheng-source-digest" content="4b067321354bb25c">
   <meta name="keywords" content="实用工具,在线工具,工具箱,生活工具,一珩成长笔记">
   <link rel="canonical" href="https://xuyiheng.com/tools.html">
   <meta name="robots" content="index, follow">
@@ -32,9 +32,9 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%232563eb%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23bcd0ff%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%27112%27%20height%3D%27112%27%20rx%3D%2724%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
   <link rel="manifest" href="/site.webmanifest">
   <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
-<script src="/assets/js/site-registry.DEMB5u5rzi.js" defer></script>
+<script src="/assets/js/site-registry.VDCxUct8yZ.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
-    <link rel="stylesheet" href="/assets/css/theme.min.-qf8wurH10.css">
+    <link rel="stylesheet" href="/assets/css/theme.min.Gx_NLtaV7c.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"实用工具箱 - 生活必备在线工具","url":"https://xuyiheng.com/tools.html","description":"精选实用在线工具合集，涵盖计算、查询、生活等各类工具，一站满足日常需求。","inLanguage":"zh-CN","isPartOf":{"@id":"https://xuyiheng.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xuyiheng.com/"},{"@type":"ListItem","position":2,"name":"实用工具箱","item":"https://xuyiheng.com/tools.html"}]},{"@type":"Person","@id":"https://xuyiheng.com/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/about.html","jobTitle":"独立开发者","description":"Michaelxlm，独立开发者，主理明先生日常、cs调色盘、访客小站、小满券仓、小满美图、实测手记、年表拾遗、一珩成长笔记等多个站点，倡导隐私优先、开放标准与免费可达的 Web 体验。","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
@@ -219,30 +219,129 @@
     <div class="main-inner">
 <section class="page-heading">
           <h1>实用工具箱</h1>
-          <p>全站在线工具合集，按用途分类：计算、日历、场景组合与实用小工具，打开即用、无需下载。想快速找到某个工具，可用顶部的搜索。</p>
+          <p>全站在线工具总目录，按用途分类：计算器、日历工具、场景组合、其他工具与命理星盘，打开即用、无需下载。支持按分类筛选或关键词实时查找。</p>
         </section>
+
+        <div class="card dir-toolbar">
+          <div class="search-bar">
+            <svg class="ico search-ic" aria-hidden="true" focusable="false"><use href="/assets/img/icons.lvAP4TX-2T.svg#i-search"></use></svg>
+            <input class="form-input" id="dirSearch" type="search" placeholder="筛选工具：个税、房贷、万年历、BMI、八字…" autocomplete="off" aria-label="筛选工具" data-no-state="1">
+            <button class="btn btn-secondary" type="button" id="dirClear" hidden>清除</button>
+          </div>
+          <div class="chips" id="dirChips" role="group" aria-label="按分类筛选"></div>
+          <div class="dir-meta" id="dirMeta" aria-live="polite">共收录 <b>--</b> 个工具</div>
+        </div>
 
         <div id="toolsGroups"></div>
 
-        <div class="info-box mt-4"><span aria-hidden="true">🧰</span><div>共收录计算器、日历工具、场景组合、其他工具等 40 个功能页，全部免费、无登录、无广告干扰核心计算。工具会持续更新。</div></div>
+        <div class="card search-empty" id="dirEmpty" hidden>
+          <svg class="ico empty-ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.lvAP4TX-2T.svg#i-search"></use></svg>
+          <p>没有找到匹配的工具，换个关键词或切换分类试试。</p>
+        </div>
+
+        <div class="info-box mt-4" id="dirInfo"><span aria-hidden="true">🧰</span><div>全部工具免费、无登录；核心计算在浏览器本地完成，实时查询类工具需联网获取公开数据。</div></div>
 
         <script>
         (function () {
           function boot() {
             var TOOLS = window.__TOOLS__ || [];
-            var ORDER = [['calc', '计算器'], ['cal', '日历工具'], ['combo', '场景组合'], ['other', '其他工具']];
-            var byKey = {};
-            TOOLS.forEach(function (t) { (byKey[t.key] = byKey[t.key] || []).push(t); });
-            var html = ORDER.map(function (g) {
-              var items = byKey[g[0]] || [];
-              if (!items.length) return '';
-              var cards = items.map(function (t) {
-                var icon = '<span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-' + (t.icon || 'tool') + '"></use></svg></span>';
-                return '<a class="tool-card" href="' + t.url + '">' + icon + '<span class="tool-card-title">' + t.label + '</span>' + (t.desc ? '<span class="tool-card-desc">' + t.desc + '</span>' : '') + '</a>';
-              }).join('');
-              return '<section class="home-section" data-cat="' + g[0] + '"><h2 class="section-title"><span class="dot" aria-hidden="true"></span>' + g[1] + '<span class="count">' + items.length + '</span></h2><div class="tool-grid">' + cards + '</div></section>';
-            }).filter(Boolean).join('');
-            document.getElementById('toolsGroups').innerHTML = html;
+            var ENT = window.__ENT__ || [];
+            var STATS = window.__TOOL_STATS__ || {};
+            var CATS = [
+              ['calc', '计算器'], ['cal', '日历工具'], ['combo', '场景组合'],
+              ['other', '其他工具'], ['fortune', '命理星盘']
+            ];
+            var $ = function (id) { return document.getElementById(id); };
+            var params = new URLSearchParams(location.search);
+            var activeCat = params.get('cat') || 'all';
+            var query = (params.get('q') || '').trim();
+            if (!CATS.some(function (c) { return c[0] === activeCat; })) activeCat = 'all';
+
+            function esc(s) {
+              return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+              });
+            }
+            function hl(text, q) {
+              if (!q) return esc(text);
+              var i = String(text).toLowerCase().indexOf(q.toLowerCase());
+              if (i < 0) return esc(text);
+              return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+            }
+            function tags(t) {
+              var out = [];
+              if (t.mode === 'api') out.push('<span class="cap-tag cap-tag--api">联网查询</span>');
+              else if (t.mode === 'hybrid') out.push('<span class="cap-tag cap-tag--hybrid">本地+联网</span>');
+              else out.push('<span class="cap-tag cap-tag--local">本地计算</span>');
+              if (t.offline) out.push('<span class="cap-tag cap-tag--offline">可离线</span>');
+              if (ENT.indexOf(t.url) >= 0) out.push('<span class="cap-tag cap-tag--ent">娱乐</span>');
+              return '<span class="tool-card-tags">' + out.join('') + '</span>';
+            }
+            function cardHtml(t, q) {
+              var icon = '<span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.lvAP4TX-2T.svg#i-' + (t.icon || 'tool') + '"></use></svg></span>';
+              return '<a class="tool-card" data-cat="' + esc(t.key) + '" href="' + esc(t.url) + '">' + icon +
+                '<span class="tool-card-title">' + hl(t.label, q) + '</span>' +
+                (t.desc ? '<span class="tool-card-desc">' + hl(t.desc, q) + '</span>' : '') +
+                tags(t) + '</a>';
+            }
+
+            $('dirChips').innerHTML = [{ key: 'all', label: '全部' }].concat(CATS.map(function (c) {
+              return { key: c[0], label: c[1] };
+            })).map(function (c) {
+              var n = c.key === 'all' ? TOOLS.length : TOOLS.filter(function (t) { return t.key === c.key; }).length;
+              return '<button type="button" class="chip" data-cat="' + c.key + '" aria-pressed="false">' + esc(c.label) + ' <span class="chip-count">' + n + '</span></button>';
+            }).join('');
+
+            function syncUrl() {
+              var u = new URL(location.href);
+              if (activeCat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', activeCat);
+              if (query) u.searchParams.set('q', query); else u.searchParams.delete('q');
+              try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+            }
+            function render() {
+              var q = query.trim().toLowerCase();
+              var matched = TOOLS.filter(function (t) {
+                if (activeCat !== 'all' && t.key !== activeCat) return false;
+                if (!q) return true;
+                var ability = t.mode === 'api' ? '联网查询' : (t.mode === 'hybrid' ? '本地+联网' : '本地计算') + (t.offline ? ' 可离线' : '');
+                return (t.label + ' ' + (t.desc || '') + ' ' + t.cat + ' ' + ability).toLowerCase().indexOf(q) >= 0;
+              });
+              $('dirMeta').innerHTML = '显示 <b>' + matched.length + '</b> / ' + TOOLS.length + ' 个工具' +
+                (activeCat === 'all' && !q ? '（按分类浏览）' : '');
+              $('dirEmpty').hidden = matched.length > 0;
+              $('dirClear').hidden = !query;
+              Array.prototype.slice.call($('dirChips').querySelectorAll('.chip')).forEach(function (b) {
+                var on = b.getAttribute('data-cat') === activeCat;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+              });
+              $('toolsGroups').innerHTML = CATS.map(function (c) {
+                var items = matched.filter(function (t) { return t.key === c[0]; });
+                if (!items.length) return '';
+                return '<section class="home-section" data-cat="' + c[0] + '">' +
+                  '<h2 class="section-title"><span class="dot" aria-hidden="true"></span>' + c[1] +
+                  '<span class="count">' + items.length + '</span></h2>' +
+                  '<div class="tool-grid">' + items.map(function (t) { return cardHtml(t, query.trim()); }).join('') + '</div></section>';
+              }).filter(Boolean).join('');
+              syncUrl();
+            }
+
+            $('dirSearch').value = query;
+            $('dirSearch').addEventListener('input', function () { query = this.value; render(); });
+            $('dirClear').addEventListener('click', function () { query = ''; $('dirSearch').value = ''; render(); $('dirSearch').focus(); });
+            $('dirChips').addEventListener('click', function (e) {
+              var b = e.target.closest('.chip[data-cat]');
+              if (!b) return;
+              activeCat = b.getAttribute('data-cat');
+              render();
+            });
+
+            var local = STATS.local || 0, api = STATS.api || 0, hybrid = STATS.hybrid || 0, offline = STATS.offline || 0;
+            $('dirInfo').innerHTML = '<span aria-hidden="true">🧰</span><div>共收录 <b>' + TOOLS.length + '</b> 个工具条目：' +
+              local + ' 个本地计算、' + api + ' 个联网查询、' + hybrid + ' 个本地+联网，其中 ' + offline +
+              ' 个支持离线使用。全部免费、无登录，核心计算无广告干扰。</div>';
+
+            render();
             if (window.U) U.track('tool_open', { tool: 'tools' });
           }
           if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
@@ -254,10 +353,10 @@
   </main>
 </div>
 <nav class="bottom-nav" aria-label="底部导航">
-    <a href="/"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-home"></use></svg></span>首页</a>
-    <a href="/discover.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-compass"></use></svg></span>发现</a>
-    <a href="/tools.html" class="active"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-grid"></use></svg></span>工具</a>
-    <a href="/search.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.yZuu_BwHgL.svg#i-search"></use></svg></span>搜索</a>
+    <a href="/"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.lvAP4TX-2T.svg#i-home"></use></svg></span>首页</a>
+    <a href="/discover.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.lvAP4TX-2T.svg#i-compass"></use></svg></span>发现</a>
+    <a href="/tools.html" class="active"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.lvAP4TX-2T.svg#i-grid"></use></svg></span>工具</a>
+    <a href="/search.html"><span class="bottom-nav-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="/assets/img/icons.lvAP4TX-2T.svg#i-search"></use></svg></span>搜索</a>
 </nav>
 <!-- SITE-SHELL:FOOTER:START -->
 <footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="2.2.1">
@@ -292,7 +391,7 @@
     <script src="/assets/js/tool-core.min.rVGoIvbW5F.js" defer></script>
     <script src="/assets/js/http-api.min.o4BEWsjTre.js" defer></script>
     <script src="/assets/js/layout.min.oqBwG03Qtz.js" defer></script>
-    <script src="/assets/js/tool-state.min.loi_4u_BaZ.js" defer></script>
+    <script src="/assets/js/tool-state.min.fSkbMz4vG0.js" defer></script>
     <script src="/assets/js/combo-popularity.vg8ASoVfCI.js" defer></script>
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>

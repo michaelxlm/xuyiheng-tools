@@ -54,6 +54,28 @@ function run() {
   pageUrls.forEach((u) => { if (!nav.has(u)) errors.push('工具或汇总页未在任何侧栏分类列出（pages.json 已收录但 UI 不可见）: ' + u); });
   nav.forEach((u) => { if (!allUrls.has(u)) errors.push('侧栏链接指向不存在的路由（死链）: ' + u); });
 
+  // 图标契约：侧栏声明与页面 <use href="#i-..."> 必须都在 icons.js 雪碧图内，杜绝空白方块图标
+  const ICONS = require('./icons').ICONS;
+  (site.sidebar_categories || []).forEach((cat) => {
+    (cat.items || []).forEach((it) => {
+      if (it.icon && !ICONS[it.icon]) errors.push('侧栏图标未在 icons.js 定义（会渲染为空白）: ' + it.icon + ' (' + it.label + ')');
+    });
+  });
+  const walkHtml = (dir) => {
+    for (const name of fs.readdirSync(dir)) {
+      if (name === '.git' || name === 'node_modules') continue;
+      const abs = path.join(dir, name);
+      if (fs.statSync(abs).isDirectory()) walkHtml(abs);
+      else if (name.endsWith('.html')) {
+        const text = fs.readFileSync(abs, 'utf8');
+        for (const m of text.matchAll(/#i-([a-z0-9-]+)/g)) {
+          if (!ICONS[m[1]]) errors.push('页面图标未在 icons.js 定义: ' + m[1] + ' (' + path.relative(ROOT, abs) + ')');
+        }
+      }
+    }
+  };
+  walkHtml(ROOT);
+
   if (errors.length) {
     console.error('[check-tools-sync] 失败（' + errors.length + ' 处不一致）：\n  ' + errors.join('\n  '));
     process.exit(1);

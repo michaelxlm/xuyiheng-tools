@@ -6,10 +6,11 @@
         <div class="card">
           <div class="search-bar">
             <svg class="ico search-ic" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
-            <input class="form-input" id="searchInput" type="search" placeholder="搜索：个税、房贷、万年历、BMI、汇率…" autocomplete="off" aria-label="搜索工具">
+            <input class="form-input" id="searchInput" type="search" placeholder="搜索：个税、房贷、万年历、BMI、汇率…" autocomplete="off" aria-label="搜索工具" data-no-state="1">
             <button class="btn btn-secondary" type="button" id="searchClear" hidden>清除</button>
           </div>
           <div class="hot-words" id="hotWords"></div>
+          <div class="chips" id="searchCats" role="group" aria-label="按分类筛选"></div>
         </div>
 
         <div class="search-meta" id="searchMeta">共收录 <b id="searchCount">--</b> 个工具</div>
@@ -25,29 +26,66 @@
         (function () {
           function boot() {
             var TOOLS = window.__TOOLS__ || [];
+            var ENT = window.__ENT__ || [];
+            var CATS = [['calc', '计算器'], ['cal', '日历工具'], ['combo', '场景组合'], ['other', '其他工具'], ['fortune', '命理星盘']];
             var $ = function (id) { return document.getElementById(id); };
             $('searchCount').textContent = TOOLS.length;
-            var HOT = ['个税', '房贷', '万年历', 'BMI', '汇率', '配速', '倒计时'];
+            var HOT = ['个税', '房贷', '万年历', 'BMI', '汇率', '配速', '倒计时', '八字'];
             $('hotWords').innerHTML = HOT.map(function (w) { return '<button type="button" class="chip" data-w="' + w + '">' + w + '</button>'; }).join('');
+            $('searchCats').innerHTML = [{ key: 'all', label: '全部' }].concat(CATS.map(function (c) {
+              return { key: c[0], label: c[1] };
+            })).map(function (c) {
+              return '<button type="button" class="chip" data-cat="' + c.key + '" aria-pressed="false">' + c.label + '</button>';
+            }).join('');
 
             function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
             function hl(text, q) { if (!q) return esc(text); var i = text.toLowerCase().indexOf(q.toLowerCase()); if (i < 0) return esc(text); return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length)); }
+            function tags(t) {
+              var out = [];
+              if (t.mode === 'api') out.push('<span class="cap-tag cap-tag--api">联网查询</span>');
+              else if (t.mode === 'hybrid') out.push('<span class="cap-tag cap-tag--hybrid">本地+联网</span>');
+              else out.push('<span class="cap-tag cap-tag--local">本地计算</span>');
+              if (t.offline) out.push('<span class="cap-tag cap-tag--offline">可离线</span>');
+              if (ENT.indexOf(t.url) >= 0) out.push('<span class="cap-tag cap-tag--ent">娱乐</span>');
+              return '<span class="tool-card-tags">' + out.join('') + '</span>';
+            }
+            var params = new URLSearchParams(location.search);
+            var activeCat = params.get('cat') || 'all';
+            if (!CATS.some(function (c) { return c[0] === activeCat; })) activeCat = 'all';
             function render(q) {
               q = (q || '').trim();
-              var list = q ? TOOLS.filter(function (x) { return (x.label + (x.desc || '') + x.cat).toLowerCase().indexOf(q.toLowerCase()) >= 0; }) : TOOLS;
+              var ql = q.toLowerCase();
+              var list = TOOLS.filter(function (x) {
+                if (activeCat !== 'all' && x.key !== activeCat) return false;
+                if (!ql) return true;
+                var ability = x.mode === 'api' ? '联网查询' : (x.mode === 'hybrid' ? '本地+联网' : '本地计算') + (x.offline ? ' 可离线' : '');
+                return (x.label + ' ' + (x.desc || '') + ' ' + x.cat + ' ' + ability).toLowerCase().indexOf(ql) >= 0;
+              });
               $('searchEmpty').hidden = list.length > 0;
+              $('searchMeta').innerHTML = '显示 <b>' + list.length + '</b> / ' + TOOLS.length + ' 个工具';
+              Array.prototype.slice.call($('searchCats').querySelectorAll('.chip')).forEach(function (b) {
+                var on = b.getAttribute('data-cat') === activeCat;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+              });
               $('searchResults').innerHTML = list.map(function (x) {
                 var icon = '<span class="tool-card-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-' + (x.icon || 'tool') + '"></use></svg></span>';
-                return '<a class="tool-card" href="' + x.url + '">' + icon + '<span class="tool-card-title">' + hl(x.label, q) + '</span>' + (x.desc ? '<span class="tool-card-desc">' + hl(x.desc, q) + '</span>' : '') + '</a>';
+                return '<a class="tool-card" data-cat="' + esc(x.key) + '" href="' + x.url + '">' + icon + '<span class="tool-card-title">' + hl(x.label, q) + '</span>' + (x.desc ? '<span class="tool-card-desc">' + hl(x.desc, q) + '</span>' : '') + tags(x) + '</a>';
               }).join('');
               $('searchClear').hidden = !q;
             }
             $('searchInput').addEventListener('input', function () { render(this.value); });
             $('searchClear').addEventListener('click', function () { $('searchInput').value = ''; render(''); $('searchInput').focus(); });
+            $('searchCats').addEventListener('click', function (e) {
+              var b = e.target.closest('.chip[data-cat]');
+              if (!b) return;
+              activeCat = b.getAttribute('data-cat');
+              render($('searchInput').value);
+            });
             Array.prototype.slice.call(document.querySelectorAll('#hotWords .chip')).forEach(function (b) {
               b.addEventListener('click', function () { $('searchInput').value = b.getAttribute('data-w'); render(b.getAttribute('data-w')); });
             });
-            var q0 = new URLSearchParams(location.search).get('q') || '';
+            var q0 = params.get('q') || '';
             if (q0) { $('searchInput').value = q0; }
             render(q0);
             if (window.U) U.track('tool_open', { tool: 'search' });
