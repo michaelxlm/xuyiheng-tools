@@ -116,13 +116,20 @@ jobs:
 
       - name: E2E smoke (non-blocking)
         continue-on-error: true
+        timeout-minutes: 3
         shell: bash
         run: |
           TOP="$(dirname "$GITHUB_WORKSPACE")"
-          # packages 仓按设计忽略 package-lock.json；run-e2e.sh 需要 lock 才能 npm ci，
-          # 在 runner 上即时生成一次（不改共享单源仓），恢复 E2E 冒烟。
-          (cd "$TOP/packages/e2e" && npm install --package-lock-only --no-audit --no-fund --registry=https://registry.npmjs.org)
-          bash "$TOP/packages/static-build-kit/deploy/run-e2e.sh" https://xuyiheng.com
+          # packages 仓按设计忽略 package-lock.json；run-e2e.sh 的 npm ci 必然失败，
+          # 这里用免 lock 的 npm install + 有界超时恢复冒烟，且不阻断发布。
+          E2E_DIR="$TOP/packages/e2e"
+          [ -f "$E2E_DIR/package.json" ] || { echo "::warning::E2E skipped: packages/e2e 不存在"; exit 0; }
+          (cd "$E2E_DIR" && npm install --no-audit --no-fund --fetch-timeout=30000 --fetch-retries=0) \
+            || { echo "::warning::E2E skipped: npm install 失败"; exit 0; }
+          (cd "$E2E_DIR" && timeout 90 npx playwright install chromium) || true
+          (cd "$E2E_DIR" && E2E_BASE_URL=https://xuyiheng.com E2E_ROUTES=/ \
+            timeout 90 npx playwright test tests/smoke.spec.js tests/layout-width.spec.js) \
+            || echo "::warning::E2E 失败，仅告警不阻断发布"
 
       - name: SEO auto-fix (canonical / hreflang / JSON-LD / dead links / orphans)
         shell: bash
