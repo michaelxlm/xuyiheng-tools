@@ -1,7 +1,7 @@
 {
   "version": "2026.11",
   "generatedBy": "scripts/build-offline-manifest.js",
-  "cacheName": "xuyiheng-tools-63eb8d7aee",
+  "cacheName": "xuyiheng-tools-85cf9449f4",
   "pages": [
     "/",
     "/index.html",
@@ -202,7 +202,7 @@
     "/assets/js/pages/calculator-unit.min.g2QqEf5pV5.js",
     "/assets/js/pages/combo-workflow.min.V5TCjHhyU6.js",
     "/assets/js/pages/home.min.4wKFEsyg0M.js",
-    "/assets/js/pages/lotto.min.EkJ14eAkap.js",
+    "/assets/js/pages/lotto.min.32dizcinLC.js",
     "/assets/js/pages/random.min.F9X9Lyzlvl.js",
     "/assets/js/pages/tool-encoder.min.8N4DBr-y-m.js",
     "/assets/js/pages/tool-image-studio.min.DPPawwA9N5.js",

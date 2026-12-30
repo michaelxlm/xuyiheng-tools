@@ -997,7 +997,9 @@
       renderPrizeOdds($('lt-prize'));             // 奖级概率（组合数精确，与范围无关）
       renderLatest();                            // 顶部「最新一期」横幅
       selectTab($('tab-ana'));                   // 数据就绪后默认展示走势分析（最近一期+走势摘要）
-      // 静态快照若滞后，静默补拉下发接口的最新期并重绘（接口不可达则保持快照）
+      // 静态快照若滞后，静默补拉下发接口的最新期并重绘（接口不可达则保持快照）；
+      // 本地预览不跨源请求线上接口，避免无 CORS 授权时产生控制台报错
+      if (location.hostname !== 'xuyiheng.com' && location.hostname !== 'www.xuyiheng.com') return;
       refreshDrawsFromApi(STATE.draws).then(function (merged) {
         if (!merged) return;
         STATE.draws = merged;
