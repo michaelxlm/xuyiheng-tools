@@ -98,6 +98,8 @@ jobs:
           [ -x "$NODE" ] || NODE=node
           $NODE scripts/apply-site-shell.js
           $NODE scripts/apply-site-shell.js --check
+          # 展示层注入发生在 Build 之后，英文页配置仍须符合单源与无中文残留门禁
+          $NODE scripts/check-tools-sync.js
 
       - name: Unit tests
         shell: bash

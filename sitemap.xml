@@ -384,9 +384,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-<!-- SITE-SHELL:SITEMAP:START -->
-<url><loc>https://xuyiheng.com/sites.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<!-- SITE-SHELL:SITEMAP:END -->
+
+
+
 <!-- EN-SITEMAP:START -->
   <url>
     <loc>https://xuyiheng.com/en/</loc>
@@ -773,4 +773,7 @@
     <priority>0.8</priority>
   </url>
 <!-- EN-SITEMAP:END -->
+<!-- SITE-SHELL:SITEMAP:START -->
+<url><loc>https://xuyiheng.com/sites.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<!-- SITE-SHELL:SITEMAP:END -->
 </urlset>

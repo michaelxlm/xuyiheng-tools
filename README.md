@@ -27,7 +27,7 @@ tags: [xuyiheng-tools, 静态站]
 
 ```
 data/            站点与路由配置（site.json / pages.json）+ 开放数据集镜像（llms-api.json）
-                 英文单一事实源：i18n-en.json、i18n/en-phrases/*.json、i18n/en-faq/*.json
+                 英文单一事实源：i18n-en.json、i18n/en-phrases/*.json、i18n/en-faq/*.json、i18n/en-script-data.json
 templates/pages/ 各页正文模板（构建期注入外壳）
 assets/          css / js / img 源资源（构建期压缩 + fingerprint）
 scripts/         构建与门禁脚本（见下）
@@ -47,7 +47,7 @@ robots.txt / llms.txt / sitemap.xml / site.webmanifest / og-cover.png  根级公
 7. `build-offline-manifest.js` — 由 `offlineEligible` 派生离线清单与 `sw.js`（含 `window.__PDF_LIB_URL__` 懒加载引擎）
 8. `inject-scripts.js` → 门禁链 → `clean-orphan-assets.js` — 公共脚本注入守卫、全量门禁、末尾清理孤儿哈希产物
 
-> 构建顺序不可调换：`build-en` 必须在 `apply-site-shell` 之后、`build-offline-manifest` 之前；英文 hreflang 必须在绝对 URL 重写之后注入。`scripts/build-sitemap.js` 是 `packages/static-build-kit/src/build-sitemap.js` 的逐字节同步副本，英文 sitemap 只能由站内 `build-en.js` 派生，不得改共享单源（CI `WO-447` 会报 `DRIFT`）。
+> 构建顺序不可调换：`build-en` 必须在 `apply-site-shell` 之后、`build-offline-manifest` 之前；英文 hreflang 必须在绝对 URL 重写之后注入。`scripts/build-sitemap.js` 是 `packages/static-build-kit/src/build-sitemap.js` 的逐字节同步副本，英文 sitemap 只能由站内 `build-en.js` 派生，不得改共享单源（CI `WO-447` 会报 `DRIFT`）。CI 在 `Build` 之后还会再跑一次 `apply-site-shell.js`，该脚本对英文页使用 `configView()` / `EN_SITE_COPY` 英文化运行期配置与链接，并复跑 `check-tools-sync.js`，防止英文页回退为中文外壳。
 
 ## 常用命令
 
@@ -128,7 +128,7 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 - **分类单源**：`data/site.json.sidebar_categories` 是全站导航、首页应用方案、工具箱、搜索页与 `window.__TOOLS__` 的唯一展示清单；`data/tool-registry.json` 是工具能力（`computationMode` / `offlineEligible` / `policyDependencies`）的唯一事实源。
 - **目录枢纽**：`/tools.html` 覆盖全部 6 个分类与 55 个工具条目（54 独立工具 + 1 汇总页），支持分类 chips、关键词即时筛选（含「本地计算 / 联网查询 / 可离线」能力词）与 `?cat=` / `?q=` 联动；`/search.html` 同构支持分类筛选与能力标签。
 - **能力透明**：每个工具页在标题下由构建期注入能力条（本地计算 / 联网查询 / 本地+联网、可离线、娱乐、含政策快照），工具箱与搜索卡片同步展示；不再笼统宣称「全部纯本地运行」。
-- **门禁补强**：`scripts/check-tools-sync.js` 校验工具清单双向一致、图标契约、四处敏感页豁免名单（`tool-state` / `a11y` / `compare` / `history`）、工具说明区块，以及全部路由的 `/en/` 英文镜像与英文 FAQ/JSON-LD；`scripts/clean-orphan-assets.js` 在构建末尾清理未被 manifest、离线清单或页面/CSS 引用的历史哈希产物，防止部署包持续堆积。
+- **门禁补强**：`scripts/check-tools-sync.js` 校验工具清单双向一致、图标契约、四处敏感页豁免名单（`tool-state` / `a11y` / `compare` / `history`）、工具说明区块，以及全部路由的 `/en/` 英文镜像、英文 FAQ/JSON-LD 与非 JSON-LD `<script>` 内嵌数据无中文残留（仅放行汉字/成语/起名/星曜等被查询对象本体）；`scripts/clean-orphan-assets.js` 在构建末尾清理未被 manifest、离线清单或页面/CSS 引用的历史哈希产物，防止部署包持续堆积。
 
 ## 英文版与 SEO 单一事实源
 
@@ -137,9 +137,10 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 | `data/i18n-en.json` | 站点与 UI 文案、导航、分类、6 个非工具页英文标题/描述、55 个工具英文映射、作者描述 |
 | `data/i18n/en-phrases/01.json`～`21.json` | 约 2500 条表单/结果/提示/FAQ 可见文案；由 `build-en-phrases.js` 派生 `assets/js/en-phrases.min.<hash>.js`，向英文页提供 `window.__EN_PHRASES__`（长短语子串）、`__EN_EXACT__`（整节点精确）、`__EN_RESERVED__`（工具名保护） |
 | `data/i18n/en-faq/01.json`～`03.json` | 57 路由 / 230 条 FAQPage 英文问答，与 `data/pages.json` 逐条对齐；`build-en.js` 的 `applyEnJsonLd()` 整体替换 JSON-LD 节点，杜绝中英混杂 |
+| `data/i18n/en-script-data.json` | 英文页 `<script>` 内嵌数据与工具输出语料的替换映射；`build-en.js` 的 `applyScriptData()` 多轮至不动点替换，覆盖政策快照、黄历、农历干支、起名语料与提示文案 |
 | `assets/js/site-i18n.en.js` | 仅 `/en/` 加载，用 `MutationObserver` 翻译运行期动态 DOM（含 `childList` 新增文本节点与 `characterData`），不改写用户输入值 |
 
-英文版可见正文、表单、结果与 JSON-LD 均为全英文，仅保留「中文版」切换、ICP 备案号与第三方合作广告原文；`tool/polyphone` 的汉字读音示例为必要中文。中英文 URL 同源写入 `sitemap.xml`（129 条 = 65 中文 + 64 英文）。
+英文版可见正文、表单、脚本内嵌数据、结果与 JSON-LD 均为全英文，仅保留「中文版」切换、ICP 备案号与第三方合作广告原文；`tool/polyphone` / `tool/idiom` / `calculator/baby-name` / `fortune/ziwei` 中作为查询对象的汉字本体为必要中文。中英文 URL 同源写入 `sitemap.xml`（129 条 = 65 中文 + 64 英文）。
 
 ## 热门功能矩阵（全部本地优先、零后端）
 
@@ -153,6 +154,6 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 | 本地计算历史 | 头部「历史」面板 | `assets/js/history.js` 自动记录非敏感工具页结果/输入摘要，最多 60 条；支持筛选、按工具跳转、单条删除、清空与 JSON 导入导出，仅存 `xt_history` |
 | 方案对比 | 工具页结果区「存为对比方案」 | `assets/js/compare.js` 保存最近 3 组输入与结果摘要，敏感页豁免 |
 | 无障碍与个人默认参数 | 头部「A」面板 | 字号四档、高对比度、减少动效、记住默认参数；仅存 `xt_a11y`，敏感页永不记住输入 |
-| 英文版站点层 | `/en/`（68 页镜像） | `scripts/build-en.js` 从中文产物派生，英文表单/结果/动态 DOM 由短语词典 + 运行期 i18n 完整英文化，JSON-LD 230 条 FAQ 全英；英文动态卡片由 `site-registry.en.js` 覆盖，可索引路由的中英文 URL 同源写入 `sitemap.xml` |
+| 英文版站点层 | `/en/`（68 页镜像） | `scripts/build-en.js` 从中文产物派生，英文表单/结果/内嵌脚本数据/动态 DOM 由短语词典 + 脚本数据映射 + 运行期 i18n 完整英文化，JSON-LD 230 条 FAQ 全英；`apply-site-shell.js` 在英文页同步英文化 `#site-shell-config` 与页脚链接，英文动态卡片由 `site-registry.en.js` 覆盖，可索引路由的中英文 URL 同源写入 `sitemap.xml` |
 
 `scripts/build-en.js` 在 `apply-site-shell` 之后、`build-offline-manifest` 之前运行；`assets/js/pages/lotto.js` 已从 `lotto.html` 拆出走 minify/fingerprint，减小首屏体积。
