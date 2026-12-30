@@ -54,7 +54,7 @@ robots.txt / llms.txt / sitemap.xml / site.webmanifest / og-cover.png  根级公
 ```bash
 npm run dev            # 本地静态预览
 npm run build          # 全量构建（含门禁链与孤儿产物清理）
-npm test               # 75 个单元测试 + npm run check 全部门禁
+npm test               # 79 个单元测试 + npm run check 全部门禁
 npm run check:encoding # UTF-8 编码门禁（禁 GBK/双重乱码/BOM）
 ```
 
@@ -62,7 +62,7 @@ npm run check:encoding # UTF-8 编码门禁（禁 GBK/双重乱码/BOM）
 
 - **编码门禁** `check-encoding.js`：所有文本文件必须为无 BOM 的 UTF-8，杜绝 Windows 侧 GBK/双重乱码。
 - **死链门禁** `check-links.js`：产物 HTML 的站内绝对链接逐条校验目标文件存在。
-- **工具与英文门禁** `check-tools-sync.js`：`data/pages.json` ↔ `data/site.json.sidebar_categories` 双向一致；侧栏与页面 `#i-` 图标均在 `scripts/icons.js` 定义；`tool-state.js` / `a11y.js` / `compare.js` / `history.js` 四处 `SENSITIVE` 名单一致；工具页均含「关于本工具」说明区块；68 页英文镜像具备 `lang="en"` 与双向 `hreflang`；230 条英文 FAQ 与 `data/pages.json` 逐条一致且英文 JSON-LD 无中文残留（仅 `tool/polyphone` 汉字读音示例例外）。
+- **工具与英文门禁** `check-tools-sync.js`：`data/pages.json` ↔ `data/site.json.sidebar_categories` 双向一致；侧栏与页面 `#i-` 图标均在 `scripts/icons.js` 定义；`tool-state.js` / `a11y.js` / `compare.js` / `history.js` 四处 `SENSITIVE` 名单一致；工具页均含「关于本工具」说明区块；68 页英文镜像具备 `lang="en"` 与双向 `hreflang`；230 条英文 FAQ 与 `data/pages.json` 逐条一致且英文 JSON-LD 无中文残留（仅 `tool/polyphone` 汉字读音示例例外）；英文内嵌脚本数据由 `data/i18n/en-script-data.json` 单源派生，仅放行汉字/成语/起名/星曜等被查询对象本体，界面与工具输出全英文。
 - **其余门禁**：`check-tool-registry.js`（54 工具与模板/入口/模块一致）、`check-build-artifacts.js`（min/manifest/页面源一致）、`check-error-pages.js`、`check-robots.js`、`check-wcag.js`。
 - 换行符由 `.gitattributes` 统一为 LF。
 

@@ -6,7 +6,7 @@
   <title>BMR &amp; Body Fat - Yiheng Notes</title>
   <meta name="description" content="Metabolic rate and body composition. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="cc56c808fecdb426">
+  <meta name="xuyiheng-source-digest" content="320f72255cad46d3">
   <meta name="keywords" content="BMR &amp; Body Fat, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calculator/body-fat.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"BMR & Body Fat","url":"https://xuyiheng.com/en/calculator/body-fat.html","description":"Metabolic rate and body composition. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"BMR & Body Fat","item":"https://xuyiheng.com/en/calculator/body-fat.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which formulas are used?","acceptedAnswer":{"@type":"Answer","text":"BMR/TDEE uses the Mifflin-St Jeor formula, and body fat percentage uses the US Navy circumference method."}},{"@type":"Question","name":"How accurate is the estimate?","acceptedAnswer":{"@type":"Answer","text":"Formulas give population-level estimates; individual variation and measurement error affect results, so use them for trends only."}},{"@type":"Question","name":"Why does it differ from a medical checkup?","acceptedAnswer":{"@type":"Answer","text":"Skinfold, bioimpedance and DEXA use different conventions; the Navy method estimates from circumferences, so differences are normal."}},{"@type":"Question","name":"Can I use it as a diet or fat-loss prescription?","acceptedAnswer":{"@type":"Answer","text":"No. TDEE is only a calorie reference; consult a professional for diet or training plans."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"BMR & Body Fat","url":"https://xuyiheng.com/en/calculator/body-fat.html","description":"Metabolic rate and body composition. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"BMR & Body Fat","item":"https://xuyiheng.com/en/calculator/body-fat.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which formulas are used?","acceptedAnswer":{"@type":"Answer","text":"BMR/TDEE uses the Mifflin-St Jeor formula, and body fat percentage uses the US Navy circumference method."}},{"@type":"Question","name":"How accurate is the estimate?","acceptedAnswer":{"@type":"Answer","text":"Formulas give population-level estimates; individual variation and measurement error affect results, so use them for trends only."}},{"@type":"Question","name":"Why does it differ from a medical checkup?","acceptedAnswer":{"@type":"Answer","text":"Skinfold, bioimpedance and DEXA use different conventions; the Navy method estimates from circumferences, so differences are normal."}},{"@type":"Question","name":"Can I use it as a diet or fat-loss prescription?","acceptedAnswer":{"@type":"Answer","text":"No. TDEE is only a calorie reference; consult a professional for diet or training plans."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -337,26 +337,26 @@
             $('bfForm').addEventListener('submit', function (e) {
               e.preventDefault();
               var sex = $('bf-sex').value, age = U.numInput($('bf-age')), h = U.numInput($('bf-height')), w = U.numInput($('bf-weight')), act = Number($('bf-activity').value);
-              if (!(h > 0 && w > 0 && age > 0)) { alert('请填写年龄、身高与Weight'); return; }
+              if (!(h > 0 && w > 0 && age > 0)) { alert('Please enter age, height andWeight'); return; }
               var bmr = H.bmr(w, h, age, sex);
               var tdee = bmr * act;
               $('bf-bmr').textContent = Math.round(bmr) + ' kcal';
               $('bf-tdee').textContent = Math.round(tdee) + ' kcal';
               var bmi = H.bmi(w, h), hw = H.healthyWeight(h);
               var detail = row('BMI', U.round(bmi, 1) + ' · ' + H.bmiCategory(bmi)) +
-                row('健康Weight区间', U.round(hw.min, 1) + ' ~ ' + U.round(hw.max, 1) + ' kg') +
-                row('Ideal weight（Devine）', U.round(H.devine(sex, h), 1) + ' kg') +
-                row('活动系数', act + ' 倍');
+                row('HealthWeightRange', U.round(hw.min, 1) + ' ~ ' + U.round(hw.max, 1) + ' kg') +
+                row('Ideal weight(Devine)', U.round(H.devine(sex, h), 1) + ' kg') +
+                row('Activity factor', act + 'x');
               var neck = U.numInput($('bf-neck')), waist = U.numInput($('bf-waist')), hip = U.numInput($('bf-hip'));
-              if (Number.isFinite(waist)) detail += row('腰高比', U.round(H.waistToHeight(waist, h), 3));
+              if (Number.isFinite(waist)) detail += row('Waist-to-height ratio', U.round(H.waistToHeight(waist, h), 3));
               var bf = H.bodyFatNavy(sex, h, neck, waist, hip);
               if (Number.isFinite(bf) && bf > 0 && bf < 75) {
                 $('bf-bf').textContent = U.round(bf, 1) + '%';
                 var fatMass = w * bf / 100;
-                detail += row('体脂评级', H.bodyFatCategory(sex, bf)) +
-                  row('脂肪重量', U.round(fatMass, 1) + ' kg') + row('去脂Weight', U.round(w - fatMass, 1) + ' kg');
+                detail += row('Body fat rating', H.bodyFatCategory(sex, bf)) +
+                  row('Fat mass', U.round(fatMass, 1) + ' kg') + row('leanWeight', U.round(w - fatMass, 1) + ' kg');
               } else {
-                $('bf-bf').textContent = '需围度';
+                $('bf-bf').textContent = 'Circumference needed';
               }
               $('bf-detail').innerHTML = detail;
               $('bf-result').hidden = false;
@@ -367,43 +367,43 @@
             $('bf-query-ext').addEventListener('click', function () {
               var sex = $('bf-sex').value === 'female' ? '0' : '1';
               var age = U.numInput($('bf-age')), h = U.numInput($('bf-height')), w = U.numInput($('bf-weight'));
-              if (!(h > 0 && w > 0 && age > 0)) { alert('请先填写年龄、身高与Weight'); return; }
-              if (!API) { $('bfe-detail').innerHTML = row('Notes', '接口脚本未加载，暂不可用'); $('bf-ext-result').hidden = false; return; }
+              if (!(h > 0 && w > 0 && age > 0)) { alert('Please enter age, height andWeight'); return; }
+              if (!API) { $('bfe-detail').innerHTML = row('Notes', 'The API script is not loaded, temporarily unavailable'); $('bf-ext-result').hidden = false; return; }
               $('bfe-bfr').textContent = 'Looking up……';
               $('bf-ext-result').hidden = false;
               API.get(API.endpoints.tianapi, { type: 'bfrsum', age: age, height: h, weight: w, sex: sex }).then(function (res) {
                 var d = (res && res.data) || {};
-                if (String(res && res.code) !== '0' || !d.bfr) { $('bfe-bfr').textContent = 'Lookup failed'; $('bfe-detail').innerHTML = row('Notes', (res && res.msg) || '接口暂不可用'); return; }
+                if (String(res && res.code) !== '0' || !d.bfr) { $('bfe-bfr').textContent = 'Lookup failed'; $('bfe-detail').innerHTML = row('Notes', (res && res.msg) || 'The service is temporarily unavailable'); return; }
                 $('bfe-bfr').textContent = d.bfr;
                 $('bfe-ideal').textContent = d.idealweight != null ? d.idealweight + ' kg' : '--';
-                var detail = row('Normal体脂区间', d.normbfr || '—') + row('NormalWeight区间', d.normweight || '—') +
-                  row('健康Evaluate', d.healthy || '—') + row('建议', d.tip || '—');
+                var detail = row('NormalBody fat range', d.normbfr || '—') + row('NormalWeightRange', d.normweight || '—') +
+                  row('HealthEvaluate', d.healthy || '—') + row('Advice', d.tip || '—');
                 $('bfe-detail').innerHTML = detail;
                 U.track('calc_result', { tool: 'body-fat', mode: 'tianapi' });
               }).catch(function () {
                 $('bfe-bfr').textContent = 'Lookup failed';
-                $('bfe-detail').innerHTML = row('Notes', '网络不可用，Please try again later');
+                $('bfe-detail').innerHTML = row('Notes', 'Network unavailable, Please try again later');
               });
             });
 
             $('bf-query-bmi').addEventListener('click', function () {
               var h = U.numInput($('bf-height')), w = U.numInput($('bf-weight'));
-              if (!(h > 0 && w > 0)) { alert('请先填写身高与Weight'); return; }
-              if (!API) { $('bfb-detail').innerHTML = row('Notes', '接口脚本未加载，暂不可用'); $('bf-bmi-result').hidden = false; return; }
+              if (!(h > 0 && w > 0)) { alert('Please enter height andWeight'); return; }
+              if (!API) { $('bfb-detail').innerHTML = row('Notes', 'The API script is not loaded, temporarily unavailable'); $('bf-bmi-result').hidden = false; return; }
               $('bfb-bmi').textContent = 'Looking up……';
               $('bf-bmi-result').hidden = false;
               API.get(API.endpoints.tianapi, { type: 'bmi', height: h, weight: w }).then(function (res) {
                 var d = (res && res.data) || {};
-                if (String(res && res.code) !== '0' || d.bmi == null) { $('bfb-bmi').textContent = 'Lookup failed'; $('bfb-detail').innerHTML = row('Notes', (res && res.msg) || '接口暂不可用'); return; }
+                if (String(res && res.code) !== '0' || d.bmi == null) { $('bfb-bmi').textContent = 'Lookup failed'; $('bfb-detail').innerHTML = row('Notes', (res && res.msg) || 'The service is temporarily unavailable'); return; }
                 $('bfb-bmi').textContent = d.bmi;
                 $('bfb-ideal').textContent = d.idealweight != null ? d.idealweight + ' kg' : '--';
-                $('bfb-detail').innerHTML = row('Normal BMI 区间', d.normbmi || '—') +
-                  row('NormalWeight区间', d.normweight || '—') +
-                  row('健康Evaluate', d.healthy || '—') + row('建议', d.tip || '—');
+                $('bfb-detail').innerHTML = row('Normal BMI Range', d.normbmi || '—') +
+                  row('NormalWeightRange', d.normweight || '—') +
+                  row('HealthEvaluate', d.healthy || '—') + row('Advice', d.tip || '—');
                 U.track('calc_result', { tool: 'body-fat', mode: 'tianapi-bmi' });
               }).catch(function () {
                 $('bfb-bmi').textContent = 'Lookup failed';
-                $('bfb-detail').innerHTML = row('Notes', '网络不可用，Please try again later');
+                $('bfb-detail').innerHTML = row('Notes', 'Network unavailable, Please try again later');
               });
             });
           }
@@ -468,7 +468,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -495,14 +495,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

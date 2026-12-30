@@ -31,6 +31,29 @@ function loadPhrases() {
   }
   return merged;
 }
+/** 英文内嵌脚本数据单一事实源：data/i18n/en-script-data.json（按长度降序替换 <script> 内中文残余） */
+function loadScriptData() {
+  const f = path.join(ROOT, 'data', 'i18n', 'en-script-data.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+}
+/** 仅作用于非 JSON-LD 脚本块，避免污染已由 applyEnJsonLd 整体替换的结构化数据 */
+function applyScriptData(html, scriptData) {
+  const keys = Object.keys(scriptData || {}).sort((a, b) => b.length - a.length);
+  if (!keys.length) return html;
+  return html.replace(/(<script(?:\s[^>]*)?>)([\s\S]*?)(<\/script>)/gi, (m, open, body, close) => {
+    if (/application\/ld\+json/i.test(open)) return m;
+    let out = body;
+    // 多轮至不动点：前一轮替换可能拼出更早（更长）键的新匹配，单次遍历会有残留
+    for (let pass = 0; pass < 4; pass++) {
+      let changed = false;
+      for (const k of keys) {
+        if (out.includes(k)) { out = out.split(k).join(scriptData[k]); changed = true; }
+      }
+      if (!changed) break;
+    }
+    return open + out + close;
+  });
+}
 /** 英文 FAQ 单一事实源：data/i18n/en-faq/*.json 与 data/pages.json 的 route.faq 逐条对齐 */
 function loadEnFaq() {
   const dir = path.join(ROOT, 'data', 'i18n', 'en-faq');
@@ -276,6 +299,7 @@ function run() {
   const manifest = readJson('assets/manifest.json');
   const pairs = buildPairs(i18n);
   const phrases = loadPhrases();
+  const scriptData = loadScriptData();
   const enFaq = loadEnFaq();
   const enRegistry = manifest['/assets/js/site-registry.en.min.js'] || '/assets/js/site-registry.en.min.js';
   const enPhrasesCore = manifest['/assets/js/en-phrases.core.min.js'] || '/assets/js/en-phrases.core.min.js';
@@ -338,6 +362,7 @@ function run() {
     }
     // 短语词典 + 工具名精确映射（两阶段，避免短词切碎工具名）；head 内 JSON-LD/meta 用旧映射兜底
     h = applyPhrases(h, phrases, pairs);
+    h = applyScriptData(h, scriptData);
     h = h.replace(/(<head[\s\S]*?<\/head>)/i, (part) => applyPairs(part, pairs));
     // JSON-LD 用英文单一事实源整体替换（FAQPage / 应用描述 / 作者描述）
     h = applyEnJsonLd(h, route, enFaq, i18n);

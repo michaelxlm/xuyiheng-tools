@@ -6,7 +6,7 @@
   <title>Polyphone Lookup - Yiheng Notes</title>
   <meta name="description" content="Chinese characters with multiple pronunciations. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="38031e264566ba42">
+  <meta name="xuyiheng-source-digest" content="38927c5f2605ec69">
   <meta name="keywords" content="Polyphone Lookup, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/tool/polyphone.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Polyphone Lookup","url":"https://xuyiheng.com/en/tool/polyphone.html","description":"Chinese characters with multiple pronunciations. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Polyphone Lookup","item":"https://xuyiheng.com/en/tool/polyphone.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How many characters can I look up at once?","acceptedAnswer":{"@type":"Answer","text":"Enter one Chinese character at a time; polyphone readings depend on the specific word, so character-by-character lookup gives the clearest examples."}},{"@type":"Question","name":"What do the parentheses in the results mean?","acceptedAnswer":{"@type":"Answer","text":"Parentheses show the actual pronunciation of that character in the given word, e.g. '银行（háng）' means '行' is read háng in '银行'."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Polyphone Lookup","url":"https://xuyiheng.com/en/tool/polyphone.html","description":"Chinese characters with multiple pronunciations. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Polyphone Lookup","item":"https://xuyiheng.com/en/tool/polyphone.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How many characters can I look up at once?","acceptedAnswer":{"@type":"Answer","text":"Enter one Chinese character at a time; polyphone readings depend on the specific word, so character-by-character lookup gives the clearest examples."}},{"@type":"Question","name":"What do the parentheses in the results mean?","acceptedAnswer":{"@type":"Answer","text":"Parentheses show the actual pronunciation of that character in the given word, e.g. ’银行（háng）’ means ’行’ is read háng in ’银行’."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -275,7 +275,7 @@
           <ul class="result-list" id="ph-list"></ul>
         </div>
 
-        <div class="info-box mt-4"><span>ℹ️</span><div>A polyphone has two or more readings tied to different meanings. Results show 'word (pinyin)' with the reading in that word; query one character at a time.</div></div>
+        <div class="info-box mt-4"><span>ℹ️</span><div>A polyphone has two or more readings tied to different meanings. Results show ’word (pinyin)’ with the reading in that word; query one character at a time.</div></div>
 
         <script>
         (function () {
@@ -295,8 +295,8 @@
 
             function query(word) {
               word = String(word || '').trim();
-              if (!word) { alert('Please enter一个Chinese character'); return; }
-              if (!API) { $('ph-result').hidden = false; $('ph-list').innerHTML = '<li>接口脚本未加载，暂不可用</li>'; return; }
+              if (!word) { alert('Please enteraChinese character'); return; }
+              if (!API) { $('ph-result').hidden = false; $('ph-list').innerHTML = '<li>The API script is not loaded, temporarily unavailable</li>'; return; }
               var my = ++seq;
               $('ph-hanzi').textContent = 'Looking up……'; $('ph-count').textContent = ''; $('ph-list').innerHTML = '';
               $('ph-result').hidden = false;
@@ -305,13 +305,13 @@
                 var d = (res && res.data) || {};
                 var list = d.list || [];
                 if (String(res && res.code) !== '0' || !list.length) {
-                  $('ph-hanzi').textContent = '未找到';
+                  $('ph-hanzi').textContent = 'Not found';
                   $('ph-count').textContent = '—';
-                  $('ph-list').innerHTML = '<li>' + ((res && res.msg) || '未查询到该字的多音信息，请确认Input为Chinese character') + '</li>';
+                  $('ph-list').innerHTML = '<li>' + ((res && res.msg) || 'No multi-pronunciation data found for this character, Please verify the input is a Chinese character') + '</li>';
                   return;
                 }
                 $('ph-hanzi').textContent = d.hanzi || word;
-                $('ph-count').textContent = list.length + ' 条';
+                $('ph-count').textContent = list.length + ' entries';
                 $('ph-list').innerHTML = list.map(function (x) {
                   return '<li>' + String(x).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</li>';
                 }).join('');
@@ -319,7 +319,7 @@
               }).catch(function () {
                 if (my !== seq) return;
                 $('ph-hanzi').textContent = 'Lookup failed';
-                $('ph-list').innerHTML = '<li>网络不可用，Please try again later</li>';
+                $('ph-list').innerHTML = '<li>Network unavailable, Please try again later</li>';
               });
             }
             $('ph-query').addEventListener('click', function () { query($('ph-char').value); });
@@ -339,7 +339,7 @@
           </details>
           <details>
             <summary>What do the parentheses show?</summary>
-            <p>Parentheses give the character's actual reading in that word, e.g. '银行 (háng)' means 行 is read háng there.</p>
+            <p>Parentheses give the character’s actual reading in that word, e.g. ’银行 (háng)’ means 行 is read háng there.</p>
           </details>
           <details>
             <summary>Why are some characters missing?</summary>
@@ -382,7 +382,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -409,14 +409,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-tools.min.9QT5Ei-Huz.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-tools.min.ez2k2mWBDt.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

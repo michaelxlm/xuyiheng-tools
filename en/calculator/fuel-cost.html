@@ -6,7 +6,7 @@
   <title>Fuel Cost Calculator - Yiheng Notes</title>
   <meta name="description" content="Consumption and trip expenses. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="982e6604cb1b766e">
+  <meta name="xuyiheng-source-digest" content="ba1029e536466d9e">
   <meta name="keywords" content="Fuel Cost Calculator, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calculator/fuel-cost.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fuel Cost Calculator","url":"https://xuyiheng.com/en/calculator/fuel-cost.html","description":"Consumption and trip expenses. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Fuel Cost Calculator","item":"https://xuyiheng.com/en/calculator/fuel-cost.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How is fuel consumption per 100 km calculated?","acceptedAnswer":{"@type":"Answer","text":"Fuel added is divided by distance traveled and multiplied by 100 to get liters per 100 km."}},{"@type":"Question","name":"What inputs are needed?","acceptedAnswer":{"@type":"Answer","text":"Distance traveled and fuel added in liters, plus optional fuel price for cost per kilometer."}},{"@type":"Question","name":"Why does it differ from the dashboard reading?","acceptedAnswer":{"@type":"Answer","text":"The dashboard uses instantaneous or trip-based conditions, while this tool uses fill-up and mileage records; methods and time windows differ."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Calculation runs locally in your browser and your inputs are not uploaded."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fuel Cost Calculator","url":"https://xuyiheng.com/en/calculator/fuel-cost.html","description":"Consumption and trip expenses. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Fuel Cost Calculator","item":"https://xuyiheng.com/en/calculator/fuel-cost.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How is fuel consumption per 100 km calculated?","acceptedAnswer":{"@type":"Answer","text":"Fuel added is divided by distance traveled and multiplied by 100 to get liters per 100 km."}},{"@type":"Question","name":"What inputs are needed?","acceptedAnswer":{"@type":"Answer","text":"Distance traveled and fuel added in liters, plus optional fuel price for cost per kilometer."}},{"@type":"Question","name":"Why does it differ from the dashboard reading?","acceptedAnswer":{"@type":"Answer","text":"The dashboard uses instantaneous or trip-based conditions, while this tool uses fill-up and mileage records; methods and time windows differ."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Calculation runs locally in your browser and your inputs are not uploaded."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -332,7 +332,7 @@
               var prev = U.numInput($('fc-odo-prev')), now = U.numInput($('fc-odo-now'));
               if (Number.isFinite(prev) && Number.isFinite(now) && now > prev) $('fc-dist').value = U.round(now - prev, 1);
               var dist = U.numInput($('fc-dist')), fuel = U.numInput($('fc-fuel')), price = U.numInput($('fc-price'));
-              if (!(dist > 0 && fuel > 0)) { alert('Please enter有效Distance与Fuel amount'); return null; }
+              if (!(dist > 0 && fuel > 0)) { alert('Please enterValid distance and fuel amount'); return null; }
               var hasPrice = Number.isFinite(price) && price > 0;
               return {
                 date: $('fc-date').value || today(),
@@ -346,11 +346,11 @@
 
             function show(r) {
               $('fc-per100').textContent = U.round(r.per100, 2) + ' L';
-              $('fc-perkm').textContent = r.perKm == null ? '需填Fuel price' : U.money(r.perKm) + ' /km';
+              $('fc-perkm').textContent = r.perKm == null ? 'requiredFuel price' : U.money(r.perKm) + ' /km';
               $('fc-detail').innerHTML =
-                row('总Fuel cost', r.cost == null ? '--' : U.money(r.cost)) +
-                row('总耗油', U.round(r.fuel, 2) + ' L') +
-                row('本次Distance', U.round(r.dist, 1) + ' km') +
+                row('Total fuel cost', r.cost == null ? '--' : U.money(r.cost)) +
+                row('Total fuel used', U.round(r.fuel, 2) + ' L') +
+                row('This tripDistance', U.round(r.dist, 1) + ' km') +
                 row('Fill-up date', r.date);
               $('fc-result').hidden = false;
             }
@@ -372,17 +372,17 @@
               var weighted = totalDist > 0 ? totalFuel / totalDist * 100 : NaN;
               var sd = vals.length > 1 ? Math.sqrt(vals.reduce(function (a, b) { return a + (b - avg) * (b - avg); }, 0) / (vals.length - 1)) : 0;
               $('fc-stats').innerHTML =
-                '<div><div class="result-label">平均Fuel use per 100 km</div><div class="result-value">' + U.round(weighted, 2) + ' L</div></div>' +
-                '<div><div class="result-label">最低 / 最高</div><div class="result-value">' + U.round(Math.min.apply(null, vals), 1) + ' / ' + U.round(Math.max.apply(null, vals), 1) + '</div></div>' +
-                '<div><div class="result-label">波动（Standard差）</div><div class="result-value">' + U.round(sd, 2) + '</div></div>' +
-                '<div><div class="result-label">累计Distance / Fuel cost</div><div class="result-value">' + U.round(totalDist, 0) + ' km · ' + U.money(totalCost) + '</div></div>';
+                '<div><div class="result-label">AverageFuel use per 100 km</div><div class="result-value">' + U.round(weighted, 2) + ' L</div></div>' +
+                '<div><div class="result-label">Min / Max</div><div class="result-value">' + U.round(Math.min.apply(null, vals), 1) + ' / ' + U.round(Math.max.apply(null, vals), 1) + '</div></div>' +
+                '<div><div class="result-label">Variation(Standard deviation)</div><div class="result-value">' + U.round(sd, 2) + '</div></div>' +
+                '<div><div class="result-label">CumulativeDistance / Fuel cost</div><div class="result-value">' + U.round(totalDist, 0) + ' km · ' + U.money(totalCost) + '</div></div>';
 
               var recent = rows.slice(0, 20).slice().reverse();
               var lo = Math.min.apply(null, recent.map(function (r) { return r.per100; }));
               var hi = Math.max.apply(null, recent.map(function (r) { return r.per100; }));
               var span = (hi - lo) || 1;
               var w = 640, h = 120, pad = 16, bw = Math.max(6, (w - pad * 2) / recent.length * 0.62);
-              $('fc-chart').innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="近 ' + recent.length + ' hits油耗趋势"><line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="var(--color-border-strong)"/>' + recent.map(function (r, i) {
+              $('fc-chart').innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="Recent ' + recent.length + ' hitsFuel use trend"><line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="var(--color-border-strong)"/>' + recent.map(function (r, i) {
                 var x = pad + (i + 0.5) * ((w - pad * 2) / recent.length) - bw / 2;
                 var bh = Math.max(2, (r.per100 - lo) / span * (h - pad * 2 - 8) + 8);
                 var color = r.per100 > weighted * 1.1 ? 'var(--color-danger)' : (r.per100 < weighted * 0.9 ? 'var(--color-success)' : 'var(--color-primary)');
@@ -390,7 +390,7 @@
               }).join('') + '</svg>';
 
               $('fc-tbody').innerHTML = rows.slice(0, 50).map(function (r, i) {
-                return '<tr><td>' + esc(r.date) + '</td><td>' + U.round(r.dist, 1) + ' km</td><td>' + U.round(r.fuel, 2) + ' L</td><td>' + (r.price ? U.money(r.price) : '--') + '</td><td>' + U.round(r.per100, 2) + ' L</td><td>' + (r.cost ? U.money(r.cost) : '--') + '</td><td>' + esc(r.note) + '</td><td><button type="button" class="btn btn-secondary fc-del" data-idx="' + i + '" aria-label="Delete这条记录">Delete</button></td></tr>';
+                return '<tr><td>' + esc(r.date) + '</td><td>' + U.round(r.dist, 1) + ' km</td><td>' + U.round(r.fuel, 2) + ' L</td><td>' + (r.price ? U.money(r.price) : '--') + '</td><td>' + U.round(r.per100, 2) + ' L</td><td>' + (r.cost ? U.money(r.cost) : '--') + '</td><td>' + esc(r.note) + '</td><td><button type="button" class="btn btn-secondary fc-del" data-idx="' + i + '" aria-label="DeleteThis record">Delete</button></td></tr>';
               }).join('');
             }
 
@@ -417,11 +417,11 @@
             });
             $('fc-export').addEventListener('click', function () {
               var rows = records().map(function (r) { return [r.date, U.round(r.dist, 1), U.round(r.fuel, 2), r.price || '', U.round(r.per100, 2), r.cost || '', r.note]; });
-              C.csv.download('加油记录.csv', rows, ['日期', 'Distance(km)', 'Fuel amount(L)', 'Fuel price(CNY/L)', 'Fuel use per 100 km(L)', 'Fuel cost(元)', 'Notes']);
+              C.csv.download('Fuel records.csv', rows, ['Date', 'Distance(km)', 'Fuel amount(L)', 'Fuel price(CNY/L)', 'Fuel use per 100 km(L)', 'Fuel cost (CNY)', 'Notes']);
               U.track('export_result', { tool: 'fuel-cost' });
             });
             $('fc-clear').addEventListener('click', function () {
-              if (!confirm('确定Clear本机全部加油记录？此Actions不可撤销。')) return;
+              if (!confirm('OKClearAll local fuel logs? This action cannot be undone. ')) return;
               C.history.clear(KEY); renderLog();
             });
             renderLog();
@@ -440,7 +440,7 @@
           </details>
           <details>
             <summary>Are my records uploaded?</summary>
-            <p>No. Records stay in this browser's localStorage, are removed if you clear browser data, and do not sync to other devices.</p>
+            <p>No. Records stay in this browser’s localStorage, are removed if you clear browser data, and do not sync to other devices.</p>
           </details>
           <details>
             <summary>Why does this differ from my dashboard?</summary>
@@ -487,7 +487,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -514,14 +514,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

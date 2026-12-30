@@ -6,7 +6,7 @@
   <title>Renovation Budget - Yiheng Notes</title>
   <meta name="description" content="Tiles, paint, flooring and materials. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="de0ee1b4a8c2c722">
+  <meta name="xuyiheng-source-digest" content="235ecf17a9d8edc9">
   <meta name="keywords" content="Renovation Budget, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calculator/decoration.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Renovation Budget","url":"https://xuyiheng.com/en/calculator/decoration.html","description":"Tiles, paint, flooring and materials. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Renovation Budget","item":"https://xuyiheng.com/en/calculator/decoration.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How is the estimate calculated?","acceptedAnswer":{"@type":"Answer","text":"Area is multiplied by the selected unit-price tier, with materials and labor estimated separately to produce a budget range."}},{"@type":"Question","name":"Why does it differ from a real quote?","acceptedAnswer":{"@type":"Answer","text":"Renovation costs vary widely with layout, craftsmanship, material brands and region; the tool gives a rough range, not an exact quote."}},{"@type":"Question","name":"What do I need to enter?","acceptedAnswer":{"@type":"Answer","text":"Typically the area plus a unit-price tier or similar parameters."}},{"@type":"Question","name":"Can I use the result as a contract amount?","acceptedAnswer":{"@type":"Answer","text":"No. Use an on-site measurement quote and a formal contract."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Renovation Budget","url":"https://xuyiheng.com/en/calculator/decoration.html","description":"Tiles, paint, flooring and materials. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Renovation Budget","item":"https://xuyiheng.com/en/calculator/decoration.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How is the estimate calculated?","acceptedAnswer":{"@type":"Answer","text":"Area is multiplied by the selected unit-price tier, with materials and labor estimated separately to produce a budget range."}},{"@type":"Question","name":"Why does it differ from a real quote?","acceptedAnswer":{"@type":"Answer","text":"Renovation costs vary widely with layout, craftsmanship, material brands and region; the tool gives a rough range, not an exact quote."}},{"@type":"Question","name":"What do I need to enter?","acceptedAnswer":{"@type":"Answer","text":"Typically the area plus a unit-price tier or similar parameters."}},{"@type":"Question","name":"Can I use the result as a contract amount?","acceptedAnswer":{"@type":"Answer","text":"No. Use an on-site measurement quote and a formal contract."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -318,10 +318,10 @@
             var $ = function (id) { return document.getElementById(id); };
             var KEY = 'decoration';
             var M = {
-              tile:      { name: '瓷砖 60×60cm', unit: '块', waste: 5,  price: 85,  mode: 'tile' },
+              tile:      { name: 'Tiles 60×60cm', unit: 'tile', waste: 5,  price: 85,  mode: 'tile' },
               floor:     { name: 'Flooring',          unit: '㎡', waste: 5,  price: 129, mode: 'floor' },
-              paint:     { name: 'Wall paint',      unit: '升', waste: 10, price: 48,  mode: 'paint' },
-              wallpaper: { name: 'Wallpaper',          unit: '卷', waste: 10, price: 65,  mode: 'wallpaper' },
+              paint:     { name: 'Wall paint',      unit: 'L', waste: 10, price: 48,  mode: 'paint' },
+              wallpaper: { name: 'Wallpaper',          unit: 'roll', waste: 10, price: 65,  mode: 'wallpaper' },
               ceiling:   { name: 'Ceiling',          unit: '㎡', waste: 8,  price: 95,  mode: 'floor' }
             };
             function row(k, v) { return '<div class="result-detail-row"><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
@@ -331,12 +331,12 @@
               var m = M[$('dec-mat').value];
               $('dec-price').value = m.price;
               $('dec-waste').value = m.waste;
-              $('dec-price-unit').textContent = '元/' + m.unit;
+              $('dec-price-unit').textContent = 'CNY/' + m.unit;
             }
 
             function read() {
               var len = U.numInput($('dec-len')), wid = U.numInput($('dec-wid')), hei = U.numInput($('dec-hei'));
-              if (!(len > 0 && wid > 0)) { alert('请填写Room长和宽'); return null; }
+              if (!(len > 0 && wid > 0)) { alert('Please enterRoomlength and width'); return null; }
               if (!(hei > 0)) hei = 2.8;
               var key = $('dec-mat').value, m = M[key];
               var price = U.numInput($('dec-price')); if (!Number.isFinite(price) || price < 0) price = m.price;
@@ -362,10 +362,10 @@
               $('dec-detail').innerHTML =
                 row('Room', esc(r.name) + ' · ' + r.len + ' × ' + r.wid + ' × ' + r.hei + ' m') +
                 row('Material / Unit price', esc(r.matName) + ' · ' + U.money(r.price) + '/' + r.unit) +
-                row('地面面积', U.round(r.floor, 2) + ' ㎡') +
-                row('墙面面积', U.round(r.wall, 2) + ' ㎡') +
-                row('基础Quantity', U.round(r.base, 2) + ' ' + r.unit) +
-                row('Waste rate', r.waste + '% → 实买 ' + U.thousands(r.qty) + ' ' + r.unit);
+                row('Floor area', U.round(r.floor, 2) + ' ㎡') +
+                row('Wall area', U.round(r.wall, 2) + ' ㎡') +
+                row('BasicQuantity', U.round(r.base, 2) + ' ' + r.unit) +
+                row('Waste rate', r.waste + '% → Actual purchase ' + U.thousands(r.qty) + ' ' + r.unit);
               $('dec-result').hidden = false;
             }
 
@@ -377,10 +377,10 @@
               var total = 0, floor = 0, byMat = {};
               rows.forEach(function (r) { total += r.cost; floor += r.floor; byMat[r.matName] = (byMat[r.matName] || 0) + r.cost; });
               $('dec-stats').innerHTML =
-                '<div><div class="result-label">Room数</div><div class="result-value">' + rows.length + '</div></div>' +
-                '<div><div class="result-label">地面总面积</div><div class="result-value">' + U.round(floor, 1) + ' ㎡</div></div>' +
-                '<div><div class="result-label">Material费Total</div><div class="result-value">' + U.money(total) + '</div></div>' +
-                '<div><div class="result-label">主要Material</div><div class="result-value" style="font-size:var(--text-base)">' + esc(Object.keys(byMat).sort(function (a, b) { return byMat[b] - byMat[a]; })[0] || '--') + '</div></div>';
+                '<div><div class="result-label">Room count</div><div class="result-value">' + rows.length + '</div></div>' +
+                '<div><div class="result-label">Total floor area</div><div class="result-value">' + U.round(floor, 1) + ' ㎡</div></div>' +
+                '<div><div class="result-label">Total material cost</div><div class="result-value">' + U.money(total) + '</div></div>' +
+                '<div><div class="result-label">MainMaterial</div><div class="result-value" style="font-size:var(--text-base)">' + esc(Object.keys(byMat).sort(function (a, b) { return byMat[b] - byMat[a]; })[0] || '--') + '</div></div>';
               $('dec-tbody').innerHTML = rows.map(function (r, i) {
                 return '<tr><td>' + esc(r.name) + '</td><td>' + r.len + '×' + r.wid + '×' + r.hei + '</td><td>' + esc(r.matName) + '</td><td>' + U.round(r.floor, 1) + ' / ' + U.round(r.wall, 1) + ' ㎡</td><td>' + U.thousands(r.qty) + ' ' + esc(r.unit) + '</td><td>' + U.money(r.price) + '</td><td>' + U.money(r.cost) + '</td><td><button type="button" class="btn btn-secondary dec-del" data-idx="' + i + '" aria-label="DeleteRoom">Delete</button></td></tr>';
               }).join('');
@@ -409,13 +409,13 @@
               renderList();
             });
             $('dec-export').addEventListener('click', function () {
-              C.csv.download('装修Material清单.csv', list().map(function (r) {
+              C.csv.download('RenovationMaterialList.csv', list().map(function (r) {
                 return [r.name, r.len, r.wid, r.hei, U.round(r.floor, 2), U.round(r.wall, 2), r.matName, U.round(r.base, 2), r.unit, r.waste, r.price, U.round(r.cost, 2)];
-              }), ['Room', '长(m)', '宽(m)', '高(m)', '地面(㎡)', '墙面(㎡)', 'Material', '基础Quantity', '单位', 'Waste rate(%)', 'Unit price(元)', 'Cost(元)']);
+              }), ['Room', 'Length (m)', 'Width (m)', 'Height (m)', 'Floor(㎡)', 'Wall(㎡)', 'Material', 'BasicQuantity', 'Unit', 'Waste rate(%)', 'Unit price (CNY)', 'Cost (CNY)']);
               U.track('export_result', { tool: 'decoration' });
             });
             $('dec-clear').addEventListener('click', function () {
-              if (!confirm('确定Clear本机全部装修清单？')) return;
+              if (!confirm('OKClearAll local renovation lists？')) return;
               C.history.clear(KEY); renderList();
             });
             applyMaterial();
@@ -482,7 +482,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -509,14 +509,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

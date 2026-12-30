@@ -6,7 +6,7 @@
   <title>Running Pace - Yiheng Notes</title>
   <meta name="description" content="Split times and target pace. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="ac99c66ce669da99">
+  <meta name="xuyiheng-source-digest" content="06111c4a8f3cb140">
   <meta name="keywords" content="Running Pace, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calculator/pace.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Running Pace","url":"https://xuyiheng.com/en/calculator/pace.html","description":"Split times and target pace. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Running Pace","item":"https://xuyiheng.com/en/calculator/pace.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What do the three modes calculate?","acceptedAnswer":{"@type":"Answer","text":"Distance ÷ time gives pace; distance + pace estimates finish time; time + pace derives distance."}},{"@type":"Question","name":"What unit is pace shown in?","acceptedAnswer":{"@type":"Answer","text":"Usually minutes:seconds per kilometer, with an optional speed conversion."}},{"@type":"Question","name":"Does it account for elevation?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes an ideal flat course, ignoring terrain, weather and fatigue."}},{"@type":"Question","name":"Is it a guaranteed race pace?","acceptedAnswer":{"@type":"Answer","text":"No. Actual pace depends on condition; the tool is for goal planning."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Running Pace","url":"https://xuyiheng.com/en/calculator/pace.html","description":"Split times and target pace. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Running Pace","item":"https://xuyiheng.com/en/calculator/pace.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What do the three modes calculate?","acceptedAnswer":{"@type":"Answer","text":"Distance ÷ time gives pace; distance + pace estimates finish time; time + pace derives distance."}},{"@type":"Question","name":"What unit is pace shown in?","acceptedAnswer":{"@type":"Answer","text":"Usually minutes:seconds per kilometer, with an optional speed conversion."}},{"@type":"Question","name":"Does it account for elevation?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes an ideal flat course, ignoring terrain, weather and fatigue."}},{"@type":"Question","name":"Is it a guaranteed race pace?","acceptedAnswer":{"@type":"Answer","text":"No. Actual pace depends on condition; the tool is for goal planning."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -292,7 +292,7 @@
               if (p.some(function (x) { return !Number.isFinite(x) || x < 0; })) return NaN;
               if (p.length === 2) return p[0] * 60 + p[1];
               if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
-              return Number(s) * 60; // 纯数字按Minute
+              return Number(s) * 60; // Pure numbers are read asMinute
             }
             function fmtSec(sec) {
               sec = Math.round(sec);
@@ -314,20 +314,20 @@
               var m = $('pace-mode').value, out = '', label = '', detail = '';
               if (m === 'topace') {
                 var d = U.numInput($('pace-dist')), t = parseTime($('pace-time').value);
-                if (!(d > 0) || !Number.isFinite(t) || t <= 0) { alert('Please enterDistance与用时'); return; }
+                if (!(d > 0) || !Number.isFinite(t) || t <= 0) { alert('Please enterDistanceand time'); return; }
                 var perKm = t / d;
-                label = '平均配速'; out = fmtSec(perKm) + ' /km';
-                detail = row('时速', U.round(3600 * d / t, 2) + ' km/h') + row('Total time', fmtSec(t)) + row('每 100 米', U.round(perKm / 10, 1) + ' 秒');
+                label = 'Average pace'; out = fmtSec(perKm) + ' /km';
+                detail = row('Speed', U.round(3600 * d / t, 2) + ' km/h') + row('Total time', fmtSec(t)) + row('Per 100 m', U.round(perKm / 10, 1) + ' sec');
               } else if (m === 'totime') {
                 var d2 = U.numInput($('pace-dist')), ps = parseTime($('pace-pace').value);
-                if (!(d2 > 0) || !Number.isFinite(ps) || ps <= 0) { alert('Please enterDistance与配速'); return; }
-                label = '预计完赛时间'; out = fmtSec(d2 * ps);
-                detail = row('Distance', d2 + ' km') + row('配速', fmtSec(ps) + ' /km') + row('时速', U.round(3600 / ps, 2) + ' km/h');
+                if (!(d2 > 0) || !Number.isFinite(ps) || ps <= 0) { alert('Please enterDistanceand pace'); return; }
+                label = 'Estimated finish time'; out = fmtSec(d2 * ps);
+                detail = row('Distance', d2 + ' km') + row('Pace', fmtSec(ps) + ' /km') + row('Speed', U.round(3600 / ps, 2) + ' km/h');
               } else {
                 var t3 = parseTime($('pace-time').value), ps3 = parseTime($('pace-pace').value);
-                if (!Number.isFinite(t3) || t3 <= 0 || !Number.isFinite(ps3) || ps3 <= 0) { alert('Please enter用时与配速'); return; }
-                label = '可跑Distance'; out = U.round(t3 / ps3, 2) + ' km';
-                detail = row('用时', fmtSec(t3)) + row('配速', fmtSec(ps3) + ' /km');
+                if (!Number.isFinite(t3) || t3 <= 0 || !Number.isFinite(ps3) || ps3 <= 0) { alert('Please entertime and pace'); return; }
+                label = 'Distance runnableDistance'; out = U.round(t3 / ps3, 2) + ' km';
+                detail = row('Time', fmtSec(t3)) + row('Pace', fmtSec(ps3) + ' /km');
               }
               $('pace-rlabel').textContent = label; $('pace-rvalue').textContent = out;
               $('pace-detail').innerHTML = detail; $('pace-result').hidden = false;
@@ -395,7 +395,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -422,14 +422,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

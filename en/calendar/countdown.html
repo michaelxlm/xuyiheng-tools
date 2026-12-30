@@ -6,7 +6,7 @@
   <title>Countdown &amp; Anniversary - Yiheng Notes</title>
   <meta name="description" content="Days until or since important dates. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="3cc96c703662cefe">
+  <meta name="xuyiheng-source-digest" content="a97455bc5d4e9043">
   <meta name="keywords" content="Countdown &amp; Anniversary, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calendar/countdown.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Countdown & Anniversary","url":"https://xuyiheng.com/en/calendar/countdown.html","description":"Days until or since important dates. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Countdown & Anniversary","item":"https://xuyiheng.com/en/calendar/countdown.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which types are supported?","acceptedAnswer":{"@type":"Answer","text":"Common ones include countdowns, anniversaries, age calculation and working-day calculation."}},{"@type":"Question","name":"How is a 'working day' defined?","acceptedAnswer":{"@type":"Answer","text":"Usually Monday to Friday; whether statutory holidays are excluded is stated on the page."}},{"@type":"Question","name":"Is it accurate across leap years?","acceptedAnswer":{"@type":"Answer","text":"It uses Gregorian rules including leap years and is reliable for common year ranges."}},{"@type":"Question","name":"How is age calculated?","acceptedAnswer":{"@type":"Answer","text":"From the difference between the birth date and the chosen date, as completed years or total days; mind the convention on the birthday itself."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Countdown & Anniversary","url":"https://xuyiheng.com/en/calendar/countdown.html","description":"Days until or since important dates. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Countdown & Anniversary","item":"https://xuyiheng.com/en/calendar/countdown.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which types are supported?","acceptedAnswer":{"@type":"Answer","text":"Common ones include countdowns, anniversaries, age calculation and working-day calculation."}},{"@type":"Question","name":"How is a ’working day’ defined?","acceptedAnswer":{"@type":"Answer","text":"Usually Monday to Friday; whether statutory holidays are excluded is stated on the page."}},{"@type":"Question","name":"Is it accurate across leap years?","acceptedAnswer":{"@type":"Answer","text":"It uses Gregorian rules including leap years and is reliable for common year ranges."}},{"@type":"Question","name":"How is age calculated?","acceptedAnswer":{"@type":"Answer","text":"From the difference between the birth date and the chosen date, as completed years or total days; mind the convention on the birthday itself."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -283,7 +283,7 @@
           <dl class="result-detail" id="cd-diff-out"></dl>
         </div>
 
-        <div class="info-box mt-4"><span>🔒</span><div>All dates are stored only in this browser's localStorage and never uploaded; clearing browser data removes them, so keep your own record of important dates.</div></div>
+        <div class="info-box mt-4"><span>🔒</span><div>All dates are stored only in this browser’s localStorage and never uploaded; clearing browser data removes them, so keep your own record of important dates.</div></div>
 
         <style>
         .cd-empty { color: var(--color-muted); margin: 0; }
@@ -325,9 +325,9 @@
               items.sort(function (a, b) { return a._diff - b._diff; });
               $('cd-list').innerHTML = items.map(function (it) {
                 var cls = it._diff === 0 ? 'soon' : (it._diff <= 7 ? 'soon' : (it._diff < 0 ? 'done' : ''));
-                var label = it._diff === 0 ? '就是Today！' : (it._diff > 0 ? it._diff + ' days ago后' : (-it._diff) + ' days ago前');
-                var dtTxt = it._target.getFullYear() + '-' + String(it._target.getMonth() + 1).padStart(2, '0') + '-' + String(it._target.getDate()).padStart(2, '0') + (it.repeat ? '（per year）' : '');
-                return '<div class="cd-item"><span class="ic">' + (ICON[it.type] || '⭐') + '</span><div class="body"><div class="nm">' + esc(it.name) + '</div><div class="dt">' + dtTxt + '</div></div><div class="days ' + cls + '">' + label + (it._diff > 0 ? '<small>剩 ' + it._diff + ' days ago</small>' : '') + '</div><button class="del" data-id="' + it.id + '" aria-label="Delete">×</button></div>';
+                var label = it._diff === 0 ? 'isToday！' : (it._diff > 0 ? it._diff + ' days from now' : (-it._diff) + ' days ago');
+                var dtTxt = it._target.getFullYear() + '-' + String(it._target.getMonth() + 1).padStart(2, '0') + '-' + String(it._target.getDate()).padStart(2, '0') + (it.repeat ? '(per year)' : '');
+                return '<div class="cd-item"><span class="ic">' + (ICON[it.type] || '⭐') + '</span><div class="body"><div class="nm">' + esc(it.name) + '</div><div class="dt">' + dtTxt + '</div></div><div class="days ' + cls + '">' + label + (it._diff > 0 ? '<small>' + it._diff + ' days ago</small>' : '') + '</div><button class="del" data-id="' + it.id + '" aria-label="Delete">×</button></div>';
               }).join('');
               U.qsa('#cd-list .del').forEach(function (b) { b.addEventListener('click', function () { save(load().filter(function (x) { return String(x.id) !== b.getAttribute('data-id'); })); render(); U.track('countdown_delete', {}); }); });
             }
@@ -335,7 +335,7 @@
             $('cdForm').addEventListener('submit', function (e) {
               e.preventDefault();
               var name = $('cd-name').value.trim(), date = $('cd-date').value;
-              if (!name || !date) { alert('请填写Name与日期'); return; }
+              if (!name || !date) { alert('Please enterNameand date'); return; }
               var items = load();
               items.push({ id: Date.now(), name: name, type: $('cd-type').value, date: date, repeat: $('cd-repeat').value === '1' });
               save(items); render();
@@ -345,16 +345,16 @@
             $('cd-a').value = new Date().toISOString().slice(0, 10);
             $('cd-diff').addEventListener('click', function () {
               var a = $('cd-a').value, b = $('cd-b').value;
-              if (!a || !b) { alert('Please select起止日期'); return; }
+              if (!a || !b) { alert('Please selectStart and end dates'); return; }
               var da = startOfDay(new Date(a + 'T00:00:00')), db = startOfDay(new Date(b + 'T00:00:00'));
               var diff = Math.round((db - da) / DAY), wd = 0;
               var cur = new Date(da), step = diff >= 0 ? 1 : -1, n = Math.abs(diff);
               for (var i = 0; i <= n; i++) { var g = cur.getDay(); if (g !== 0 && g !== 6) wd++; cur = new Date(cur.getTime() + step * DAY); }
               var months = Math.floor(n / 30.44);
               $('cd-diff-out').innerHTML =
-                '<div class="result-detail-row"><dt>相差Days</dt><dd>' + Math.abs(diff) + ' days ago</dd></div>' +
-                '<div class="result-detail-row"><dt>约合</dt><dd>' + (months >= 1 ? months + ' months（约）' : '不足 1 months') + '</dd></div>' +
-                '<div class="result-detail-row"><dt>of which工作日</dt><dd>' + wd + ' days ago（excluding法定节假日调休）</dd></div>';
+                '<div class="result-detail-row"><dt>DifferenceDays</dt><dd>' + Math.abs(diff) + ' days ago</dd></div>' +
+                '<div class="result-detail-row"><dt>Approx.</dt><dd>' + (months >= 1 ? months + ' months (approx.)' : 'insufficient 1 months') + '</dd></div>' +
+                '<div class="result-detail-row"><dt>of whichWeekday</dt><dd>' + wd + ' days ago(excludingstatutory holiday makeup days)</dd></div>';
               U.track('calc_result', { tool: 'countdown', mode: 'diff' });
             });
             render();
@@ -372,7 +372,7 @@
             <p>Countdowns, anniversaries, age and workday calculations, among others.</p>
           </details>
           <details>
-            <summary>How are 'workdays' defined?</summary>
+            <summary>How are ’workdays’ defined?</summary>
             <p>Usually Monday to Friday; whether public holidays are excluded is noted on the relevant page.</p>
           </details>
           <details>
@@ -417,7 +417,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -444,13 +444,13 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

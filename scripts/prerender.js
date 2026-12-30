@@ -258,13 +258,13 @@ function loadContent(route, site) {
     }
     return html;
   }
-  // 未迁移页占位
+  // 无正文模板时的兜底：给出可用入口，不输出无信息量占位
   return [
     '        <section class="page-heading">',
     '          <h1>' + P.escapeHtml(route.title.split(' - ')[0]) + '</h1>',
     '          <p>' + P.escapeHtml(route.description || '') + '</p>',
     '        </section>',
-    '        <div class="card"><p class="text-muted">该工具正在迁移中，敬请期待。</p></div>',
+    '        <div class="card"><p class="text-muted">可前往 <a href="/tools.html">全部工具</a> 选择需要的功能。</p></div>',
   ].join('\n');
 }
 

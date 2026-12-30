@@ -24,7 +24,7 @@
  *     白名单之外不用首页副本冒充成功，把真实网络错误交回浏览器。
  * ========================================================================== */
 
-var CACHE_NAME = "xuyiheng-tools-56a7ea558e";
+var CACHE_NAME = "xuyiheng-tools-63eb8d7aee";
 var CACHE_PREFIX = 'xuyiheng-tools-';
 var PRECACHE_URLS = [
   "/",
@@ -124,10 +124,10 @@ var PRECACHE_URLS = [
   "/assets/js/compare.min.mSGw1MtDYx.js",
   "/assets/js/core/result-view.min.usyoABjs1d.js",
   "/assets/js/core/result.min.iKzMR7wFAt.js",
-  "/assets/js/en-phrases.core.min.3B7-FMtZxx.js",
-  "/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js",
-  "/assets/js/en-phrases.g-combo.min.EMnRofrGS1.js",
-  "/assets/js/en-phrases.g-tools.min.9QT5Ei-Huz.js",
+  "/assets/js/en-phrases.core.min.yx7klqNMFM.js",
+  "/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js",
+  "/assets/js/en-phrases.g-combo.min.Wex43bB6h-.js",
+  "/assets/js/en-phrases.g-tools.min.ez2k2mWBDt.js",
   "/assets/js/history.min.NixonSsEeM.js",
   "/assets/js/http-api.min.oY-DVcGx5H.js",
   "/assets/js/layout.min.fdruZkueLf.js",
@@ -137,7 +137,7 @@ var PRECACHE_URLS = [
   "/assets/js/pages/calculator-unit.min.g2QqEf5pV5.js",
   "/assets/js/pages/combo-workflow.min.V5TCjHhyU6.js",
   "/assets/js/pages/home.min.4wKFEsyg0M.js",
-  "/assets/js/pages/lotto.min.JbSUzHpvei.js",
+  "/assets/js/pages/lotto.min.EkJ14eAkap.js",
   "/assets/js/pages/random.min.F9X9Lyzlvl.js",
   "/assets/js/pages/tool-encoder.min.8N4DBr-y-m.js",
   "/assets/js/pages/tool-image-studio.min.DPPawwA9N5.js",

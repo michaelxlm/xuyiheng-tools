@@ -3,7 +3,8 @@
 /* ==========================================================================
    collect-ssq.js · 双色球开奖数据构建期采集（零依赖）
    --------------------------------------------------------------------------
-   目标产物：data/ssq-draws.json = { updated_at, total, draws:[{code,date,reds,blue}] }
+   目标产物：data/ssq-draws.json = { updated_at, total, format:'compact-v1', draws:[[code,date,reds12,blue]] }
+   （紧凑行格式较对象数组减半体积，页面 sanitizeDraws 同时兼容对象与紧凑行）
    取数优先级（任一成功即止，全失败则保留上一次 seed，构建绝不中断）：
      1. main-api 下发接口 /api/v1/front/lottery/ssq-draws（部署后可用）；
      2. 直连福彩官网 findDrawNotice；
@@ -28,12 +29,13 @@ const pad = n => String(n).padStart(2, '0');
 
 /** 校验并归一单条 → {code,date,reds:[str],blue:str} 或 null */
 function normalize(raw) {
+  if (Array.isArray(raw)) raw = { code: raw[0], date: raw[1], reds: raw[2], blue: raw[3] };
   const code = String(raw.code || '').trim();
   if (!/^\d{7}$/.test(code)) return null;
   const date = String(raw.date || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   let reds = raw.reds;
-  if (typeof reds === 'string') reds = reds.split(',');
+  if (typeof reds === 'string') reds = reds.includes(',') ? reds.split(',') : reds.match(/../g) || [];
   const nums = (reds || []).map(x => parseInt(String(x).trim(), 10));
   if (nums.length !== 6 || nums.some(n => !Number.isInteger(n) || n < 1 || n > 33)) return null;
   if (new Set(nums).size !== 6) return null;
@@ -95,7 +97,11 @@ async function from500() {
 function loadSeed() {
   try {
     const j = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-    return Array.isArray(j.draws) ? j : { updated_at: '', draws: [] };
+    if (!Array.isArray(j.draws)) return { updated_at: '', draws: [] };
+    const draws = j.draws.map(d => Array.isArray(d)
+      ? { code: d[0], date: d[1], reds: String(d[2] || '').match(/../g) || [], blue: d[3] }
+      : d);
+    return { updated_at: j.updated_at || '', draws };
   } catch (e) { return { updated_at: '', draws: [] }; }
 }
 
@@ -128,7 +134,8 @@ async function run() {
     if (days > 7) console.warn(`  [collect-ssq] 注意：最新开奖距今 ${days} 天，可能源站尚未更新或采集任务失败`);
   }
 
-  fs.writeFileSync(OUT, JSON.stringify({ updated_at: latest, total: merged.length, draws: merged }));
+  const compact = merged.map(d => [ d.code, d.date, d.reds.join(''), d.blue ]);
+  fs.writeFileSync(OUT, JSON.stringify({ updated_at: latest, total: merged.length, format: 'compact-v1', draws: compact }));
   const kb = (fs.statSync(OUT).size / 1024).toFixed(1);
   console.log(`  写入 data/ssq-draws.json：${merged.length} 期（最新 ${latest}），${kb} KB`);
   return { total: merged.length, source: 'fresh' };

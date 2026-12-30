@@ -6,7 +6,7 @@
   <title>Child Height Predictor - Yiheng Notes</title>
   <meta name="description" content="Parent-based height estimates. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="dc3260390c911b60">
+  <meta name="xuyiheng-source-digest" content="c60e398bdffc82bd">
   <meta name="keywords" content="Child Height Predictor, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calculator/height-predict.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Child Height Predictor","url":"https://xuyiheng.com/en/calculator/height-predict.html","description":"Parent-based height estimates. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Child Height Predictor","item":"https://xuyiheng.com/en/calculator/height-predict.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which formula is used?","acceptedAnswer":{"@type":"Answer","text":"The common mid-parental target height method: boy = (father + mother + 13) ÷ 2, girl = (father + mother − 13) ÷ 2, with an upper and lower range."}},{"@type":"Question","name":"How accurate is the prediction?","acceptedAnswer":{"@type":"Answer","text":"It only reflects genetic potential; nutrition, sleep, exercise and health cause considerable variation."}},{"@type":"Question","name":"What do I need to enter?","acceptedAnswer":{"@type":"Answer","text":"Father's height, mother's height and the child's sex (use consistent units)."}},{"@type":"Question","name":"Is it a medical conclusion?","acceptedAnswer":{"@type":"Answer","text":"No. For growth and development concerns, consult a pediatrician or endocrinologist."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Child Height Predictor","url":"https://xuyiheng.com/en/calculator/height-predict.html","description":"Parent-based height estimates. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Child Height Predictor","item":"https://xuyiheng.com/en/calculator/height-predict.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which formula is used?","acceptedAnswer":{"@type":"Answer","text":"The common mid-parental target height method: boy = (father + mother + 13) ÷ 2, girl = (father + mother − 13) ÷ 2, with an upper and lower range."}},{"@type":"Question","name":"How accurate is the prediction?","acceptedAnswer":{"@type":"Answer","text":"It only reflects genetic potential; nutrition, sleep, exercise and health cause considerable variation."}},{"@type":"Question","name":"What do I need to enter?","acceptedAnswer":{"@type":"Answer","text":"Father’s height, mother’s height and the child’s sex (use consistent units)."}},{"@type":"Question","name":"Is it a medical conclusion?","acceptedAnswer":{"@type":"Answer","text":"No. For growth and development concerns, consult a pediatrician or endocrinologist."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -268,15 +268,15 @@
 
         <form class="card" id="hpForm">
           <div class="form-row">
-            <div class="form-group"><label class="form-label" for="hp-sex">Child's sex</label><select class="form-select" id="hp-sex"><option value="boy">Boy</option><option value="girl">Girl</option></select></div>
+            <div class="form-group"><label class="form-label" for="hp-sex">Child’s sex</label><select class="form-select" id="hp-sex"><option value="boy">Boy</option><option value="girl">Girl</option></select></div>
             <div class="form-group"><label class="form-label" for="hp-age">Actual age</label><div class="input-with-unit"><input class="form-input" id="hp-age" type="number" inputmode="decimal" step="any" min="0" max="18" placeholder="e.g. 8"><span class="unit-tag">years old</span></div></div>
           </div>
           <div class="form-row">
-            <div class="form-group"><label class="form-label" for="hp-dad">Father's height</label><div class="input-with-unit"><input class="form-input" id="hp-dad" type="number" inputmode="decimal" step="any" min="120" max="220" placeholder="e.g. 175"><span class="unit-tag">cm</span></div></div>
-            <div class="form-group"><label class="form-label" for="hp-mom">Mother's height</label><div class="input-with-unit"><input class="form-input" id="hp-mom" type="number" inputmode="decimal" step="any" min="120" max="220" placeholder="e.g. 165"><span class="unit-tag">cm</span></div></div>
+            <div class="form-group"><label class="form-label" for="hp-dad">Father’s height</label><div class="input-with-unit"><input class="form-input" id="hp-dad" type="number" inputmode="decimal" step="any" min="120" max="220" placeholder="e.g. 175"><span class="unit-tag">cm</span></div></div>
+            <div class="form-group"><label class="form-label" for="hp-mom">Mother’s height</label><div class="input-with-unit"><input class="form-input" id="hp-mom" type="number" inputmode="decimal" step="any" min="120" max="220" placeholder="e.g. 165"><span class="unit-tag">cm</span></div></div>
           </div>
           <div class="form-row">
-            <div class="form-group"><label class="form-label" for="hp-current">Child's current height</label><div class="input-with-unit"><input class="form-input" id="hp-current" type="number" inputmode="decimal" step="any" min="50" max="220" placeholder="e.g. 128"><span class="unit-tag">cm</span></div></div>
+            <div class="form-group"><label class="form-label" for="hp-current">Child’s current height</label><div class="input-with-unit"><input class="form-input" id="hp-current" type="number" inputmode="decimal" step="any" min="50" max="220" placeholder="e.g. 128"><span class="unit-tag">cm</span></div></div>
             <div class="form-group"><label class="form-label" for="hp-bone">Bone age (optional)</label><div class="input-with-unit"><input class="form-input" id="hp-bone" type="number" inputmode="decimal" step="any" min="0" max="20" placeholder="e.g. 7.5"><span class="unit-tag">years old</span></div></div>
           </div>
           <div class="form-group"><label class="form-label" for="hp-date">Measurement date</label><input class="form-input" id="hp-date" type="date"></div>
@@ -332,7 +332,7 @@
             function sex() { return $('hp-sex').value === 'girl' ? 'girl' : 'boy'; }
             function read() {
               var dad = U.numInput($('hp-dad')), mom = U.numInput($('hp-mom'));
-              if (!Number.isFinite(dad) || !Number.isFinite(mom)) { alert('Please enter父母身高'); return null; }
+              if (!Number.isFinite(dad) || !Number.isFinite(mom)) { alert('Please enterParents heights'); return null; }
               var age = U.numInput($('hp-age')), cur = U.numInput($('hp-current'));
               var bone = U.numInput($('hp-bone'));
               var m = C.height.midParental(dad, mom, sex());
@@ -351,19 +351,19 @@
               var project = hasGrowth && median > 0 ? r.current / median * C.height.medianAt(r.sex, 18) : NaN;
               $('hp-target').textContent = U.round(r.target, 1) + ' cm';
               $('hp-project').textContent = hasGrowth ? U.round(project, 1) + ' cm' : '--';
-              var detail = row('合理区间（±5cm）', U.round(r.low, 1) + ' ~ ' + U.round(r.high, 1) + ' cm') +
-                row('计算公式', r.sex === 'girl' ? '（' + r.dad + ' + ' + r.mom + ' − 13）÷ 2' : '（' + r.dad + ' + ' + r.mom + ' + 13）÷ 2');
+              var detail = row('Plausible range(±5cm)', U.round(r.low, 1) + ' ~ ' + U.round(r.high, 1) + ' cm') +
+                row('Formula', r.sex === 'girl' ? '(' + r.dad + ' + ' + r.mom + ' − 13)÷ 2' : '(' + r.dad + ' + ' + r.mom + ' + 13)÷ 2');
               if (hasGrowth) {
-                detail += row('Same-age median身高（' + U.round(r.age, 1) + ' 岁）', U.round(median, 1) + ' cm') +
-                  row('与中位差', (r.current >= median ? '+' : '') + U.round(r.current - median, 1) + ' cm') +
-                  row('距靶身高年均需求', U.round(C.height.yearlyNeed(r.current, r.age, r.target), 1) + ' cm/年（按 18 岁逼近Estimate）');
+                detail += row('Same-age medianHeight(' + U.round(r.age, 1) + ' yr)', U.round(median, 1) + ' cm') +
+                  row('Difference from median', (r.current >= median ? '+' : '') + U.round(r.current - median, 1) + ' cm') +
+                  row('annual growth needed to reach target height', U.round(C.height.yearlyNeed(r.current, r.age, r.target), 1) + ' cm/yr (by 18 years approachingEstimate)');
                 if (Number.isFinite(r.bone)) {
                   var adj = C.height.yearlyNeed(r.current, r.bone, r.target);
-                  detail += row('骨龄校正（' + U.round(r.bone, 1) + ' 岁）', '按骨龄Estimate年均需 ' + U.round(adj, 1) + ' cm；骨龄超前 / 落后需由医生判读');
+                  detail += row('Bone age adjustment(' + U.round(r.bone, 1) + ' yr)', 'by bone ageEstimateannual needed ' + U.round(adj, 1) + ' cm; Advanced bone age / a lag that must be interpreted by a doctor');
                 }
-                detail += row('推算方法', '按Current身高相对Same-age median的Ratio外推至 18 岁中位数，仅作趋势参考');
+                detail += row('Projection method', 'Based on current height relative toRatio to same-age medianextrapolated to 18 year median, for trend reference only');
               } else {
-                detail += row('补充Current身高与年龄', '可推算相对同龄水平的成年趋势并绘制生长曲线');
+                detail += row('SupplementCurrentheight and age', 'projects adult trends relative to same-age peers and plots a growth curve');
               }
               $('hp-detail').innerHTML = detail;
               $('hp-result').hidden = false;
@@ -372,7 +372,7 @@
             function list() { return C.history.list(KEY); }
             function renderRef() {
               var arr = C.height.MEDIAN[sex()];
-              $('hp-ref').innerHTML = arr.map(function (v, i) { return '<span>' + (i + 2) + ' 岁 · ' + v + 'cm</span>'; }).join('');
+              $('hp-ref').innerHTML = arr.map(function (v, i) { return '<span>' + (i + 2) + ' yr · ' + v + 'cm</span>'; }).join('');
             }
             function renderTrack() {
               var rows = list().filter(function (r) { return r.sex === sex(); }).slice().reverse();
@@ -385,9 +385,9 @@
               var first = rows[0], last = rows[rows.length - 1];
               var years = Math.max(0.5, last.age - first.age);
               $('hp-stats').innerHTML =
-                '<div><div class="result-label">记录次数</div><div class="result-value">' + rows.length + '</div></div>' +
-                '<div><div class="result-label">平均高于中位</div><div class="result-value">' + (avgDiff >= 0 ? '+' : '') + U.round(avgDiff, 1) + ' cm</div></div>' +
-                '<div><div class="result-label">近期年增速</div><div class="result-value">' + U.round((last.h - first.h) / years, 1) + ' cm/年</div></div>';
+                '<div><div class="result-label">Record count</div><div class="result-value">' + rows.length + '</div></div>' +
+                '<div><div class="result-label">average above median</div><div class="result-value">' + (avgDiff >= 0 ? '+' : '') + U.round(avgDiff, 1) + ' cm</div></div>' +
+                '<div><div class="result-label">recent annual growth rate</div><div class="result-value">' + U.round((last.h - first.h) / years, 1) + ' cm/yr</div></div>';
 
               var pts = rows.map(function (r) { return { x: r.age, y: r.h, m: C.height.medianAt(r.sex, r.age), date: r.date }; });
               var xs = pts.map(function (p) { return p.x; });
@@ -398,16 +398,16 @@
               function px(x) { return pad + (x - xmin) / ((xmax - xmin) || 1) * (w - pad * 2); }
               function py(y) { return h - pad - (y - ymin) / ((ymax - ymin) || 1) * (h - pad * 2); }
               function path(key) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[key === 'm' ? 'x' : 'x']).toFixed(1) + ' ' + py(p[key]).toFixed(1); }).join(' '); }
-              $('hp-chart').innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="生长曲线：实测与Same-age median">' +
+              $('hp-chart').innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img" aria-label="Growth curve: measured andSame-age median">' +
                 '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="var(--color-border-strong)"/>' +
                 '<path d="' + path('m') + '" fill="none" stroke="var(--color-faint)" stroke-width="2" stroke-dasharray="5 4"/>' +
                 '<path d="' + path('y') + '" fill="none" stroke="var(--color-primary)" stroke-width="2.5"/>' +
                 pts.map(function (p) { return '<circle cx="' + px(p.x).toFixed(1) + '" cy="' + py(p.y).toFixed(1) + '" r="4" fill="var(--color-primary)"><title>' + esc(p.date) + ' · ' + U.round(p.y, 1) + 'cm</title></circle>'; }).join('') +
-                '</svg><p style="font-size:var(--text-xs);color:var(--color-muted);margin-top:4px">实线：本机记录的身高　虚线：Same-age median数参考</p>';
+                '</svg><p style="font-size:var(--text-xs);color:var(--color-muted);margin-top:4px">Solid line: height recorded on this device　Dashed line: Same-age medianmedian reference</p>';
 
               $('hp-tbody').innerHTML = list().filter(function (r) { return r.sex === sex(); }).slice(0, 50).map(function (r, i) {
                 var med = C.height.medianAt(r.sex, r.age), d = r.h - med;
-                return '<tr><td>' + esc(r.date) + '</td><td>' + U.round(r.age, 1) + ' 岁</td><td>' + U.round(r.h, 1) + ' cm</td><td>' + U.round(med, 1) + ' cm</td><td>' + (d >= 0 ? '+' : '') + U.round(d, 1) + ' cm</td><td><button type="button" class="btn btn-secondary hp-del" data-id="' + esc(r.id) + '" aria-label="Delete该记录">Delete</button></td></tr>';
+                return '<tr><td>' + esc(r.date) + '</td><td>' + U.round(r.age, 1) + ' yr</td><td>' + U.round(r.h, 1) + ' cm</td><td>' + U.round(med, 1) + ' cm</td><td>' + (d >= 0 ? '+' : '') + U.round(d, 1) + ' cm</td><td><button type="button" class="btn btn-secondary hp-del" data-id="' + esc(r.id) + '" aria-label="DeleteThis entry">Delete</button></td></tr>';
               }).join('');
             }
 
@@ -420,7 +420,7 @@
             });
             $('hp-save').addEventListener('click', function () {
               var r = read(); if (!r) return;
-              if (!Number.isFinite(r.age) || !Number.isFinite(r.current)) { alert('记录生长曲线需要填写年龄与Current身高'); return; }
+              if (!Number.isFinite(r.age) || !Number.isFinite(r.current)) { alert('recording a growth curve requires age andCurrentHeight'); return; }
               show(r);
               var entry = { id: String(Date.now()), date: r.date, sex: r.sex, age: r.age, h: r.current, target: r.target };
               C.history.add(KEY, entry, 100);
@@ -436,11 +436,11 @@
             });
             $('hp-export').addEventListener('click', function () {
               var rows = list().filter(function (r) { return r.sex === sex(); }).map(function (r) { return [r.date, r.age, r.h, U.round(C.height.medianAt(r.sex, r.age), 1), U.round(r.h - C.height.medianAt(r.sex, r.age), 1), U.round(r.target, 1)]; });
-              C.csv.download('身高记录.csv', rows, ['日期', '年龄(岁)', '身高(cm)', 'Same-age median(cm)', 'Difference(cm)', 'Mid-parental target height(cm)']);
+              C.csv.download('Height records.csv', rows, ['Date', 'Age (yr)', 'Height(cm)', 'Same-age median(cm)', 'Difference(cm)', 'Mid-parental target height(cm)']);
               U.track('export_result', { tool: 'height-predict' });
             });
             $('hp-clear').addEventListener('click', function () {
-              if (!confirm('确定Clear本机全部身高记录？')) return;
+              if (!confirm('OKClearAll local height records？')) return;
               C.history.clear(KEY); renderTrack();
             });
             renderRef();
@@ -507,7 +507,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -534,14 +534,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

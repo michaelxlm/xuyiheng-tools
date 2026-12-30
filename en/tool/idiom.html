@@ -6,7 +6,7 @@
   <title>Idiom Dictionary - Yiheng Notes</title>
   <meta name="description" content="Pinyin, meaning and origin. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="d772eca2eee0bebf">
+  <meta name="xuyiheng-source-digest" content="4b1daed8e80deb9b">
   <meta name="keywords" content="Idiom Dictionary, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/tool/idiom.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Idiom Dictionary","url":"https://xuyiheng.com/en/tool/idiom.html","description":"Pinyin, meaning and origin. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Idiom Dictionary","item":"https://xuyiheng.com/en/tool/idiom.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What if an idiom isn't found?","acceptedAnswer":{"@type":"Answer","text":"Check that it is written in the standard four-character form; some rare idioms or variant spellings may not be in the dictionary."}},{"@type":"Question","name":"What is the difference between meaning and origin?","acceptedAnswer":{"@type":"Answer","text":"The meaning explains definition and usage, while the origin notes the literary source and background story; together they give a fuller understanding."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Idiom Dictionary","url":"https://xuyiheng.com/en/tool/idiom.html","description":"Pinyin, meaning and origin. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Idiom Dictionary","item":"https://xuyiheng.com/en/tool/idiom.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What if an idiom isn’t found?","acceptedAnswer":{"@type":"Answer","text":"Check that it is written in the standard four-character form; some rare idioms or variant spellings may not be in the dictionary."}},{"@type":"Question","name":"What is the difference between meaning and origin?","acceptedAnswer":{"@type":"Answer","text":"The meaning explains definition and usage, while the origin notes the literary source and background story; together they give a fuller understanding."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -296,8 +296,8 @@
 
             function query(word) {
               word = String(word || '').trim();
-              if (!word) { alert('Please enter成语Name'); return; }
-              if (!API) { $('idi-detail').innerHTML = row('Notes', '接口脚本未加载，暂不可用'); $('idi-result').hidden = false; return; }
+              if (!word) { alert('Please enterIdiomName'); return; }
+              if (!API) { $('idi-detail').innerHTML = row('Notes', 'The API script is not loaded, temporarily unavailable'); $('idi-result').hidden = false; return; }
               var my = ++seq;
               $('idi-title').textContent = 'Looking up……'; $('idi-pinyin').textContent = ''; $('idi-detail').innerHTML = '';
               $('idi-result').hidden = false;
@@ -305,26 +305,26 @@
                 if (my !== seq) return;
                 var list = (res && res.data && res.data.list) || [];
                 if (String(res && res.code) !== '0' || !list.length) {
-                  $('idi-title').textContent = '未找到';
-                  $('idi-detail').innerHTML = row('Notes', (res && res.msg) || '词库中暂无该成语，请检查写法');
+                  $('idi-title').textContent = 'Not found';
+                  $('idi-detail').innerHTML = row('Notes', (res && res.msg) || 'This idiom is not in the dictionary, please check the spelling');
                   return;
                 }
                 var d = list[0] || {};
                 $('idi-title').textContent = d.chengyu || word;
                 $('idi-pinyin').textContent = d.pinyin || '—';
-                var detail = row('释义', d.diangu || '—') +
-                  row('出处', d.chuchu || '—') +
-                  row('例句', d.fanli || '—') +
-                  row('Pinyin首字母', d.pysx || '—');
+                var detail = row('Definition', d.diangu || '—') +
+                  row('Source', d.chuchu || '—') +
+                  row('Example', d.fanli || '—') +
+                  row('Pinyininitials', d.pysx || '—');
                 if (list.length > 1) {
-                  detail += row('其他匹配', list.slice(1, 6).map(function (x) { return x.chengyu; }).join('、'));
+                  detail += row('Other matches', list.slice(1, 6).map(function (x) { return x.chengyu; }).join(', '));
                 }
                 $('idi-detail').innerHTML = detail;
                 U.track('calc_result', { tool: 'idiom', word: word });
               }).catch(function () {
                 if (my !== seq) return;
                 $('idi-title').textContent = 'Lookup failed';
-                $('idi-detail').innerHTML = row('Notes', '网络不可用，Please try again later');
+                $('idi-detail').innerHTML = row('Notes', 'Network unavailable, Please try again later');
               });
             }
             $('idi-query').addEventListener('click', function () { query($('idi-word').value); });
@@ -339,16 +339,16 @@
           <p>Provides pinyin, meaning, origin and examples to help understand idioms accurately, for study, lesson prep and writing (data via TianAPI).</p>
           <h2 style="margin-top:1.5em">FAQ</h2>
           <details>
-            <summary>What if an idiom isn't found?</summary>
+            <summary>What if an idiom isn’t found?</summary>
             <p>Check spelling and whether it is a standard four-character form; rare idioms or variants may not be in the corpus.</p>
           </details>
           <details>
-            <summary>How do 'meaning' and 'source' differ?</summary>
+            <summary>How do ’meaning’ and ’source’ differ?</summary>
             <p>Meaning explains definition and usage; source cites the literary origin and allusion background.</p>
           </details>
           <details>
             <summary>How are polyphonic characters pronounced?</summary>
-            <p>Pinyin follows the idiom's standard reading; for single-character polyphones, use our Polyphone Lookup tool.</p>
+            <p>Pinyin follows the idiom’s standard reading; for single-character polyphones, use our Polyphone Lookup tool.</p>
           </details>
         </section>
         <section class="home-section" id="related" aria-label="Related Tools">
@@ -387,7 +387,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -414,14 +414,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-tools.min.9QT5Ei-Huz.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-tools.min.ez2k2mWBDt.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

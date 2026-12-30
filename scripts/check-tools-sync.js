@@ -187,6 +187,21 @@ function run() {
         })(doc);
       } catch (e) { errors.push('英文版 JSON-LD 解析失败：en/' + out); }
     }
+    // 英文内嵌脚本数据（工具内置语料与政策快照）不得残留中文；
+    // 仅放行汉字/成语查询类工具里作为「被查询对象」的汉字本体，界面与释义须全英文。
+    const allowed = {
+      'tool/polyphone': '行重长乐朝差着薄',
+      'tool/idiom': '一心一意画蛇添足守株待兔亡羊补牢掩耳盗铃刻舟求剑胸有成竹水滴石穿',
+      'calculator/baby-name': '睿浩宇辰泽博恒昊霖轩煜铭远翔瑞晨朗逸鸿哲婉瑶萱晴悦溪语涵萌颖芷妍若诗彤瑾昕琳悠汐',
+      'fortune/ziwei': '紫微天机太阳武曲天同廉贞天府太阴贪狼巨门天相天梁七杀破军'
+    }[r.path] || '';
+    for (const sm of html.matchAll(/(<script(?:\s[^>]*)?>)([\s\S]*?)(<\/script>)/gi)) {
+      if (/application\/ld\+json/i.test(sm[1])) continue;
+      let body = sm[2];
+      if (allowed) body = body.split('').filter((ch) => !allowed.includes(ch)).join('');
+      const hit = CJK.exec(body);
+      if (hit) errors.push('英文脚本数据残留中文：en/' + out + '（' + body.slice(Math.max(0, hit.index - 24), hit.index + 24).replace(/\s+/g, ' ') + '）');
+    }
     enCount++;
   });
 

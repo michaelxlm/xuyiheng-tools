@@ -1,121 +1,358 @@
 {
   "calculator/tax": [
-    {"q": "How is tax calculated?", "a": "Taxable income is gross income minus the basic standard deduction, employee social insurance & housing fund and special additional deductions; the applicable bracket rate then estimates the tax owed."},
-    {"q": "Do I enter special additional deductions myself?", "a": "Yes. Enter eligible amounts for child education, mortgage interest, support for elderly parents and other deductions truthfully; they directly affect the result."},
-    {"q": "Are the results accurate?", "a": "This is an estimate based on a withholding model; the final figure is determined by the tax authority after annual tax settlement."},
-    {"q": "Does it support separate taxation of year-end bonuses?", "a": "It depends on the page options. If not covered, please follow the actual policy and your tax filing."}
+    {
+      "q": "How is tax calculated?",
+      "a": "Taxable income is gross income minus the basic standard deduction, employee social insurance & housing fund and special additional deductions; the applicable bracket rate then estimates the tax owed."
+    },
+    {
+      "q": "Do I enter special additional deductions myself?",
+      "a": "Yes. Enter eligible amounts for child education, mortgage interest, support for elderly parents and other deductions truthfully; they directly affect the result."
+    },
+    {
+      "q": "Are the results accurate?",
+      "a": "This is an estimate based on a withholding model; the final figure is determined by the tax authority after annual tax settlement."
+    },
+    {
+      "q": "Does it support separate taxation of year-end bonuses?",
+      "a": "It depends on the page options. If not covered, please follow the actual policy and your tax filing."
+    }
   ],
   "calculator/unit": [
-    {"q": "Are the conversion factors exact?", "a": "Standard international conversion factors are used; temperature follows standard formulas and results are rounded to the displayed precision."},
-    {"q": "Are storage units based on 1000 or 1024?", "a": "The page distinguishes decimal (e.g. 1 KB = 1000 B) from binary (1 KiB = 1024 B); choose as needed."},
-    {"q": "Can I convert several units at once?", "a": "Typically you enter one value and choose a source and target unit for a side-by-side comparison."},
-    {"q": "Is it suitable for engineering precision?", "a": "Fine for everyday conversions; for high-precision or legal metrology, verify against authoritative factors."}
+    {
+      "q": "Are the conversion factors exact?",
+      "a": "Standard international conversion factors are used; temperature follows standard formulas and results are rounded to the displayed precision."
+    },
+    {
+      "q": "Are storage units based on 1000 or 1024?",
+      "a": "The page distinguishes decimal (e.g. 1 KB = 1000 B) from binary (1 KiB = 1024 B); choose as needed."
+    },
+    {
+      "q": "Can I convert several units at once?",
+      "a": "Typically you enter one value and choose a source and target unit for a side-by-side comparison."
+    },
+    {
+      "q": "Is it suitable for engineering precision?",
+      "a": "Fine for everyday conversions; for high-precision or legal metrology, verify against authoritative factors."
+    }
   ],
   "calculator/pension": [
-    {"q": "How is the estimate calculated?", "a": "A simplified formula uses your contribution years, contribution base and other inputs; it does not represent the actual benefit formula."},
-    {"q": "Why does it differ so much from the real payout?", "a": "Actual pensions depend on the local average wage, payout months, account balance and policy; the model can only approximate."},
-    {"q": "What do I need to enter?", "a": "Usually contribution years, contribution base or index, and retirement-related parameters."},
-    {"q": "Can I use it as a retirement finance basis?", "a": "Rough reference only; for an accurate assessment, consult the social insurance agency and a financial planner."}
+    {
+      "q": "How is the estimate calculated?",
+      "a": "A simplified formula uses your contribution years, contribution base and other inputs; it does not represent the actual benefit formula."
+    },
+    {
+      "q": "Why does it differ so much from the real payout?",
+      "a": "Actual pensions depend on the local average wage, payout months, account balance and policy; the model can only approximate."
+    },
+    {
+      "q": "What do I need to enter?",
+      "a": "Usually contribution years, contribution base or index, and retirement-related parameters."
+    },
+    {
+      "q": "Can I use it as a retirement finance basis?",
+      "a": "Rough reference only; for an accurate assessment, consult the social insurance agency and a financial planner."
+    }
   ],
   "calculator/word-count": [
-    {"q": "What is the difference between word count and character count?", "a": "Character count includes punctuation and possibly spaces; word count generally counts words or Chinese characters. Both are shown separately."},
-    {"q": "Is Chinese counted by character or by word?", "a": "Chinese is usually counted per character and English per word; follow the tool's stated convention."},
-    {"q": "Are spaces included?", "a": "That depends on whether the include-spaces option is checked on the page."},
-    {"q": "Can I use this for submission requirements?", "a": "Please follow the target platform's official count; the tool provides an approximation."}
+    {
+      "q": "What is the difference between word count and character count?",
+      "a": "Character count includes punctuation and possibly spaces; word count generally counts words or Chinese characters. Both are shown separately."
+    },
+    {
+      "q": "Is Chinese counted by character or by word?",
+      "a": "Chinese is usually counted per character and English per word; follow the tool’s stated convention."
+    },
+    {
+      "q": "Are spaces included?",
+      "a": "That depends on whether the include-spaces option is checked on the page."
+    },
+    {
+      "q": "Can I use this for submission requirements?",
+      "a": "Please follow the target platform’s official count; the tool provides an approximation."
+    }
   ],
   "calculator/timezone": [
-    {"q": "Does it account for daylight saving time?", "a": "It uses the browser's built-in IANA time zone database; when DST makes a local time nonexistent or ambiguous, you will be asked to adjust or confirm."},
-    {"q": "Which time zones are supported?", "a": "Major world cities and time zones are covered; less common regions may be absent."},
-    {"q": "Can the date roll over to another day?", "a": "Yes, cross-zone conversion can shift the date by a day; check the full date in the result. Working-hour overlap is based on the selected date in the source zone and also checks adjacent dates in the target zone."},
-    {"q": "Can I rely on it for flights or contracts?", "a": "For important times, refer to official timetables and local time zone regulations."}
+    {
+      "q": "Does it account for daylight saving time?",
+      "a": "It uses the browser’s built-in IANA time zone database; when DST makes a local time nonexistent or ambiguous, you will be asked to adjust or confirm."
+    },
+    {
+      "q": "Which time zones are supported?",
+      "a": "Major world cities and time zones are covered; less common regions may be absent."
+    },
+    {
+      "q": "Can the date roll over to another day?",
+      "a": "Yes, cross-zone conversion can shift the date by a day; check the full date in the result. Working-hour overlap is based on the selected date in the source zone and also checks adjacent dates in the target zone."
+    },
+    {
+      "q": "Can I rely on it for flights or contracts?",
+      "a": "For important times, refer to official timetables and local time zone regulations."
+    }
   ],
   "calculator/decoration": [
-    {"q": "How is the estimate calculated?", "a": "Area is multiplied by the selected unit-price tier, with materials and labor estimated separately to produce a budget range."},
-    {"q": "Why does it differ from a real quote?", "a": "Renovation costs vary widely with layout, craftsmanship, material brands and region; the tool gives a rough range, not an exact quote."},
-    {"q": "What do I need to enter?", "a": "Typically the area plus a unit-price tier or similar parameters."},
-    {"q": "Can I use the result as a contract amount?", "a": "No. Use an on-site measurement quote and a formal contract."}
+    {
+      "q": "How is the estimate calculated?",
+      "a": "Area is multiplied by the selected unit-price tier, with materials and labor estimated separately to produce a budget range."
+    },
+    {
+      "q": "Why does it differ from a real quote?",
+      "a": "Renovation costs vary widely with layout, craftsmanship, material brands and region; the tool gives a rough range, not an exact quote."
+    },
+    {
+      "q": "What do I need to enter?",
+      "a": "Typically the area plus a unit-price tier or similar parameters."
+    },
+    {
+      "q": "Can I use the result as a contract amount?",
+      "a": "No. Use an on-site measurement quote and a formal contract."
+    }
   ],
   "calculator/baby-name": [
-    {"q": "Do these names carry any guarantee or lucky meaning?", "a": "Name suggestions and meanings are for inspiration only, with no claim about destiny or fortune; naming traditions vary."},
-    {"q": "What conditions can I customize?", "a": "Usually surname, number of characters and preferred style or meaning direction."},
-    {"q": "Can I use a generated name for birth registration?", "a": "Please check that the characters are standard and not overly obscure, and follow local registration rules."},
-    {"q": "Will my inputs be leaked?", "a": "Candidates are generated locally on the page; your inputs are not uploaded."}
+    {
+      "q": "Do these names carry any guarantee or lucky meaning?",
+      "a": "Name suggestions and meanings are for inspiration only, with no claim about destiny or fortune; naming traditions vary."
+    },
+    {
+      "q": "What conditions can I customize?",
+      "a": "Usually surname, number of characters and preferred style or meaning direction."
+    },
+    {
+      "q": "Can I use a generated name for birth registration?",
+      "a": "Please check that the characters are standard and not overly obscure, and follow local registration rules."
+    },
+    {
+      "q": "Will my inputs be leaked?",
+      "a": "Candidates are generated locally on the page; your inputs are not uploaded."
+    }
   ],
   "calculator/ip-query": [
-    {"q": "Is the location accurate?", "a": "IP geolocation maps an address to a database, usually at city level, and can change with network routing; it is not a precise locator."},
-    {"q": "Whose IP data is used?", "a": "Results come from a public IP geolocation database; attribution is determined by the data provider."},
-    {"q": "Why does it show a different province or city?", "a": "With proxies, dedicated lines or IPv6 egress, the location shown is that of the exit node rather than your device."},
-    {"q": "Are my queries stored?", "a": "Lookups are for display and generally do not store the address you queried."}
+    {
+      "q": "Is the location accurate?",
+      "a": "IP geolocation maps an address to a database, usually at city level, and can change with network routing; it is not a precise locator."
+    },
+    {
+      "q": "Whose IP data is used?",
+      "a": "Results come from a public IP geolocation database; attribution is determined by the data provider."
+    },
+    {
+      "q": "Why does it show a different province or city?",
+      "a": "With proxies, dedicated lines or IPv6 egress, the location shown is that of the exit node rather than your device."
+    },
+    {
+      "q": "Are my queries stored?",
+      "a": "Lookups are for display and generally do not store the address you queried."
+    }
   ],
   "calculator/secret-message": [
-    {"q": "How does someone read my message?", "a": "The tool creates a dedicated link; share that link with the recipient to open and read it."},
-    {"q": "Is the content stored long-term?", "a": "Retention and expiry depend on the site implementation; avoid leaving sensitive information publicly available for long."},
-    {"q": "Can anyone open it?", "a": "Anyone with the link can access it, so do not share the link with unrelated people."},
-    {"q": "Is it suitable for private information?", "a": "Not recommended for passwords, ID numbers or other highly sensitive data; use your judgment."}
+    {
+      "q": "How does someone read my message?",
+      "a": "The tool creates a dedicated link; share that link with the recipient to open and read it."
+    },
+    {
+      "q": "Is the content stored long-term?",
+      "a": "Retention and expiry depend on the site implementation; avoid leaving sensitive information publicly available for long."
+    },
+    {
+      "q": "Can anyone open it?",
+      "a": "Anyone with the link can access it, so do not share the link with unrelated people."
+    },
+    {
+      "q": "Is it suitable for private information?",
+      "a": "Not recommended for passwords, ID numbers or other highly sensitive data; use your judgment."
+    }
   ],
   "calculator/size": [
-    {"q": "Are these size conversions reliable?", "a": "They are general reference charts only; brands and cuts vary significantly, so check the specific product's size chart."},
-    {"q": "What measurements should I take?", "a": "Measure chest, waist and hips and compare with actual garment measurements rather than relying only on letter sizes."},
-    {"q": "Which size systems are covered?", "a": "Common Chinese, US, EU, Japanese and Korean apparel sizes."},
-    {"q": "Does it cover children's clothing or shoes?", "a": "This page focuses on adult apparel; shoes and children's clothing use separate systems and need separate checks."}
+    {
+      "q": "Are these size conversions reliable?",
+      "a": "They are general reference charts only; brands and cuts vary significantly, so check the specific product’s size chart."
+    },
+    {
+      "q": "What measurements should I take?",
+      "a": "Measure chest, waist and hips and compare with actual garment measurements rather than relying only on letter sizes."
+    },
+    {
+      "q": "Which size systems are covered?",
+      "a": "Common Chinese, US, EU, Japanese and Korean apparel sizes."
+    },
+    {
+      "q": "Does it cover children’s clothing or shoes?",
+      "a": "This page focuses on adult apparel; shoes and children’s clothing use separate systems and need separate checks."
+    }
   ],
   "calculator/body-fat": [
-    {"q": "Which formulas are used?", "a": "BMR/TDEE uses the Mifflin-St Jeor formula, and body fat percentage uses the US Navy circumference method."},
-    {"q": "How accurate is the estimate?", "a": "Formulas give population-level estimates; individual variation and measurement error affect results, so use them for trends only."},
-    {"q": "Why does it differ from a medical checkup?", "a": "Skinfold, bioimpedance and DEXA use different conventions; the Navy method estimates from circumferences, so differences are normal."},
-    {"q": "Can I use it as a diet or fat-loss prescription?", "a": "No. TDEE is only a calorie reference; consult a professional for diet or training plans."}
+    {
+      "q": "Which formulas are used?",
+      "a": "BMR/TDEE uses the Mifflin-St Jeor formula, and body fat percentage uses the US Navy circumference method."
+    },
+    {
+      "q": "How accurate is the estimate?",
+      "a": "Formulas give population-level estimates; individual variation and measurement error affect results, so use them for trends only."
+    },
+    {
+      "q": "Why does it differ from a medical checkup?",
+      "a": "Skinfold, bioimpedance and DEXA use different conventions; the Navy method estimates from circumferences, so differences are normal."
+    },
+    {
+      "q": "Can I use it as a diet or fat-loss prescription?",
+      "a": "No. TDEE is only a calorie reference; consult a professional for diet or training plans."
+    }
   ],
   "calculator/scientific": [
-    {"q": "Do trig functions use degrees or radians?", "a": "In DEG mode, sin/cos/tan inputs are degrees; atan always takes a tangent ratio and returns the angle in the selected unit. RAD mode uses radians."},
-    {"q": "Why is factorial limited to 170?", "a": "170! is already near the maximum representable double-precision float; beyond that the result is Infinity."},
-    {"q": "Are results still accurate offline?", "a": "The local engine uses the same standard math functions as the API and produces identical results; the engine field indicates the source."}
+    {
+      "q": "Do trig functions use degrees or radians?",
+      "a": "In DEG mode, sin/cos/tan inputs are degrees; atan always takes a tangent ratio and returns the angle in the selected unit. RAD mode uses radians."
+    },
+    {
+      "q": "Why is factorial limited to 170?",
+      "a": "170! is already near the maximum representable double-precision float; beyond that the result is Infinity."
+    },
+    {
+      "q": "Are results still accurate offline?",
+      "a": "The local engine uses the same standard math functions as the API and produces identical results; the engine field indicates the source."
+    }
   ],
   "calculator/discount": [
-    {"q": "What is the difference between stacked discounts and threshold reductions?", "a": "Stacked discounts apply successive percentage discounts to the sale price, while threshold reductions subtract a fixed amount once a minimum spend is met; the tool calculates each rule separately."},
-    {"q": "How is the effective discount derived?", "a": "Final price divided by original price gives the overall discount rate for comparing different promotions."},
-    {"q": "What do I need to enter?", "a": "The original price plus discount or threshold-reduction tiers, according to the selected mode."},
-    {"q": "Does it reflect the platform's actual checkout price?", "a": "No. The final e-commerce checkout price prevails; the tool only estimates based on your inputs."}
+    {
+      "q": "What is the difference between stacked discounts and threshold reductions?",
+      "a": "Stacked discounts apply successive percentage discounts to the sale price, while threshold reductions subtract a fixed amount once a minimum spend is met; the tool calculates each rule separately."
+    },
+    {
+      "q": "How is the effective discount derived?",
+      "a": "Final price divided by original price gives the overall discount rate for comparing different promotions."
+    },
+    {
+      "q": "What do I need to enter?",
+      "a": "The original price plus discount or threshold-reduction tiers, according to the selected mode."
+    },
+    {
+      "q": "Does it reflect the platform’s actual checkout price?",
+      "a": "No. The final e-commerce checkout price prevails; the tool only estimates based on your inputs."
+    }
   ],
   "calculator/date-calc": [
-    {"q": "Which calendar is used?", "a": "Gregorian calendar rules including leap years; for lunar dates, consult an authoritative lunar calendar."},
-    {"q": "Does the day interval include both endpoints?", "a": "The page distinguishes elapsed days from inclusive days; choose the result that fits your need."},
-    {"q": "What year range is supported?", "a": "Common year ranges are supported; extreme or very distant dates may be limited by browser date implementation."},
-    {"q": "Can I use it for legal or contract deadlines?", "a": "Date calculation is for reference only; formal agreements and professional calculation govern legal deadlines."}
+    {
+      "q": "Which calendar is used?",
+      "a": "Gregorian calendar rules including leap years; for lunar dates, consult an authoritative lunar calendar."
+    },
+    {
+      "q": "Does the day interval include both endpoints?",
+      "a": "The page distinguishes elapsed days from inclusive days; choose the result that fits your need."
+    },
+    {
+      "q": "What year range is supported?",
+      "a": "Common year ranges are supported; extreme or very distant dates may be limited by browser date implementation."
+    },
+    {
+      "q": "Can I use it for legal or contract deadlines?",
+      "a": "Date calculation is for reference only; formal agreements and professional calculation govern legal deadlines."
+    }
   ],
   "calculator/prepay": [
-    {"q": "Which repayment methods are supported?", "a": "Equal principal and interest (annuity) and equal principal; their remaining principal and interest structures differ."},
-    {"q": "How is interest saved calculated?", "a": "It compares total interest with and without prepayment using your entered rate and remaining term."},
-    {"q": "Is the calculation exact?", "a": "It assumes the rate and periods you enter; actual results depend on contract rate, penalties and bank rules."},
-    {"q": "Should I prepay my mortgage?", "a": "Consider opportunity cost of capital, interest rate and personal finances; the tool provides numbers only."}
+    {
+      "q": "Which repayment methods are supported?",
+      "a": "Equal principal and interest (annuity) and equal principal; their remaining principal and interest structures differ."
+    },
+    {
+      "q": "How is interest saved calculated?",
+      "a": "It compares total interest with and without prepayment using your entered rate and remaining term."
+    },
+    {
+      "q": "Is the calculation exact?",
+      "a": "It assumes the rate and periods you enter; actual results depend on contract rate, penalties and bank rules."
+    },
+    {
+      "q": "Should I prepay my mortgage?",
+      "a": "Consider opportunity cost of capital, interest rate and personal finances; the tool provides numbers only."
+    }
   ],
   "calculator/social-insurance": [
-    {"q": "How is it calculated?", "a": "The contribution base is multiplied by each insurance and housing fund rate to obtain employee and employer contributions separately."},
-    {"q": "Which rates are used?", "a": "Rates and base caps vary by region; the tool provides editable or default tiers, so verify local standards."},
-    {"q": "Why does it differ from my payslip?", "a": "Actual contributions depend on local base limits, rate adjustments and declaration rules, so estimates may differ."},
-    {"q": "Can I use it for reimbursement or residency applications?", "a": "No. Benefits and eligibility are determined by the social insurance and housing fund agencies."}
+    {
+      "q": "How is it calculated?",
+      "a": "The contribution base is multiplied by each insurance and housing fund rate to obtain employee and employer contributions separately."
+    },
+    {
+      "q": "Which rates are used?",
+      "a": "Rates and base caps vary by region; the tool provides editable or default tiers, so verify local standards."
+    },
+    {
+      "q": "Why does it differ from my payslip?",
+      "a": "Actual contributions depend on local base limits, rate adjustments and declaration rules, so estimates may differ."
+    },
+    {
+      "q": "Can I use it for reimbursement or residency applications?",
+      "a": "No. Benefits and eligibility are determined by the social insurance and housing fund agencies."
+    }
   ],
   "calculator/due-date": [
-    {"q": "Which algorithm is used?", "a": "Naegele's rule: add approximately 280 days (10 obstetric months) to the first day of the last menstrual period and adjust for your cycle length."},
-    {"q": "What if my cycle is not 28 days?", "a": "You can enter your personal cycle length for correction; longer or shorter cycles shift the estimated due date accordingly."},
-    {"q": "Will the baby be born exactly on that date?", "a": "Not necessarily; birth within two weeks before or after the estimated due date is normal."},
-    {"q": "Can it replace prenatal checkups?", "a": "No. Gestational age and due date should be confirmed by your doctor's ultrasound."}
+    {
+      "q": "Which algorithm is used?",
+      "a": "Naegele’s rule: add approximately 280 days (10 obstetric months) to the first day of the last menstrual period and adjust for your cycle length."
+    },
+    {
+      "q": "What if my cycle is not 28 days?",
+      "a": "You can enter your personal cycle length for correction; longer or shorter cycles shift the estimated due date accordingly."
+    },
+    {
+      "q": "Will the baby be born exactly on that date?",
+      "a": "Not necessarily; birth within two weeks before or after the estimated due date is normal."
+    },
+    {
+      "q": "Can it replace prenatal checkups?",
+      "a": "No. Gestational age and due date should be confirmed by your doctor’s ultrasound."
+    }
   ],
   "calculator/pace": [
-    {"q": "What do the three modes calculate?", "a": "Distance ÷ time gives pace; distance + pace estimates finish time; time + pace derives distance."},
-    {"q": "What unit is pace shown in?", "a": "Usually minutes:seconds per kilometer, with an optional speed conversion."},
-    {"q": "Does it account for elevation?", "a": "No. It assumes an ideal flat course, ignoring terrain, weather and fatigue."},
-    {"q": "Is it a guaranteed race pace?", "a": "No. Actual pace depends on condition; the tool is for goal planning."}
+    {
+      "q": "What do the three modes calculate?",
+      "a": "Distance ÷ time gives pace; distance + pace estimates finish time; time + pace derives distance."
+    },
+    {
+      "q": "What unit is pace shown in?",
+      "a": "Usually minutes:seconds per kilometer, with an optional speed conversion."
+    },
+    {
+      "q": "Does it account for elevation?",
+      "a": "No. It assumes an ideal flat course, ignoring terrain, weather and fatigue."
+    },
+    {
+      "q": "Is it a guaranteed race pace?",
+      "a": "No. Actual pace depends on condition; the tool is for goal planning."
+    }
   ],
   "calculator/pet-age": [
-    {"q": "Is there a scientific basis for the conversion?", "a": "The human-year comparison is a popular approximation; cats and dogs do not age linearly every year, so it mainly helps understand life stages."},
-    {"q": "Are cats and dogs converted the same way?", "a": "No. Dogs are also affected by size and breed; the tool uses the corresponding common convention for the selected species."},
-    {"q": "What do I need to enter?", "a": "Pet species (cat or dog) and actual age; some conventions also consider body size."},
-    {"q": "Can it guide feeding or medical care?", "a": "Reference only; consult a veterinarian for health and feeding advice."}
+    {
+      "q": "Is there a scientific basis for the conversion?",
+      "a": "The human-year comparison is a popular approximation; cats and dogs do not age linearly every year, so it mainly helps understand life stages."
+    },
+    {
+      "q": "Are cats and dogs converted the same way?",
+      "a": "No. Dogs are also affected by size and breed; the tool uses the corresponding common convention for the selected species."
+    },
+    {
+      "q": "What do I need to enter?",
+      "a": "Pet species (cat or dog) and actual age; some conventions also consider body size."
+    },
+    {
+      "q": "Can it guide feeding or medical care?",
+      "a": "Reference only; consult a veterinarian for health and feeding advice."
+    }
   ],
   "calculator/percentage": [
-    {"q": "How is growth rate calculated?", "a": "Growth rate = (new value − original value) ÷ original value × 100%; a negative value indicates a decline."},
-    {"q": "What is the difference between share and percentage value?", "a": "A share is part divided by a whole; a percentage value is a number multiplied by a given percentage rate."},
-    {"q": "Do I need to watch out for division by zero?", "a": "The original value or the whole used as divisor cannot be 0; otherwise no result can be computed."},
-    {"q": "Are the results precise?", "a": "Arithmetic is exact; decimal inputs may be rounded for display according to the page rules."}
+    {
+      "q": "How is growth rate calculated?",
+      "a": "Growth rate = (new value − original value) ÷ original value × 100%; a negative value indicates a decline."
+    },
+    {
+      "q": "What is the difference between share and percentage value?",
+      "a": "A share is part divided by a whole; a percentage value is a number multiplied by a given percentage rate."
+    },
+    {
+      "q": "Do I need to watch out for division by zero?",
+      "a": "The original value or the whole used as divisor cannot be 0; otherwise no result can be computed."
+    },
+    {
+      "q": "Are the results precise?",
+      "a": "Arithmetic is exact; decimal inputs may be rounded for display according to the page rules."
+    }
   ]
 }

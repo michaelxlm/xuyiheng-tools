@@ -1,107 +1,320 @@
 {
   "tool/polyphone": [
-    {"q": "How many characters can I look up at once?", "a": "Enter one Chinese character at a time; polyphone readings depend on the specific word, so character-by-character lookup gives the clearest examples."},
-    {"q": "What do the parentheses in the results mean?", "a": "Parentheses show the actual pronunciation of that character in the given word, e.g. '银行（háng）' means '行' is read háng in '银行'."}
+    {
+      "q": "How many characters can I look up at once?",
+      "a": "Enter one Chinese character at a time; polyphone readings depend on the specific word, so character-by-character lookup gives the clearest examples."
+    },
+    {
+      "q": "What do the parentheses in the results mean?",
+      "a": "Parentheses show the actual pronunciation of that character in the given word, e.g. ’银行（háng）’ means ’行’ is read háng in ’银行’."
+    }
   ],
   "lotto": [
-    {"q": "Can this tool predict winning numbers?", "a": "No. Each draw is an independent random event and no one can know the outcome in advance; this page only shows historical statistics and random picks for entertainment, not as a basis for decisions."},
-    {"q": "How does Smart Pick work?", "a": "The default Shape-matched strategy samples uniformly without replacement following the random process of real draws, applying no frequency, omission or shape bias, so the generated numbers' sum, odd/even, three-zone ratio, consecutive pairs, AC and other nine shape features match historical draws. The Shape fit (TV) panel quantifies the distance and also shows a pure-random baseline TV for the same number of tickets and the strategy TV ÷ baseline TV ratio (≈1 means no systematic bias, avoiding misreading absolute TV across sample sizes). Hot, Cold, Balanced and Prize-weighted are retained entertainment preference strategies that shift number bias away from the true distribution. All strategies deduplicate generated tickets and cannot change each number's true random chance; results are for entertainment only, and the backtest module compares strategies under identical conditions."},
-    {"q": "Why does Shape-matched use uniform sampling rather than hot/cold algorithms?", "a": "Because every number is equally likely in each draw: over the long run each red ball appears at 6/33 and each blue ball at 1/16. Weighting by recent frequency or omission treats random fluctuation as a pattern and pushes the distribution away from real draws (noticeably increasing shape-fit TV). Uniform sampling is the unbiased way to make generated tickets statistically resemble real ones; it improves shape similarity only, not — and cannot improve — winning odds."},
-    {"q": "What does Backtest do?", "a": "Backtest trains on past draws and evaluates the next draw step by step, comparing the strategy under test with pure Quick Pick under identical conditions, reporting the difference in average hits with a 95% confidence interval and the shape-fit TV across nine features. First entering Backtest shows a fixed split example: trained on older draws and tested on newer ones, contrasting pure random, Shape-matched, Balanced, Cold and Prize-weighted strategies alongside the exact theoretical expectation. Clicking Run backtest performs the full sliding-window test. Since every combination is equally likely, any single ticket expects 36/33 ≈ 1.091 red-ball hits regardless of which numbers you choose; conclusions come from the measured data with no preset outcome, and the module is for understanding statistical principles only."},
-    {"q": "What do 'omission' and 'heat' mean?", "a": "Heat is the frequency share of a number within the selected range; omission is the number of draws since a number was last drawn. Both are objective descriptions of past data and do not predict future trends."},
-    {"q": "Where does the data come from and how often is it updated?", "a": "Historical draw data comes from public sources and is refreshed with static site builds; the first screen uses a same-origin snapshot, then silently fetches the latest draws from the public endpoint and redraws (keeping the snapshot if unreachable), with the data age shown at the top. Data is for analysis and display; official announcements are authoritative."},
-    {"q": "What are the Double Color Ball picking rules?", "a": "Choose 6 distinct red balls from 01–33 and 1 blue ball from 01–16 to form one ticket. The tool generates numbers under these rules."},
-    {"q": "Are generated numbers recorded or uploaded?", "a": "No. Picking and statistics run entirely in your browser; nothing is uploaded, saved or tied to an account."},
-    {"q": "What are the winning probabilities by prize tier?", "a": "Single-ticket theoretical odds are derived exactly from combinations, as listed in the Prize probabilities table: first prize ≈ 1 in 17.72 million, second ≈ 1 in 1.18 million, third ≈ 1 in 109,000, fourth ≈ 1 in 2,300, fifth ≈ 1 in 129, sixth ≈ 1 in 17; any prize ≈ 1 in 15. Draws are independent and these odds are constant every draw; past trends cannot change them."},
-    {"q": "Can I copy or export the generated numbers?", "a": "Yes, both with format switching. Copy all numbers in Quick Pick and Smart Pick offers three formats: numbers only (spaces + | separator), with ticket numbers, and comma separated; switching formats does not regenerate numbers. The red and blue trend charts each have an Export CSV button controlled by the unified CSV format setting: full landing matrix lists 01–33 (blue 01–16) hits per draw plus sum, odd/even, span and zone-ratio summary columns, while drawn numbers only (compact) lists 6 red + 1 blue per draw (blue chart lists only the blue ball). Both export the current range (up to the latest 500 draws) with a UTF-8 BOM for direct Excel opening. Copy and export run locally in your browser with no upload."},
-    {"q": "What do the trend chart color modes mean?", "a": "Four column-background modes are available above the red-ball chart: Three zones colors 01–11 / 12–22 / 23–33, Odd/even colors by parity, 012 residue colors by number mod 3, and None disables shading. Switching applies to both red and blue charts, with a legend below the buttons. Background colors only mark column attributes and are unrelated to actual drawn numbers (solid red/blue cells); they aid reading of the historical matrix and carry no predictive meaning."},
-    {"q": "Any reminders for responsible play?", "a": "Lotteries are for public benefit and entertainment, with extremely low odds per ticket; spend within your means, avoid obsession, and minors must not purchase tickets."}
+    {
+      "q": "Can this tool predict winning numbers?",
+      "a": "No. Each draw is an independent random event and no one can know the outcome in advance; this page only shows historical statistics and random picks for entertainment, not as a basis for decisions."
+    },
+    {
+      "q": "How does Smart Pick work?",
+      "a": "The default Shape-matched strategy samples uniformly without replacement following the random process of real draws, applying no frequency, omission or shape bias, so the generated numbers’ sum, odd/even, three-zone ratio, consecutive pairs, AC and other nine shape features match historical draws. The Shape fit (TV) panel quantifies the distance and also shows a pure-random baseline TV for the same number of tickets and the strategy TV ÷ baseline TV ratio (≈1 means no systematic bias, avoiding misreading absolute TV across sample sizes). Hot, Cold, Balanced and Prize-weighted are retained entertainment preference strategies that shift number bias away from the true distribution. All strategies deduplicate generated tickets and cannot change each number’s true random chance; results are for entertainment only, and the backtest module compares strategies under identical conditions."
+    },
+    {
+      "q": "Why does Shape-matched use uniform sampling rather than hot/cold algorithms?",
+      "a": "Because every number is equally likely in each draw: over the long run each red ball appears at 6/33 and each blue ball at 1/16. Weighting by recent frequency or omission treats random fluctuation as a pattern and pushes the distribution away from real draws (noticeably increasing shape-fit TV). Uniform sampling is the unbiased way to make generated tickets statistically resemble real ones; it improves shape similarity only, not — and cannot improve — winning odds."
+    },
+    {
+      "q": "What does Backtest do?",
+      "a": "Backtest trains on past draws and evaluates the next draw step by step, comparing the strategy under test with pure Quick Pick under identical conditions, reporting the difference in average hits with a 95% confidence interval and the shape-fit TV across nine features. First entering Backtest shows a fixed split example: trained on older draws and tested on newer ones, contrasting pure random, Shape-matched, Balanced, Cold and Prize-weighted strategies alongside the exact theoretical expectation. Clicking Run backtest performs the full sliding-window test. Since every combination is equally likely, any single ticket expects 36/33 ≈ 1.091 red-ball hits regardless of which numbers you choose; conclusions come from the measured data with no preset outcome, and the module is for understanding statistical principles only."
+    },
+    {
+      "q": "What do ’omission’ and ’heat’ mean?",
+      "a": "Heat is the frequency share of a number within the selected range; omission is the number of draws since a number was last drawn. Both are objective descriptions of past data and do not predict future trends."
+    },
+    {
+      "q": "Where does the data come from and how often is it updated?",
+      "a": "Historical draw data comes from public sources and is refreshed with static site builds; the first screen uses a same-origin snapshot, then silently fetches the latest draws from the public endpoint and redraws (keeping the snapshot if unreachable), with the data age shown at the top. Data is for analysis and display; official announcements are authoritative."
+    },
+    {
+      "q": "What are the Double Color Ball picking rules?",
+      "a": "Choose 6 distinct red balls from 01–33 and 1 blue ball from 01–16 to form one ticket. The tool generates numbers under these rules."
+    },
+    {
+      "q": "Are generated numbers recorded or uploaded?",
+      "a": "No. Picking and statistics run entirely in your browser; nothing is uploaded, saved or tied to an account."
+    },
+    {
+      "q": "What are the winning probabilities by prize tier?",
+      "a": "Single-ticket theoretical odds are derived exactly from combinations, as listed in the Prize probabilities table: first prize ≈ 1 in 17.72 million, second ≈ 1 in 1.18 million, third ≈ 1 in 109,000, fourth ≈ 1 in 2,300, fifth ≈ 1 in 129, sixth ≈ 1 in 17; any prize ≈ 1 in 15. Draws are independent and these odds are constant every draw; past trends cannot change them."
+    },
+    {
+      "q": "Can I copy or export the generated numbers?",
+      "a": "Yes, both with format switching. Copy all numbers in Quick Pick and Smart Pick offers three formats: numbers only (spaces + | separator), with ticket numbers, and comma separated; switching formats does not regenerate numbers. The red and blue trend charts each have an Export CSV button controlled by the unified CSV format setting: full landing matrix lists 01–33 (blue 01–16) hits per draw plus sum, odd/even, span and zone-ratio summary columns, while drawn numbers only (compact) lists 6 red + 1 blue per draw (blue chart lists only the blue ball). Both export the current range (up to the latest 500 draws) with a UTF-8 BOM for direct Excel opening. Copy and export run locally in your browser with no upload."
+    },
+    {
+      "q": "What do the trend chart color modes mean?",
+      "a": "Four column-background modes are available above the red-ball chart: Three zones colors 01–11 / 12–22 / 23–33, Odd/even colors by parity, 012 residue colors by number mod 3, and None disables shading. Switching applies to both red and blue charts, with a legend below the buttons. Background colors only mark column attributes and are unrelated to actual drawn numbers (solid red/blue cells); they aid reading of the historical matrix and carry no predictive meaning."
+    },
+    {
+      "q": "Any reminders for responsible play?",
+      "a": "Lotteries are for public benefit and entertainment, with extremely low odds per ticket; spend within your means, avoid obsession, and minors must not purchase tickets."
+    }
   ],
   "fortune/bazi": [
-    {"q": "Does the year pillar change at Spring Festival or Start of Spring?", "a": "This tool changes the year pillar at Start of Spring (around February 4), the common convention in BaZi; for people born around that date, results differ by one to several days from the lunar New Year convention."},
-    {"q": "How precise are solar-term boundaries?", "a": "Year and month pillars use lunar-javascript 1.7.3 solar-term tables with exact timestamps to the second, while birth input is precise to the minute. If the birth minute may cross a solar term, or the birth hour is unknown on a day with a solar term, candidates on both sides are listed rather than claiming a unique chart."},
-    {"q": "How are the five elements' strengths calculated?", "a": "Hidden stems in earthly branches are weighted 60/30/10 for main/middle/residual qi, combined with heavenly stem weights to compare same-side and opposing-side forces along with season, root and influence factors; this is a structured display only, not any judgment of actual destiny."},
-    {"q": "Where should I start reading my first BaZi chart?", "a": "Start with the plain-language guide at the top, then read the chart core, overall tendency, pattern and current stage in order; the four pillars, hidden stems and symbolic stars are calculation details you need not master all at once."},
-    {"q": "If an element is missing, should I try to supplement it?", "a": "No. Element counts and favorable elements are traditional structural rules, not a shopping or life-adjustment checklist; avoid purchasing items or scheduling major events based on them."},
-    {"q": "What happens to the information I submit?", "a": "By default no record is kept and birth details are used only for this chart. Only if you actively opt in is a record stored on the server for at most 24 hours; the deletion token lives only in this page's memory and cannot be used after closing or refreshing. Birth details are not written into the URL, browser storage or analytics events."}
+    {
+      "q": "Does the year pillar change at Spring Festival or Start of Spring?",
+      "a": "This tool changes the year pillar at Start of Spring (around February 4), the common convention in BaZi; for people born around that date, results differ by one to several days from the lunar New Year convention."
+    },
+    {
+      "q": "How precise are solar-term boundaries?",
+      "a": "Year and month pillars use lunar-javascript 1.7.3 solar-term tables with exact timestamps to the second, while birth input is precise to the minute. If the birth minute may cross a solar term, or the birth hour is unknown on a day with a solar term, candidates on both sides are listed rather than claiming a unique chart."
+    },
+    {
+      "q": "How are the five elements’ strengths calculated?",
+      "a": "Hidden stems in earthly branches are weighted 60/30/10 for main/middle/residual qi, combined with heavenly stem weights to compare same-side and opposing-side forces along with season, root and influence factors; this is a structured display only, not any judgment of actual destiny."
+    },
+    {
+      "q": "Where should I start reading my first BaZi chart?",
+      "a": "Start with the plain-language guide at the top, then read the chart core, overall tendency, pattern and current stage in order; the four pillars, hidden stems and symbolic stars are calculation details you need not master all at once."
+    },
+    {
+      "q": "If an element is missing, should I try to supplement it?",
+      "a": "No. Element counts and favorable elements are traditional structural rules, not a shopping or life-adjustment checklist; avoid purchasing items or scheduling major events based on them."
+    },
+    {
+      "q": "What happens to the information I submit?",
+      "a": "By default no record is kept and birth details are used only for this chart. Only if you actively opt in is a record stored on the server for at most 24 hours; the deletion token lives only in this page’s memory and cannot be used after closing or refreshing. Birth details are not written into the URL, browser storage or analytics events."
+    }
   ],
   "fortune/ziwei": [
-    {"q": "Do I need a lunar birthday?", "a": "No. Enter your Gregorian birthday; the backend converts it to the lunar month, day and hour using lunar tables (1900–2050) before constructing the chart."},
-    {"q": "How are the Ming and Shen palaces determined?", "a": "Count forward from the Yin palace to the birth month, then count backward from that palace by the birth hour for the Ming palace and forward for the Shen palace; this is the common convention used on this page."},
-    {"q": "Which stars are included?", "a": "The 14 major stars, four auxiliaries (Chang/Qu, Zuo/You), six adversities (Lu Cun, Yang Tuo, Huo Ling, Kong Jie) and miscellaneous stars such as Luan Xi, Ma, Xing, Yao, Jie, Tai Fu and Feng Gao, with brightness grades, major luck periods and stem transformations; Tian Kui/Tian Yue and annual transient stars are omitted, making it a verifiable simplified chart."},
-    {"q": "Where should I start reading my first Zi Wei chart?", "a": "Read the main star of the Ming palace and current luck period in the plain-language guide, then the Ming, Wealth, Career and Travel palaces (the central four), and finally expand the twelve palaces as interested."},
-    {"q": "Do brightness, adverse stars or transformation stars mean good or bad?", "a": "No. Brightness describes a star's positional state, adverse stars are variables to note, and a prohibition transformation marks topics you tend to focus on or worry about; none alone determines fortune."},
-    {"q": "Can I use the chart to make decisions?", "a": "No. Zi Wei Dou Shu is traditional culture and folklore speculation with no scientific basis; do not make major decisions based on it."}
+    {
+      "q": "Do I need a lunar birthday?",
+      "a": "No. Enter your Gregorian birthday; the backend converts it to the lunar month, day and hour using lunar tables (1900–2050) before constructing the chart."
+    },
+    {
+      "q": "How are the Ming and Shen palaces determined?",
+      "a": "Count forward from the Yin palace to the birth month, then count backward from that palace by the birth hour for the Ming palace and forward for the Shen palace; this is the common convention used on this page."
+    },
+    {
+      "q": "Which stars are included?",
+      "a": "The 14 major stars, four auxiliaries (Chang/Qu, Zuo/You), six adversities (Lu Cun, Yang Tuo, Huo Ling, Kong Jie) and miscellaneous stars such as Luan Xi, Ma, Xing, Yao, Jie, Tai Fu and Feng Gao, with brightness grades, major luck periods and stem transformations; Tian Kui/Tian Yue and annual transient stars are omitted, making it a verifiable simplified chart."
+    },
+    {
+      "q": "Where should I start reading my first Zi Wei chart?",
+      "a": "Read the main star of the Ming palace and current luck period in the plain-language guide, then the Ming, Wealth, Career and Travel palaces (the central four), and finally expand the twelve palaces as interested."
+    },
+    {
+      "q": "Do brightness, adverse stars or transformation stars mean good or bad?",
+      "a": "No. Brightness describes a star’s positional state, adverse stars are variables to note, and a prohibition transformation marks topics you tend to focus on or worry about; none alone determines fortune."
+    },
+    {
+      "q": "Can I use the chart to make decisions?",
+      "a": "No. Zi Wei Dou Shu is traditional culture and folklore speculation with no scientific basis; do not make major decisions based on it."
+    }
   ],
   "fortune/natal": [
-    {"q": "What information is required?", "a": "Birth date, exact time, birthplace longitude/latitude and an IANA time zone (e.g. Asia/Shanghai). More accurate time gives more reliable Ascendant and Moon positions; when time is unknown, only date-level planets are charted without Ascendant or houses."},
-    {"q": "How are time zones and daylight saving handled?", "a": "Local time is resolved to UTC using historical IANA rules. If local time falls in a DST spring-forward gap, candidates before and after the gap are offered; if it occurs twice, you are asked to confirm the first or second occurrence."},
-    {"q": "Which algorithm is used?", "a": "The backend computes geocentric ecliptic longitudes from JPL approximate Keplerian elements, uses a low-precision lunar series for the Moon, derives Ascendant and Midheaven from sidereal time and latitude, uses whole-sign houses, and lists major aspects and element distribution."},
-    {"q": "How accurate is it?", "a": "Suitable for an overview of signs and houses; valid for 1800–2050, and critical degrees (0–1°) may fall into an adjacent sign due to birth-time error or algorithmic simplification."},
-    {"q": "Where should I start reading my first natal chart?", "a": "Verify your birth time first, then form an overall impression from the Sun, Moon and Ascendant, look at houses with multiple planets, and finally read aspects and empty houses; there is no need to memorize every term at once."},
-    {"q": "Do squares, oppositions, retrogrades or empty houses mean bad luck?", "a": "No. Squares and oppositions describe tension between themes, retrograde is an apparent motion phenomenon, and an empty house simply has no planet placed in it; none is a fortune judgment or event prediction."},
-    {"q": "Is astrology scientifically grounded?", "a": "No. Charts are entertainment and cultural content and must not be used for medical, investment, career or other major decisions."},
-    {"q": "Is my birth information saved?", "a": "By default no record is kept and birth details are used only for this chart. Only if you actively opt in is a record stored on the server for at most 24 hours; the deletion token lives only in this page's memory. Birth details are not written into the URL, browser storage or analytics events."}
+    {
+      "q": "What information is required?",
+      "a": "Birth date, exact time, birthplace longitude/latitude and an IANA time zone (e.g. Asia/Shanghai). More accurate time gives more reliable Ascendant and Moon positions; when time is unknown, only date-level planets are charted without Ascendant or houses."
+    },
+    {
+      "q": "How are time zones and daylight saving handled?",
+      "a": "Local time is resolved to UTC using historical IANA rules. If local time falls in a DST spring-forward gap, candidates before and after the gap are offered; if it occurs twice, you are asked to confirm the first or second occurrence."
+    },
+    {
+      "q": "Which algorithm is used?",
+      "a": "The backend computes geocentric ecliptic longitudes from JPL approximate Keplerian elements, uses a low-precision lunar series for the Moon, derives Ascendant and Midheaven from sidereal time and latitude, uses whole-sign houses, and lists major aspects and element distribution."
+    },
+    {
+      "q": "How accurate is it?",
+      "a": "Suitable for an overview of signs and houses; valid for 1800–2050, and critical degrees (0–1°) may fall into an adjacent sign due to birth-time error or algorithmic simplification."
+    },
+    {
+      "q": "Where should I start reading my first natal chart?",
+      "a": "Verify your birth time first, then form an overall impression from the Sun, Moon and Ascendant, look at houses with multiple planets, and finally read aspects and empty houses; there is no need to memorize every term at once."
+    },
+    {
+      "q": "Do squares, oppositions, retrogrades or empty houses mean bad luck?",
+      "a": "No. Squares and oppositions describe tension between themes, retrograde is an apparent motion phenomenon, and an empty house simply has no planet placed in it; none is a fortune judgment or event prediction."
+    },
+    {
+      "q": "Is astrology scientifically grounded?",
+      "a": "No. Charts are entertainment and cultural content and must not be used for medical, investment, career or other major decisions."
+    },
+    {
+      "q": "Is my birth information saved?",
+      "a": "By default no record is kept and birth details are used only for this chart. Only if you actively opt in is a record stored on the server for at most 24 hours; the deletion token lives only in this page’s memory. Birth details are not written into the URL, browser storage or analytics events."
+    }
   ],
   "fortune/horoscope": [
-    {"q": "Where does the horoscope data come from?", "a": "It is derived by fixed rule tables from the approximate ecliptic longitudes of ten celestial bodies on the selected date and their aspects (conjunction, sextile, square, trine, opposition) to your Sun sign midpoint; the same date and sign give stable results, a request is sent only after you click, and no record is kept by default."},
-    {"q": "Do results change from day to day?", "a": "Yes. Transiting planets move daily (the Moon about 13° per day), producing different aspect combinations and star ratings."},
-    {"q": "Can I use it to make decisions?", "a": "No. It is pure entertainment with no causal link to real events."},
-    {"q": "What do star ratings and percentages mean?", "a": "Stars compress rule-based results into 1–5 stars and percentages are visual progress bars; neither is a probability of good luck or of any specific event."},
-    {"q": "How should I read my first horoscope?", "a": "Read the plain-language guide first, note standout areas and areas to slow down, then pick one small concrete action from the suggestions. Never postpone necessary communication, work or medical care because of a low rating."},
-    {"q": "Are my queries recorded?", "a": "The selected sign and date are used only for this calculation and sent to the backend; no result is saved by default, and sign/date are not written to the URL, localStorage or analytics events, with no identity information collected."}
+    {
+      "q": "Where does the horoscope data come from?",
+      "a": "It is derived by fixed rule tables from the approximate ecliptic longitudes of ten celestial bodies on the selected date and their aspects (conjunction, sextile, square, trine, opposition) to your Sun sign midpoint; the same date and sign give stable results, a request is sent only after you click, and no record is kept by default."
+    },
+    {
+      "q": "Do results change from day to day?",
+      "a": "Yes. Transiting planets move daily (the Moon about 13° per day), producing different aspect combinations and star ratings."
+    },
+    {
+      "q": "Can I use it to make decisions?",
+      "a": "No. It is pure entertainment with no causal link to real events."
+    },
+    {
+      "q": "What do star ratings and percentages mean?",
+      "a": "Stars compress rule-based results into 1–5 stars and percentages are visual progress bars; neither is a probability of good luck or of any specific event."
+    },
+    {
+      "q": "How should I read my first horoscope?",
+      "a": "Read the plain-language guide first, note standout areas and areas to slow down, then pick one small concrete action from the suggestions. Never postpone necessary communication, work or medical care because of a low rating."
+    },
+    {
+      "q": "Are my queries recorded?",
+      "a": "The selected sign and date are used only for this calculation and sent to the backend; no result is saved by default, and sign/date are not written to the URL, localStorage or analytics events, with no identity information collected."
+    }
   ],
   "fortune/zodiac-match": [
-    {"q": "Is the zodiac based on the lunar or Gregorian year?", "a": "The backend takes the earthly branch of the lunar year's stem-branch; use the lunar calendar for those born around Start of Spring or Spring Festival."},
-    {"q": "What does the score represent?", "a": "It is only a quantified display of traditional harmony/clash relations, not a compatibility measurement and with no scientific basis."},
-    {"q": "Which relationships are included?", "a": "Six Harmonies, Three Harmonies, Six Clashes, Three Punishments (including grace-less, power-based, rudeness and self-punishment categories), Six Harms, Six Breakages, plus heavenly-stem combinations/clashes, Na Yin element interactions and the year's Tai Sui relation."},
-    {"q": "How should I read my first compatibility result?", "a": "Read the relationship tags and communication advice in the plain-language guide first, then the reference scores for love, friendship and cooperation; one actionable way to get along is more useful than fixating on the overall score."},
-    {"q": "Does a high score guarantee compatibility?", "a": "No. Scores only quantify traditional harmony/clash rules; high-scoring pairs still need communication and low-scoring pairs can get along well, so this cannot predict relationships or marriage."},
-    {"q": "Can it judge a relationship or marriage?", "a": "No. Relationship quality depends on the people and how they interact; this page is folklore entertainment only."}
+    {
+      "q": "Is the zodiac based on the lunar or Gregorian year?",
+      "a": "The backend takes the earthly branch of the lunar year’s stem-branch; use the lunar calendar for those born around Start of Spring or Spring Festival."
+    },
+    {
+      "q": "What does the score represent?",
+      "a": "It is only a quantified display of traditional harmony/clash relations, not a compatibility measurement and with no scientific basis."
+    },
+    {
+      "q": "Which relationships are included?",
+      "a": "Six Harmonies, Three Harmonies, Six Clashes, Three Punishments (including grace-less, power-based, rudeness and self-punishment categories), Six Harms, Six Breakages, plus heavenly-stem combinations/clashes, Na Yin element interactions and the year’s Tai Sui relation."
+    },
+    {
+      "q": "How should I read my first compatibility result?",
+      "a": "Read the relationship tags and communication advice in the plain-language guide first, then the reference scores for love, friendship and cooperation; one actionable way to get along is more useful than fixating on the overall score."
+    },
+    {
+      "q": "Does a high score guarantee compatibility?",
+      "a": "No. Scores only quantify traditional harmony/clash rules; high-scoring pairs still need communication and low-scoring pairs can get along well, so this cannot predict relationships or marriage."
+    },
+    {
+      "q": "Can it judge a relationship or marriage?",
+      "a": "No. Relationship quality depends on the people and how they interact; this page is folklore entertainment only."
+    }
   ],
   "fortune/tarot": [
-    {"q": "Are the card draws random?", "a": "They use secure randomness: the backend generates a 256-bit seed with crypto and shuffles the full 78-card deck via a SHA-256 counter stream; the same seed and spread always produce the same cards, reproducible when a record is kept."},
-    {"q": "What is the difference between upright and reversed?", "a": "Upright and reversed positions of the same card correspond to different keyword tendencies; interpretations are for entertainment and follow the page's wording."},
-    {"q": "Is it normal to get different results when asking the same question twice?", "a": "Yes, each draw incorporates a new seed. Treat the result as one perspective rather than an answer."},
-    {"q": "How should I read my first tarot draw?", "a": "Read the question and card-by-card explanations in the plain-language guide, then the overall interpretation, and finally choose one actionable suggestion; do not draw conclusions from a single card or keyword."},
-    {"q": "How should I phrase a question?", "a": "Narrow it to something you can act on now, such as which task to advance this week or how to communicate today; avoid asking cards to guarantee future events or make major decisions for you."},
-    {"q": "Can tarot predict the future?", "a": "No. It has no scientific basis; do not make major decisions based on it."},
-    {"q": "Do you store the question I enter?", "a": "Not by default. Question text stays on this page and is not sent to the backend; only if you actively opt in to keep a record is it submitted and stored for at most 24 hours. Shared snapshots hide the question text and seed, and deleting the record immediately invalidates sharing."}
+    {
+      "q": "Are the card draws random?",
+      "a": "They use secure randomness: the backend generates a 256-bit seed with crypto and shuffles the full 78-card deck via a SHA-256 counter stream; the same seed and spread always produce the same cards, reproducible when a record is kept."
+    },
+    {
+      "q": "What is the difference between upright and reversed?",
+      "a": "Upright and reversed positions of the same card correspond to different keyword tendencies; interpretations are for entertainment and follow the page’s wording."
+    },
+    {
+      "q": "Is it normal to get different results when asking the same question twice?",
+      "a": "Yes, each draw incorporates a new seed. Treat the result as one perspective rather than an answer."
+    },
+    {
+      "q": "How should I read my first tarot draw?",
+      "a": "Read the question and card-by-card explanations in the plain-language guide, then the overall interpretation, and finally choose one actionable suggestion; do not draw conclusions from a single card or keyword."
+    },
+    {
+      "q": "How should I phrase a question?",
+      "a": "Narrow it to something you can act on now, such as which task to advance this week or how to communicate today; avoid asking cards to guarantee future events or make major decisions for you."
+    },
+    {
+      "q": "Can tarot predict the future?",
+      "a": "No. It has no scientific basis; do not make major decisions based on it."
+    },
+    {
+      "q": "Do you store the question I enter?",
+      "a": "Not by default. Question text stays on this page and is not sent to the backend; only if you actively opt in to keep a record is it submitted and stored for at most 24 hours. Shared snapshots hide the question text and seed, and deleting the record immediately invalidates sharing."
+    }
   ],
   "tool/json-formatter": [
-    {"q": "Is my data uploaded to a server?", "a": "No. Parsing and formatting run entirely in your browser; your input never leaves your device."},
-    {"q": "Does it support large files?", "a": "It handles typical config files and API responses; very long text is limited by browser memory, so process it in chunks."}
+    {
+      "q": "Is my data uploaded to a server?",
+      "a": "No. Parsing and formatting run entirely in your browser; your input never leaves your device."
+    },
+    {
+      "q": "Does it support large files?",
+      "a": "It handles typical config files and API responses; very long text is limited by browser memory, so process it in chunks."
+    }
   ],
   "tool/regex-tester": [
-    {"q": "Which flags are supported?", "a": "Global g, case-insensitive i, multiline m, dot-all s and Unicode u."},
-    {"q": "Can catastrophic backtracking freeze the page?", "a": "Complex backtracking expressions can be slow; avoid nested quantifiers and test on small samples first."}
+    {
+      "q": "Which flags are supported?",
+      "a": "Global g, case-insensitive i, multiline m, dot-all s and Unicode u."
+    },
+    {
+      "q": "Can catastrophic backtracking freeze the page?",
+      "a": "Complex backtracking expressions can be slow; avoid nested quantifiers and test on small samples first."
+    }
   ],
   "tool/encoder": [
-    {"q": "Will Chinese characters turn into garbled text?", "a": "No. Text is converted to UTF-8 bytes before encoding and restored as UTF-8 when decoding."},
-    {"q": "Can Base64 encode images?", "a": "This page handles text; drag images into the Local Image Studio instead."}
+    {
+      "q": "Will Chinese characters turn into garbled text?",
+      "a": "No. Text is converted to UTF-8 bytes before encoding and restored as UTF-8 when decoding."
+    },
+    {
+      "q": "Can Base64 encode images?",
+      "a": "This page handles text; drag images into the Local Image Studio instead."
+    }
   ],
   "tool/timestamp": [
-    {"q": "How do I tell seconds from milliseconds?", "a": "10 digits are usually seconds and 13 digits milliseconds; the tool detects this automatically and lets you switch manually."},
-    {"q": "Which time zone is used?", "a": "Your device's local time zone and UTC are shown together to avoid cross-zone confusion."}
+    {
+      "q": "How do I tell seconds from milliseconds?",
+      "a": "10 digits are usually seconds and 13 digits milliseconds; the tool detects this automatically and lets you switch manually."
+    },
+    {
+      "q": "Which time zone is used?",
+      "a": "Your device’s local time zone and UTC are shown together to avoid cross-zone confusion."
+    }
   ],
   "tool/uuid": [
-    {"q": "Are the generated IDs unique?", "a": "They use Web Crypto's secure random source for 122 random bits, making collisions negligible."},
-    {"q": "Does it work offline?", "a": "Yes. Generation is entirely local and works offline."}
+    {
+      "q": "Are the generated IDs unique?",
+      "a": "They use Web Crypto’s secure random source for 122 random bits, making collisions negligible."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes. Generation is entirely local and works offline."
+    }
   ],
   "tool/markdown": [
-    {"q": "Are tables and code blocks supported?", "a": "Yes: common GFM tables, fenced code blocks, inline code, blockquotes and task lists."},
-    {"q": "Are HTML tags executed directly?", "a": "No. Raw HTML is escaped to prevent script injection."}
+    {
+      "q": "Are tables and code blocks supported?",
+      "a": "Yes: common GFM tables, fenced code blocks, inline code, blockquotes and task lists."
+    },
+    {
+      "q": "Are HTML tags executed directly?",
+      "a": "No. Raw HTML is escaped to prevent script injection."
+    }
   ],
   "tool/image-studio": [
-    {"q": "Are my images uploaded?", "a": "No. Reading, drawing and export all happen locally in your browser and are cleared on refresh."},
-    {"q": "Which output formats are supported?", "a": "PNG, JPEG and WebP; JPEG supports adjustable quality, and PNG/WebP support transparency."}
+    {
+      "q": "Are my images uploaded?",
+      "a": "No. Reading, drawing and export all happen locally in your browser and are cleared on refresh."
+    },
+    {
+      "q": "Which output formats are supported?",
+      "a": "PNG, JPEG and WebP; JPEG supports adjustable quality, and PNG/WebP support transparency."
+    }
   ],
   "tool/pdf-tools": [
-    {"q": "Are PDF files uploaded?", "a": "No. A locally bundled pdf-lib parses and writes inside your browser; files never pass through any server."},
-    {"q": "Are encrypted or scanned PDFs supported?", "a": "Common unencrypted PDFs are supported; remove password protection or special object-stream restrictions first and retry."}
+    {
+      "q": "Are PDF files uploaded?",
+      "a": "No. A locally bundled pdf-lib parses and writes inside your browser; files never pass through any server."
+    },
+    {
+      "q": "Are encrypted or scanned PDFs supported?",
+      "a": "Common unencrypted PDFs are supported; remove password protection or special object-stream restrictions first and retry."
+    }
   ],
   "combo/workflow": [
-    {"q": "Where are workflows saved?", "a": "Only in this browser's localStorage; they are not uploaded or synced across devices."},
-    {"q": "Can I share a workflow with someone else?", "a": "Yes. Copy the tool list text or export a JSON file for the other person to import."}
+    {
+      "q": "Where are workflows saved?",
+      "a": "Only in this browser’s localStorage; they are not uploaded or synced across devices."
+    },
+    {
+      "q": "Can I share a workflow with someone else?",
+      "a": "Yes. Copy the tool list text or export a JSON file for the other person to import."
+    }
   ]
 }

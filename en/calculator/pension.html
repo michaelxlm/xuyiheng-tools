@@ -6,7 +6,7 @@
   <title>Pension Calculator - Yiheng Notes</title>
   <meta name="description" content="Estimate retirement benefits. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="317169d248bedd0d">
+  <meta name="xuyiheng-source-digest" content="0749b339f5d617fc">
   <meta name="keywords" content="Pension Calculator, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calculator/pension.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Pension Calculator","url":"https://xuyiheng.com/en/calculator/pension.html","description":"Estimate retirement benefits. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Pension Calculator","item":"https://xuyiheng.com/en/calculator/pension.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How is the estimate calculated?","acceptedAnswer":{"@type":"Answer","text":"A simplified formula uses your contribution years, contribution base and other inputs; it does not represent the actual benefit formula."}},{"@type":"Question","name":"Why does it differ so much from the real payout?","acceptedAnswer":{"@type":"Answer","text":"Actual pensions depend on the local average wage, payout months, account balance and policy; the model can only approximate."}},{"@type":"Question","name":"What do I need to enter?","acceptedAnswer":{"@type":"Answer","text":"Usually contribution years, contribution base or index, and retirement-related parameters."}},{"@type":"Question","name":"Can I use it as a retirement finance basis?","acceptedAnswer":{"@type":"Answer","text":"Rough reference only; for an accurate assessment, consult the social insurance agency and a financial planner."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Pension Calculator","url":"https://xuyiheng.com/en/calculator/pension.html","description":"Estimate retirement benefits. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Pension Calculator","item":"https://xuyiheng.com/en/calculator/pension.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How is the estimate calculated?","acceptedAnswer":{"@type":"Answer","text":"A simplified formula uses your contribution years, contribution base and other inputs; it does not represent the actual benefit formula."}},{"@type":"Question","name":"Why does it differ so much from the real payout?","acceptedAnswer":{"@type":"Answer","text":"Actual pensions depend on the local average wage, payout months, account balance and policy; the model can only approximate."}},{"@type":"Question","name":"What do I need to enter?","acceptedAnswer":{"@type":"Answer","text":"Usually contribution years, contribution base or index, and retirement-related parameters."}},{"@type":"Question","name":"Can I use it as a retirement finance basis?","acceptedAnswer":{"@type":"Answer","text":"Rough reference only; for an accurate assessment, consult the social insurance agency and a financial planner."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -276,7 +276,7 @@
           <dl class="result-detail" id="pg-detail"></dl>
         </div>
 
-        <div class="info-box mt-4"><span>ℹ️</span><div>Base pension = average wage × (1 + index) ÷ 2 × years × 1%; account pension = account balance ÷ payout months (139 at 60, 170 at 55, 195 at 50). Excludes transitional pension; the social security office's calculation is authoritative.</div></div>
+        <div class="info-box mt-4"><span>ℹ️</span><div>Base pension = average wage × (1 + index) ÷ 2 × years × 1%; account pension = account balance ÷ payout months (139 at 60, 170 at 55, 195 at 50). Excludes transitional pension; the social security office’s calculation is authoritative.</div></div>
 
         <script>
         (function () {
@@ -287,17 +287,17 @@
             $('pgForm').addEventListener('submit', function (e) {
               e.preventDefault();
               var social = U.numInput($('pg-social')), years = U.numInput($('pg-years')), idx = U.numInput($('pg-index')), acct = U.numInput($('pg-account')), months = Number($('pg-age').value);
-              if (!(social > 0 && years > 0)) { alert('请填写社平工资与缴费Years'); return; }
+              if (!(social > 0 && years > 0)) { alert('Please enter the average wage and contributionYears'); return; }
               if (!Number.isFinite(idx) || idx <= 0) idx = 1;
               if (!Number.isFinite(acct) || acct < 0) acct = 0;
               var basic = social * (1 + idx) / 2 * years * 0.01;
               var personal = acct / months;
               var total = basic + personal;
-              $('pg-total').textContent = U.money(total) + ' /月';
+              $('pg-total').textContent = U.money(total) + ' /month';
               $('pg-detail').innerHTML =
-                row('基础养老金', U.money(basic)) +
-                row('个人账户养老金', U.money(personal) + '（÷ ' + months + ' months）') +
-                row('年领Amount', U.money(total * 12));
+                row('Basic pension', U.money(basic)) +
+                row('individual account pension', U.money(personal) + '(÷ ' + months + ' months)') +
+                row('AnnualAmount', U.money(total * 12));
               $('pg-result').hidden = false;
               U.track('calc_result', { tool: 'pension' });
             });
@@ -363,7 +363,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -390,14 +390,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

@@ -6,7 +6,7 @@
   <title>Finance Toolkit - Yiheng Notes</title>
   <meta name="description" content="Compound interest, inflation and exchange. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="ffabe23103799237">
+  <meta name="xuyiheng-source-digest" content="cd3480e97f275a83">
   <meta name="keywords" content="Finance Toolkit, Yiheng Notes, All Tools, Local computation, Online lookup, Scenarios">
   <link rel="canonical" href="https://xuyiheng.com/en/combo/finance-toolkit.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Finance Toolkit","url":"https://xuyiheng.com/en/combo/finance-toolkit.html","description":"Compound interest, inflation and exchange. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Finance Toolkit","item":"https://xuyiheng.com/en/combo/finance-toolkit.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which tools are included?","acceptedAnswer":{"@type":"Answer","text":"Compound interest, fixed-term deposits, inflation, exchange rates and loan comparison."}},{"@type":"Question","name":"Are return projections accurate?","acceptedAnswer":{"@type":"Answer","text":"All assume the rate and horizon you enter; actual returns are uncertain."}},{"@type":"Question","name":"Whose exchange rate is used?","acceptedAnswer":{"@type":"Answer","text":"Reference rates come from the data source and live market prices; conversions are approximate."}},{"@type":"Question","name":"Can I use it as an investment basis?","acceptedAnswer":{"@type":"Answer","text":"No. Investing involves risk; consult a licensed professional for major decisions."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Finance Toolkit","url":"https://xuyiheng.com/en/combo/finance-toolkit.html","description":"Compound interest, inflation and exchange. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Finance Toolkit","item":"https://xuyiheng.com/en/combo/finance-toolkit.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which tools are included?","acceptedAnswer":{"@type":"Answer","text":"Compound interest, fixed-term deposits, inflation, exchange rates and loan comparison."}},{"@type":"Question","name":"Are return projections accurate?","acceptedAnswer":{"@type":"Answer","text":"All assume the rate and horizon you enter; actual returns are uncertain."}},{"@type":"Question","name":"Whose exchange rate is used?","acceptedAnswer":{"@type":"Answer","text":"Reference rates come from the data source and live market prices; conversions are approximate."}},{"@type":"Question","name":"Can I use it as an investment basis?","acceptedAnswer":{"@type":"Answer","text":"No. Investing involves risk; consult a licensed professional for major decisions."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -341,38 +341,38 @@
             var lastPlan = null;
             $('ciForm').addEventListener('submit', function (e) { e.preventDefault();
               var p = U.numInput($('ci-p')) || 0, m = U.numInput($('ci-m')) || 0, r = U.numInput($('ci-r')) || 0, y = U.numInput($('ci-y')) || 0;
-              if (!(y > 0) || (p <= 0 && m <= 0)) { alert('Please enterPrincipal/追加与Years'); return; }
+              if (!(y > 0) || (p <= 0 && m <= 0)) { alert('Please enterPrincipal/top-up andYears'); return; }
               var res = F.withAnnual(p, m, r, y);
               lastPlan = { p: p, m: m, r: r, y: y, total: res.total, interest: res.interest };
-              show('终值', U.money(res.total), row('总投入', U.money(res.invested)) + row('Cumulative gain', U.money(res.interest)) + row('收益率', (res.invested > 0 ? U.round(res.interest / res.invested * 100, 1) : 0) + '%') + row('翻倍Years（72 法则）', U.round(F.doubleYears(r), 1) + ' 年'));
+              show('Future value', U.money(res.total), row('Total invested', U.money(res.invested)) + row('Cumulative gain', U.money(res.interest)) + row('Return rate', (res.invested > 0 ? U.round(res.interest / res.invested * 100, 1) : 0) + '%') + row('DoublingYears(72 Rule)', U.round(F.doubleYears(r), 1) + ' yr'));
               U.track('calc_result', { tool: 'finance-toolkit', mode: 'ci' });
             });
             $('depForm').addEventListener('submit', function (e) { e.preventDefault();
               var p = U.numInput($('dep-p')), r = U.numInput($('dep-r')) || 0, mth = U.numInput($('dep-m')) || 0;
-              if (!(p > 0 && mth > 0)) { alert('Please enterAmount与Term'); return; }
+              if (!(p > 0 && mth > 0)) { alert('Please enter amount and term'); return; }
               var interest = F.simpleInterest(p, r, mth);
-              show('到期本息', U.money(p + interest), row('存款Principal', U.money(p)) + row('存款Interest', U.money(interest)) + row('Term', mth + ' months'));
+              show('Maturity principal and interest', U.money(p + interest), row('DepositsPrincipal', U.money(p)) + row('DepositsInterest', U.money(interest)) + row('Term', mth + ' months'));
               U.track('calc_result', { tool: 'finance-toolkit', mode: 'dep' });
             });
             $('infForm').addEventListener('submit', function (e) { e.preventDefault();
               var a = U.numInput($('inf-a')), r = U.numInput($('inf-r')) || 0, y = U.numInput($('inf-y')) || 0;
-              if (!(a > 0 && y > 0)) { alert('Please enterAmount与Years'); return; }
+              if (!(a > 0 && y > 0)) { alert('Please enter amount and years'); return; }
               var future = F.compound(a, r, y, 1);
-              show('未来物价需', U.money(future), row('现Amount', U.money(a)) + row('y 年后购买力', '相当于Today的 ' + U.money(a / (future / a))) + row('累计涨价', U.money(future - a)) + row('实际收益率（假设名义收益=通胀）', U.round(F.realRate(r, r), 1) + '%'));
+              show('future prices require', U.money(future), row('Present value', U.money(a)) + row('y purchasing power in N years', 'equivalent totoday’s ' + U.money(a / (future / a))) + row('Cumulative price increase', U.money(future - a)) + row('Real rate of return(assumed nominal return=Inflation)', U.round(F.realRate(r, r), 1) + '%'));
               U.track('calc_result', { tool: 'finance-toolkit', mode: 'inf' });
             });
             $('fxForm').addEventListener('submit', function (e) { e.preventDefault();
               var amt = U.numInput($('fx-amt')) || 0, from = $('fx-from').value.trim().toUpperCase(), to = $('fx-to').value.trim().toUpperCase();
-              if (!from || !to) { alert('请填写币种'); return; }
-              show('换算中…', 'Please wait', row('Notes', '正在获取 ' + from + '→' + to + ' 汇率'));
-              var API = window.API; if (!API) { show('不可用', '接口未就绪', ''); return; }
+              if (!from || !to) { alert('Please enter a currency'); return; }
+              show('Converting…', 'Please wait', row('Notes', 'Fetching ' + from + '→' + to + ' Exchange rate'));
+              var API = window.API; if (!API) { show('Unavailable', 'API not ready', ''); return; }
               API.get(API.endpoints.exchange, { from: from, to: to, amount: amt }).then(function (res) {
                 var d = (res && res.data) || res || {};
                 var rate = d.rate || d.exchangeRate || d.result;
                 var out = d.amount != null ? d.amount : (Number.isFinite(rate) ? amt * rate : null);
-                if (out == null) { show('解析失败', JSON.stringify(d).slice(0, 60), ''); return; }
-                show(from + ' → ' + to, U.round(out, 2) + ' ' + to, row('汇率', '1 ' + from + ' = ' + (Number.isFinite(rate) ? rate : '--') + ' ' + to) + row('换算Amount', U.round(amt, 2) + ' ' + from));
-              }).catch(function () { show('Lookup failed', '网络不可达', row('提示', 'Please try again later或检查网络')); });
+                if (out == null) { show('Parse failed', JSON.stringify(d).slice(0, 60), ''); return; }
+                show(from + ' → ' + to, U.round(out, 2) + ' ' + to, row('Exchange rate', '1 ' + from + ' = ' + (Number.isFinite(rate) ? rate : '--') + ' ' + to) + row('ConversionAmount', U.round(amt, 2) + ' ' + from));
+              }).catch(function () { show('Lookup failed', 'Network unreachable', row('Tip', 'Please try again lateror check your network')); });
               U.track('calc_result', { tool: 'finance-toolkit', mode: 'fx' });
             });
             function show(label, value, detail) {
@@ -386,7 +386,7 @@
               $('ft-plans-wrap').hidden = rows.length === 0;
               if (!rows.length) return;
               $('ft-plans-body').innerHTML = rows.map(function (r, i) {
-                return '<tr><td>' + U.money(r.p) + '</td><td>' + U.money(r.m) + '</td><td>' + r.r + '%</td><td>' + r.y + ' 年</td><td>' + U.money(r.total) + '</td><td>' + U.money(r.interest) + '</td><td><button type="button" class="btn btn-secondary ft-plan-del" data-idx="' + i + '" aria-label="Delete scenario">Delete</button></td></tr>';
+                return '<tr><td>' + U.money(r.p) + '</td><td>' + U.money(r.m) + '</td><td>' + r.r + '%</td><td>' + r.y + ' yr</td><td>' + U.money(r.total) + '</td><td>' + U.money(r.interest) + '</td><td><button type="button" class="btn btn-secondary ft-plan-del" data-idx="' + i + '" aria-label="Delete scenario">Delete</button></td></tr>';
               }).join('');
             }
             $('ft-save').addEventListener('click', function () {
@@ -404,11 +404,11 @@
               renderPlans();
             });
             $('ft-export').addEventListener('click', function () {
-              C.csv.download('复利方案.csv', plans().map(function (r) { return [r.p, r.m, r.r, r.y, U.round(r.total, 2), U.round(r.interest, 2)]; }), ['Initial principal', 'Annual addition', 'Annual rate(%)', 'Years', 'Ending assets', 'Cumulative gain']);
+              C.csv.download('Compound plan.csv', plans().map(function (r) { return [r.p, r.m, r.r, r.y, U.round(r.total, 2), U.round(r.interest, 2)]; }), ['Initial principal', 'Annual addition', 'Annual rate(%)', 'Years', 'Ending assets', 'Cumulative gain']);
               U.track('export_result', { tool: 'finance-toolkit' });
             });
             $('ft-clear').addEventListener('click', function () {
-              if (!confirm('确定Clear本机全部复利方案？')) return;
+              if (!confirm('OKClearAll local compound interest plans？')) return;
               C.history.clear(KEY); renderPlans();
             });
             renderPlans();
@@ -476,7 +476,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -503,14 +503,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-combo.min.EMnRofrGS1.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-combo.min.Wex43bB6h-.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

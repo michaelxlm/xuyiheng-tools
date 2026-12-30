@@ -46,71 +46,254 @@
     "privacyBody": "We do not require accounts and do not collect personal information. Local calculation inputs stay in your browser. Online lookup tools send only the parameters needed for the query. Usage history, favorites, workflows and display preferences are stored locally in your browser.",
     "discoverHeading": "Discover",
     "discoverBody": "Curated picks: home and car buying guides, health checks, finance toolkit, text utilities and daily tools.",
-    "authorDescription": "Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences."
+    "authorDescription": "Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences."
   },
   "pages": {
-    "fortune/share": ["Reading Snapshot", "Read-only view of a shared astrology result snapshot valid for 24 hours; excludes birth date, time, coordinates and question text."],
-    "calculator/word-count": ["Word Count (Migrated)", "Word count has moved to our sister site Visitor Site · Text Processing, with live counts of characters, Chinese characters, words and paragraphs. This page redirects automatically."],
-    "calculator/ip-query": ["IP Lookup (Migrated)", "IP geolocation has moved to our sister site Visitor Site · IP Lookup for location and ISP queries. This page redirects automatically."],
-    "embed": ["Embed Guide", "Embed Yiheng Notes widgets in your blog, portfolio or dashboard with a single iframe snippet, showing popular online tools with attribution. Any site can embed without application or registration."],
-    "report": ["Monthly Tool Popularity Report", "Aggregated real visit popularity (PV / UV rankings) for tool pages on Yiheng Notes over the previous calendar month, updated monthly, free and open with no sign-up. Data reflects site browsing only."],
-    "mcp-guide": ["MCP Usage Guide", "Connect calendar conversion, color palettes, daily cards and more to your own AI projects via MCP. Free forever, no API key needed — copy the config and go."]
+    "fortune/share": [
+      "Reading Snapshot",
+      "Read-only view of a shared astrology result snapshot valid for 24 hours; excludes birth date, time, coordinates and question text."
+    ],
+    "calculator/word-count": [
+      "Word Count (Migrated)",
+      "Word count has moved to our sister site Visitor Site · Text Processing, with live counts of characters, Chinese characters, words and paragraphs. This page redirects automatically."
+    ],
+    "calculator/ip-query": [
+      "IP Lookup (Migrated)",
+      "IP geolocation has moved to our sister site Visitor Site · IP Lookup for location and ISP queries. This page redirects automatically."
+    ],
+    "embed": [
+      "Embed Guide",
+      "Embed Yiheng Notes widgets in your blog, portfolio or dashboard with a single iframe snippet, showing popular online tools with attribution. Any site can embed without application or registration."
+    ],
+    "report": [
+      "Monthly Tool Popularity Report",
+      "Aggregated real visit popularity (PV / UV rankings) for tool pages on Yiheng Notes over the previous calendar month, updated monthly, free and open with no sign-up. Data reflects site browsing only."
+    ],
+    "mcp-guide": [
+      "MCP Usage Guide",
+      "Connect calendar conversion, color palettes, daily cards and more to your own AI projects via MCP. Free forever, no API key needed — copy the config and go."
+    ]
   },
   "tools": {
-    "/calculator/tax.html": ["Income Tax Calculator", "Take-home pay, deductions and brackets"],
-    "/calculator/unit.html": ["Unit Converter", "Length, weight, area, temperature, speed and storage"],
-    "/calculator/prepay.html": ["Mortgage Prepayment", "Shorten term or lower monthly payment"],
-    "/calculator/pension.html": ["Pension Calculator", "Estimate retirement benefits"],
-    "/calculator/social-insurance.html": ["Social Insurance", "Five insurances and housing fund"],
-    "/calculator/discount.html": ["Discount Calculator", "Sale prices and savings"],
-    "/calculator/percentage.html": ["Percentage Calculator", "Ratios, growth and shares"],
-    "/calculator/overtime.html": ["Overtime Pay", "Weekday, weekend and holiday rates"],
-    "/calculator/body-fat.html": ["BMR & Body Fat", "Metabolic rate and body composition"],
-    "/calculator/pace.html": ["Running Pace", "Split times and target pace"],
-    "/calculator/date-calc.html": ["Date Calculator", "Day intervals and date arithmetic"],
-    "/calculator/timezone.html": ["Time Zone Converter", "World clock and DST-aware conversion"],
-    "/calculator/size.html": ["Clothing Size", "Size charts and conversions"],
-    "/calculator/decoration.html": ["Renovation Budget", "Tiles, paint, flooring and materials"],
-    "/calculator/due-date.html": ["Due Date Calculator", "Pregnancy timeline and milestones"],
-    "/calculator/height-predict.html": ["Child Height Predictor", "Parent-based height estimates"],
-    "/calculator/pet-age.html": ["Pet Age Converter", "Cat and dog years to human years"],
-    "/calculator/scientific.html": ["Scientific Calculator", "Functions, powers and trigonometry"],
-    "/calculator/fuel-cost.html": ["Fuel Cost Calculator", "Consumption and trip expenses"],
-    "/calculator/baby-name.html": ["Baby Name Ideas", "Meaningful Chinese name suggestions"],
-    "/calculator/secret-message.html": ["Secret Message", "AES-GCM encrypted share links"],
-    "/calendar.html": ["Chinese Almanac", "Lunar calendar, solar terms and daily guide"],
-    "/calendar/solar-term.html": ["24 Solar Terms", "Dates and seasonal notes"],
-    "/calendar/daily-guide.html": ["Daily Guide", "Almanac highlights for today"],
-    "/calendar/countdown.html": ["Countdown & Anniversary", "Days until or since important dates"],
-    "/combo/buy-house.html": ["Home Buying Guide", "Down payment, tax, mortgage and cash flow"],
-    "/combo/buy-car.html": ["Car Buying Guide", "Purchase tax, loan and ownership cost"],
-    "/combo/health-check.html": ["Health Check Station", "BMI, ideal weight and BMR"],
-    "/combo/fun-test.html": ["Fun Tests", "Entertainment quizzes and birthday profiles"],
-    "/combo/finance-toolkit.html": ["Finance Toolkit", "Compound interest, inflation and exchange"],
-    "/combo/life-plan.html": ["Life Planning", "Savings rate and financial independence"],
-    "/combo/color-lab.html": ["Color Lab", "HEX/RGB/HSL, WCAG contrast and palettes"],
-    "/combo/index.html": ["Scenario Overview", "Multi-step decision flows"],
-    "/combo/workflow.html": ["Custom Workflows", "Build and save your own tool sequences"],
-    "/probability.html": ["Probability Calculator", "Combinations, permutations and odds"],
-    "/random.html": ["Random Number Generator", "Integers, decimals and unique draws"],
-    "/vision.html": ["Eye Chart Test", "Self-check visual acuity"],
-    "/lotto.html": ["Lotto Quick Pick", "Random double-color ball numbers"],
-    "/tool/air-quality.html": ["Air Quality", "AQI lookup and health advice"],
-    "/tool/idiom.html": ["Idiom Dictionary", "Pinyin, meaning and origin"],
-    "/tool/polyphone.html": ["Polyphone Lookup", "Chinese characters with multiple pronunciations"],
-    "/tool/image-studio.html": ["Local Image Studio", "Compress, crop and convert images locally"],
-    "/tool/pdf-tools.html": ["Local PDF Tools", "Merge and split PDFs in your browser"],
-    "/fortune/bazi.html": ["BaZi Chart", "Four pillars of birth (entertainment)"],
-    "/fortune/ziwei.html": ["Purple Star Astrology", "Zi Wei Dou Shu chart (entertainment)"],
-    "/fortune/natal.html": ["Natal Chart", "Western astrology chart (entertainment)"],
-    "/fortune/horoscope.html": ["Horoscope", "Daily zodiac reading (entertainment)"],
-    "/fortune/zodiac-match.html": ["Zodiac Compatibility", "Chinese zodiac pairing (entertainment)"],
-    "/fortune/tarot.html": ["Tarot Reading", "Three-card spread (entertainment)"],
-    "/tool/json-formatter.html": ["JSON Formatter", "Beautify, minify and validate JSON"],
-    "/tool/regex-tester.html": ["Regex Tester", "Live matching, highlights and capture groups"],
-    "/tool/encoder.html": ["Base64 & URL Encoder", "UTF-8 safe encode and decode"],
-    "/tool/timestamp.html": ["Unix Timestamp", "Seconds, milliseconds and date conversion"],
-    "/tool/uuid.html": ["UUID Generator", "Bulk cryptographically random UUID v4"],
-    "/tool/markdown.html": ["Markdown Preview", "Local Markdown to HTML rendering"]
+    "/calculator/tax.html": [
+      "Income Tax Calculator",
+      "Take-home pay, deductions and brackets"
+    ],
+    "/calculator/unit.html": [
+      "Unit Converter",
+      "Length, weight, area, temperature, speed and storage"
+    ],
+    "/calculator/prepay.html": [
+      "Mortgage Prepayment",
+      "Shorten term or lower monthly payment"
+    ],
+    "/calculator/pension.html": [
+      "Pension Calculator",
+      "Estimate retirement benefits"
+    ],
+    "/calculator/social-insurance.html": [
+      "Social Insurance",
+      "Five insurances and housing fund"
+    ],
+    "/calculator/discount.html": [
+      "Discount Calculator",
+      "Sale prices and savings"
+    ],
+    "/calculator/percentage.html": [
+      "Percentage Calculator",
+      "Ratios, growth and shares"
+    ],
+    "/calculator/overtime.html": [
+      "Overtime Pay",
+      "Weekday, weekend and holiday rates"
+    ],
+    "/calculator/body-fat.html": [
+      "BMR & Body Fat",
+      "Metabolic rate and body composition"
+    ],
+    "/calculator/pace.html": [
+      "Running Pace",
+      "Split times and target pace"
+    ],
+    "/calculator/date-calc.html": [
+      "Date Calculator",
+      "Day intervals and date arithmetic"
+    ],
+    "/calculator/timezone.html": [
+      "Time Zone Converter",
+      "World clock and DST-aware conversion"
+    ],
+    "/calculator/size.html": [
+      "Clothing Size",
+      "Size charts and conversions"
+    ],
+    "/calculator/decoration.html": [
+      "Renovation Budget",
+      "Tiles, paint, flooring and materials"
+    ],
+    "/calculator/due-date.html": [
+      "Due Date Calculator",
+      "Pregnancy timeline and milestones"
+    ],
+    "/calculator/height-predict.html": [
+      "Child Height Predictor",
+      "Parent-based height estimates"
+    ],
+    "/calculator/pet-age.html": [
+      "Pet Age Converter",
+      "Cat and dog years to human years"
+    ],
+    "/calculator/scientific.html": [
+      "Scientific Calculator",
+      "Functions, powers and trigonometry"
+    ],
+    "/calculator/fuel-cost.html": [
+      "Fuel Cost Calculator",
+      "Consumption and trip expenses"
+    ],
+    "/calculator/baby-name.html": [
+      "Baby Name Ideas",
+      "Meaningful Chinese name suggestions"
+    ],
+    "/calculator/secret-message.html": [
+      "Secret Message",
+      "AES-GCM encrypted share links"
+    ],
+    "/calendar.html": [
+      "Chinese Almanac",
+      "Lunar calendar, solar terms and daily guide"
+    ],
+    "/calendar/solar-term.html": [
+      "24 Solar Terms",
+      "Dates and seasonal notes"
+    ],
+    "/calendar/daily-guide.html": [
+      "Daily Guide",
+      "Almanac highlights for today"
+    ],
+    "/calendar/countdown.html": [
+      "Countdown & Anniversary",
+      "Days until or since important dates"
+    ],
+    "/combo/buy-house.html": [
+      "Home Buying Guide",
+      "Down payment, tax, mortgage and cash flow"
+    ],
+    "/combo/buy-car.html": [
+      "Car Buying Guide",
+      "Purchase tax, loan and ownership cost"
+    ],
+    "/combo/health-check.html": [
+      "Health Check Station",
+      "BMI, ideal weight and BMR"
+    ],
+    "/combo/fun-test.html": [
+      "Fun Tests",
+      "Entertainment quizzes and birthday profiles"
+    ],
+    "/combo/finance-toolkit.html": [
+      "Finance Toolkit",
+      "Compound interest, inflation and exchange"
+    ],
+    "/combo/life-plan.html": [
+      "Life Planning",
+      "Savings rate and financial independence"
+    ],
+    "/combo/color-lab.html": [
+      "Color Lab",
+      "HEX/RGB/HSL, WCAG contrast and palettes"
+    ],
+    "/combo/index.html": [
+      "Scenario Overview",
+      "Multi-step decision flows"
+    ],
+    "/combo/workflow.html": [
+      "Custom Workflows",
+      "Build and save your own tool sequences"
+    ],
+    "/probability.html": [
+      "Probability Calculator",
+      "Combinations, permutations and odds"
+    ],
+    "/random.html": [
+      "Random Number Generator",
+      "Integers, decimals and unique draws"
+    ],
+    "/vision.html": [
+      "Eye Chart Test",
+      "Self-check visual acuity"
+    ],
+    "/lotto.html": [
+      "Lotto Quick Pick",
+      "Random double-color ball numbers"
+    ],
+    "/tool/air-quality.html": [
+      "Air Quality",
+      "AQI lookup and health advice"
+    ],
+    "/tool/idiom.html": [
+      "Idiom Dictionary",
+      "Pinyin, meaning and origin"
+    ],
+    "/tool/polyphone.html": [
+      "Polyphone Lookup",
+      "Chinese characters with multiple pronunciations"
+    ],
+    "/tool/image-studio.html": [
+      "Local Image Studio",
+      "Compress, crop and convert images locally"
+    ],
+    "/tool/pdf-tools.html": [
+      "Local PDF Tools",
+      "Merge and split PDFs in your browser"
+    ],
+    "/fortune/bazi.html": [
+      "BaZi Chart",
+      "Four pillars of birth (entertainment)"
+    ],
+    "/fortune/ziwei.html": [
+      "Purple Star Astrology",
+      "Zi Wei Dou Shu chart (entertainment)"
+    ],
+    "/fortune/natal.html": [
+      "Natal Chart",
+      "Western astrology chart (entertainment)"
+    ],
+    "/fortune/horoscope.html": [
+      "Horoscope",
+      "Daily zodiac reading (entertainment)"
+    ],
+    "/fortune/zodiac-match.html": [
+      "Zodiac Compatibility",
+      "Chinese zodiac pairing (entertainment)"
+    ],
+    "/fortune/tarot.html": [
+      "Tarot Reading",
+      "Three-card spread (entertainment)"
+    ],
+    "/tool/json-formatter.html": [
+      "JSON Formatter",
+      "Beautify, minify and validate JSON"
+    ],
+    "/tool/regex-tester.html": [
+      "Regex Tester",
+      "Live matching, highlights and capture groups"
+    ],
+    "/tool/encoder.html": [
+      "Base64 & URL Encoder",
+      "UTF-8 safe encode and decode"
+    ],
+    "/tool/timestamp.html": [
+      "Unix Timestamp",
+      "Seconds, milliseconds and date conversion"
+    ],
+    "/tool/uuid.html": [
+      "UUID Generator",
+      "Bulk cryptographically random UUID v4"
+    ],
+    "/tool/markdown.html": [
+      "Markdown Preview",
+      "Local Markdown to HTML rendering"
+    ]
   }
 }

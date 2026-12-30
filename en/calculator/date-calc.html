@@ -6,7 +6,7 @@
   <title>Date Calculator - Yiheng Notes</title>
   <meta name="description" content="Day intervals and date arithmetic. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="74b44919c6e76c9f">
+  <meta name="xuyiheng-source-digest" content="06c90c56b8b508de">
   <meta name="keywords" content="Date Calculator, Yiheng Notes, All Tools, Local computation, Online lookup">
   <link rel="canonical" href="https://xuyiheng.com/en/calculator/date-calc.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Date Calculator","url":"https://xuyiheng.com/en/calculator/date-calc.html","description":"Day intervals and date arithmetic. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Date Calculator","item":"https://xuyiheng.com/en/calculator/date-calc.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which calendar is used?","acceptedAnswer":{"@type":"Answer","text":"Gregorian calendar rules including leap years; for lunar dates, consult an authoritative lunar calendar."}},{"@type":"Question","name":"Does the day interval include both endpoints?","acceptedAnswer":{"@type":"Answer","text":"The page distinguishes elapsed days from inclusive days; choose the result that fits your need."}},{"@type":"Question","name":"What year range is supported?","acceptedAnswer":{"@type":"Answer","text":"Common year ranges are supported; extreme or very distant dates may be limited by browser date implementation."}},{"@type":"Question","name":"Can I use it for legal or contract deadlines?","acceptedAnswer":{"@type":"Answer","text":"Date calculation is for reference only; formal agreements and professional calculation govern legal deadlines."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Date Calculator","url":"https://xuyiheng.com/en/calculator/date-calc.html","description":"Day intervals and date arithmetic. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Date Calculator","item":"https://xuyiheng.com/en/calculator/date-calc.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which calendar is used?","acceptedAnswer":{"@type":"Answer","text":"Gregorian calendar rules including leap years; for lunar dates, consult an authoritative lunar calendar."}},{"@type":"Question","name":"Does the day interval include both endpoints?","acceptedAnswer":{"@type":"Answer","text":"The page distinguishes elapsed days from inclusive days; choose the result that fits your need."}},{"@type":"Question","name":"What year range is supported?","acceptedAnswer":{"@type":"Answer","text":"Common year ranges are supported; extreme or very distant dates may be limited by browser date implementation."}},{"@type":"Question","name":"Can I use it for legal or contract deadlines?","acceptedAnswer":{"@type":"Answer","text":"Date calculation is for reference only; formal agreements and professional calculation govern legal deadlines."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -303,8 +303,8 @@
             function syncMode() {
               var m = $('dc-mode').value, on = G[m];
               ['dc-g1', 'dc-g2', 'dc-gd', 'dc-g3', 'dc-g4'].forEach(function (id) { $(id).hidden = on.indexOf(id) < 0; });
-              $('dc-l1').textContent = m === 'age' ? 'Date of birth' : (m === 'add' || m === 'addworkday' ? 'From date' : (m === 'weekday' ? '日期' : 'Start date'));
-              $('dc-l2').textContent = m === 'workdays' ? 'End date' : '对比日期';
+              $('dc-l1').textContent = m === 'age' ? 'Date of birth' : (m === 'add' || m === 'addworkday' ? 'From date' : (m === 'weekday' ? 'Date' : 'Start date'));
+              $('dc-l2').textContent = m === 'workdays' ? 'End date' : 'Comparison date';
             }
             function parse(id) { return D.parse($(id).value); }
 
@@ -312,50 +312,50 @@
             $('dcForm').addEventListener('submit', function (e) {
               e.preventDefault();
               var m = $('dc-mode').value, d1 = parse('dc-d1'), label = '', out = '', detail = '';
-              if (!d1) { alert('Please select日期'); return; }
+              if (!d1) { alert('Please selectDate'); return; }
               if (m === 'diff' || m === 'workdays') {
-                var d2 = parse('dc-d2'); if (!d2) { alert('Please select第二个日期'); return; }
+                var d2 = parse('dc-d2'); if (!d2) { alert('Please selectsecond date'); return; }
                 var diff = D.diff(d1, d2);
                 if (m === 'diff') {
-                  label = '相差Days'; out = U.thousands(diff.days) + ' days ago';
-                  detail = row('含首尾', U.thousands(diff.inclusive) + ' days ago') +
-                    row('约合', U.round(diff.weeks, 1) + ' 周 / ' + U.round(diff.months, 1) + ' months') +
-                    row('区间工作日', D.workdays(d1, d2, true) + ' days ago（excluding节假日）');
+                  label = 'DifferenceDays'; out = U.thousands(diff.days) + ' days ago';
+                  detail = row('inclusive of both ends', U.thousands(diff.inclusive) + ' days ago') +
+                    row('Approx.', U.round(diff.weeks, 1) + ' weeks / ' + U.round(diff.months, 1) + ' months') +
+                    row('weekdays in range', D.workdays(d1, d2, true) + ' days ago(excludingHolidays)');
                 } else {
                   var inc = $('dc-inc').checked;
                   var wd = D.workdays(d1, d2, inc);
-                  label = '工作日数'; out = U.thousands(wd) + ' days ago';
-                  detail = row('总Days', diff.days + ' days ago' + (inc ? '（含首尾）' : '（excluding结束日）')) +
-                    row('周末Days', Math.max(0, diff.inclusive - D.workdays(d1, d2, true)) + ' days ago') +
-                    row('约合周数', U.round(wd / 5, 1) + ' 工作周');
+                  label = 'Weekday count'; out = U.thousands(wd) + ' days ago';
+                  detail = row('Total days', diff.days + ' days ago' + (inc ? '(inclusive of both ends)' : '(excludingEnd date)')) +
+                    row('WeekendDays', Math.max(0, diff.inclusive - D.workdays(d1, d2, true)) + ' days ago') +
+                    row('Approx. weeks', U.round(wd / 5, 1) + ' Work week');
                 }
               } else if (m === 'add' || m === 'addworkday') {
                 var n = U.numInput($('dc-days')); if (!Number.isFinite(n)) { alert('Please enterDays'); return; }
                 var r = m === 'add' ? D.addDays(d1, n) : D.addWorkdays(d1, n);
-                label = n >= 0 ? (m === 'add' ? '推算日期' : '推算工作日') : (m === 'add' ? '回退日期' : '回退工作日');
+                label = n >= 0 ? (m === 'add' ? 'Computed date' : 'computed weekdays') : (m === 'add' ? 'Fallback date' : 'fallback weekdays');
                 out = D.fmt(r);
-                detail = row('星期', D.WEEKDAYS[r.getDay()]) +
-                  row('年内第几天', D.dayOfYear(r) + ' days ago') +
-                  row('该年是否闰年', D.isLeap(r.getFullYear()) ? '是' : '否');
+                detail = row('Weekday', D.WEEKDAYS[r.getDay()]) +
+                  row('Day of year', D.dayOfYear(r) + ' days ago') +
+                  row('whether the year is a leap year', D.isLeap(r.getFullYear()) ? 'Yes' : 'No');
                 if (m === 'addworkday') {
                   var natural = Math.round((r - d1) / D.DAY);
-                  detail += row('跨过自然日', natural + ' days ago') + row('of which周末', Math.max(0, natural - Math.abs(n)) + ' days ago（近似）');
+                  detail += row('calendar days crossed', natural + ' days ago') + row('of whichWeekend', Math.max(0, natural - Math.abs(n)) + ' days ago(approximate)');
                 }
               } else if (m === 'age') {
                 var asOf = parse('dc-asof') || new Date();
                 var a = D.age(d1, asOf);
-                label = '周岁年龄'; out = a.years + ' 岁 ' + a.months + ' months ' + a.days + ' days ago';
+                label = 'Age in full years'; out = a.years + ' yr ' + a.months + ' months ' + a.days + ' days ago';
                 var next = new Date(asOf.getFullYear(), d1.getMonth(), d1.getDate());
                 if (next < asOf) next = new Date(asOf.getFullYear() + 1, d1.getMonth(), d1.getDate());
-                detail = row('已出生', U.thousands(a.totalDays) + ' days ago') +
-                  row('截至日期', D.fmt(asOf)) +
-                  row('下次生日', D.fmt(next) + ' · 还有 ' + Math.round((next - asOf) / D.DAY) + ' days ago');
+                detail = row('Already born', U.thousands(a.totalDays) + ' days ago') +
+                  row('As-of date', D.fmt(asOf)) +
+                  row('Next birthday', D.fmt(next) + ' · Remaining ' + Math.round((next - asOf) / D.DAY) + ' days ago');
               } else {
                 label = D.fmt(d1); out = D.WEEKDAYS[d1.getDay()];
                 var total = D.isLeap(d1.getFullYear()) ? 366 : 365;
-                detail = row('年内第几天', D.dayOfYear(d1) + ' days ago') +
-                  row('本年剩余', (total - D.dayOfYear(d1)) + ' days ago') +
-                  row('该年是否闰年', D.isLeap(d1.getFullYear()) ? '是（366 days ago）' : '否（365 days ago）');
+                detail = row('Day of year', D.dayOfYear(d1) + ' days ago') +
+                  row('Remaining this year', (total - D.dayOfYear(d1)) + ' days ago') +
+                  row('whether the year is a leap year', D.isLeap(d1.getFullYear()) ? 'Yes (366 days ago)' : 'No (365 days ago)');
               }
               $('dc-rlabel').textContent = label; $('dc-rvalue').textContent = out;
               $('dc-detail').innerHTML = detail; $('dc-result').hidden = false;
@@ -424,7 +424,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -451,14 +451,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-calc.min.ueW160ZL6A.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-calc.min.BwLM72aIDb.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>

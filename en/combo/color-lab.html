@@ -6,7 +6,7 @@
   <title>Color Lab - Yiheng Notes</title>
   <meta name="description" content="HEX/RGB/HSL, WCAG contrast and palettes. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.">
   <meta name="author" content="Michaelxlm">
-  <meta name="xuyiheng-source-digest" content="475b1d9dda1c3fe3">
+  <meta name="xuyiheng-source-digest" content="0d2596c115df509f">
   <meta name="keywords" content="Color Lab, Yiheng Notes, All Tools, Local computation, Online lookup, Scenarios">
   <link rel="canonical" href="https://xuyiheng.com/en/combo/color-lab.html">
   <meta name="robots" content="index, follow">
@@ -36,7 +36,7 @@
     <script src="/assets/js/site-registry.en.min.GvknMpQQY0.js" defer></script>
     <link rel="stylesheet" href="/assets/css/tokens.min._hpeOaAgvZ.css">
     <link rel="stylesheet" href="/assets/css/theme.min.Z8un1FHvG2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Color Lab","url":"https://xuyiheng.com/en/combo/color-lab.html","description":"HEX/RGB/HSL, WCAG contrast and palettes. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Color Lab","item":"https://xuyiheng.com/en/combo/color-lab.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is the color personality test accurate?","acceptedAnswer":{"@type":"Answer","text":"It is a lighthearted novelty with no psychological diagnostic value."}},{"@type":"Question","name":"How do I generate color palettes?","acceptedAnswer":{"@type":"Answer","text":"Palette features have moved to our sister site 'CS Color Palette'; this page provides a direct link."}},{"@type":"Question","name":"Where can I see traditional Chinese colors?","acceptedAnswer":{"@type":"Answer","text":"Traditional color names and values are maintained in 'CS Color Palette'; use the in-page button to visit."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming's Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Color Lab","url":"https://xuyiheng.com/en/combo/color-lab.html","description":"HEX/RGB/HSL, WCAG contrast and palettes. 54 free online utilities for calculation, calendars, text, images, PDF and daily planning. Runs locally in your browser with no sign-up.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xuyiheng.com/en/"},{"@type":"ListItem","position":2,"name":"Color Lab","item":"https://xuyiheng.com/en/combo/color-lab.html"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is the color personality test accurate?","acceptedAnswer":{"@type":"Answer","text":"It is a lighthearted novelty with no psychological diagnostic value."}},{"@type":"Question","name":"How do I generate color palettes?","acceptedAnswer":{"@type":"Answer","text":"Palette features have moved to our sister site ’CS Color Palette’; this page provides a direct link."}},{"@type":"Question","name":"Where can I see traditional Chinese colors?","acceptedAnswer":{"@type":"Answer","text":"Traditional color names and values are maintained in ’CS Color Palette’; use the in-page button to visit."}}]},{"@type":"Person","@id":"https://xuyiheng.com/en/about.html#author","name":"Michaelxlm","url":"https://xuyiheng.com/en/about.html","jobTitle":"Independent developer","description":"Michaelxlm, independent developer behind Ming’s Daily, CS Color Palette, Visitor Site, Xiaoman Coupons, Xiaoman Images, Field Notes, Chronicle and Yiheng Notes, advocating privacy-first, open standards and freely accessible web experiences.","sameAs":["https://2002cs.com/about.html#author","https://xuliming.com/#author","https://antucao.com"]}]}</script>
 <!-- SITE-SHELL:CSS:START -->
 <link rel="stylesheet" href="/assets/css/site-shell.wEUZu-p64F.css" data-site-shell="css">
 <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
@@ -334,21 +334,21 @@
               var ratio = CL.contrast(fg, bg);
               var rgb = CL.hexToRgb(fg), hsl = CL.rgbToHsl(rgb.r, rgb.g, rgb.b);
               $('cl-stats').innerHTML =
-                '<div><div class="result-label">对比度</div><div class="result-value">' + U.round(ratio, 2) + ':1</div></div>' +
-                '<div><div class="result-label">正文 AA</div><div class="result-value" style="font-size:var(--text-lg)">' + CL.wcagLevel(ratio, false) + '</div></div>' +
-                '<div><div class="result-label">大Font size AA</div><div class="result-value" style="font-size:var(--text-lg)">' + CL.wcagLevel(ratio, true) + '</div></div>';
+                '<div><div class="result-label">Contrast ratio</div><div class="result-value">' + U.round(ratio, 2) + ':1</div></div>' +
+                '<div><div class="result-label">Body text AA</div><div class="result-value" style="font-size:var(--text-lg)">' + CL.wcagLevel(ratio, false) + '</div></div>' +
+                '<div><div class="result-label">Large text AA</div><div class="result-value" style="font-size:var(--text-lg)">' + CL.wcagLevel(ratio, true) + '</div></div>';
               $('cl-preview').style.background = bg;
               $('cl-preview').style.color = fg;
               $('cl-color-detail').innerHTML =
                 row('RGB', rgb.r + ', ' + rgb.g + ', ' + rgb.b) +
                 row('HSL', hsl.h + '°, ' + hsl.s + '%, ' + hsl.l + '%') +
-                row('建议可读文字色', CL.readableText(bg).toUpperCase());
+                row('recommended readable text color', CL.readableText(bg).toUpperCase());
             }
             function renderHarmony() {
               var base = validHex($('cl-fg')) || '#4f46e5';
               var list = CL.harmonies(base, $('cl-harmony-type').value);
               $('cl-harmony').innerHTML = list.map(function (hex) {
-                return '<span style="background:' + hex + ';color:' + CL.readableText(hex) + '" title="点击Copy ' + hex + '" data-hex="' + hex + '">' + hex.toUpperCase() + '</span>';
+                return '<span style="background:' + hex + ';color:' + CL.readableText(hex) + '" title="ClickCopy ' + hex + '" data-hex="' + hex + '">' + hex.toUpperCase() + '</span>';
               }).join('');
             }
             $('cl-harmony').addEventListener('click', function (e) {
@@ -364,14 +364,14 @@
             $('cl-harmony-type').addEventListener('change', renderHarmony);
             $('cl-gen').addEventListener('click', function () { renderHarmony(); U.track('calc_result', { tool: 'color-lab', mode: 'harmony' }); });
 
-            var PSY = [['#e74c3c','热情'],['#3498db','理性'],['#f1c40f','乐观'],['#9b59b6','神秘'],['#1abc9c','平和']];
-            var PTEXT = { '#e74c3c': '你充满活力与行动力，敢于追求，是天生的点燃者。', '#3498db': '你冷静理性、善于思考，重视逻辑与深度。', '#f1c40f': '你乐观开朗、富有创意，是人群中的小太阳。', '#9b59b6': '你富有想象力与直觉，独特而感性，追求精神世界。', '#1abc9c': '你温和包容、追求平衡，善于倾听，是可靠的港湾。' };
-            $('psy-grid').innerHTML = PSY.map(function (p) { return '<div class="swatch" style="background:' + p[0] + ';color:' + CL.readableText(p[0]) + '" data-k="' + p[0] + '"><b>' + p[1] + '</b>选择</div>'; }).join('');
+            var PSY = [['#e74c3c','Passion'],['#3498db','Rational'],['#f1c40f','Optimistic'],['#9b59b6','Mysterious'],['#1abc9c','Calm']];
+            var PTEXT = { '#e74c3c': 'You are energetic and action-oriented, bold in pursuit, a natural spark. ', '#3498db': 'You are calm and rational, thoughtful, you value logic and depth. ', '#f1c40f': 'You are upbeat and cheerful, creative, you are the bright spark in the crowd. ', '#9b59b6': 'You are imaginative and intuitive, distinctive and sensitive, you seek depth of spirit. ', '#1abc9c': 'You are gentle and tolerant, seeking balance, a good listener, a dependable harbor. ' };
+            $('psy-grid').innerHTML = PSY.map(function (p) { return '<div class="swatch" style="background:' + p[0] + ';color:' + CL.readableText(p[0]) + '" data-k="' + p[0] + '"><b>' + p[1] + '</b>Choice</div>'; }).join('');
             U.qsa('#psy-grid .swatch').forEach(function (el) { el.addEventListener('click', function () {
               var k = el.getAttribute('data-k');
               $('cl-rlabel').textContent = 'Your color personality · ' + el.querySelector('b').textContent;
               $('cl-palette').innerHTML = '<span style="background:' + k + ';color:' + CL.readableText(k) + '">' + k.toUpperCase() + '</span>';
-              $('cl-detail').innerHTML = row('解读', PTEXT[k] || '');
+              $('cl-detail').innerHTML = row('Reading', PTEXT[k] || '');
               $('cl-result').hidden = false;
               U.track('calc_result', { tool: 'color-lab', mode: 'psy', color: k });
             }); });
@@ -438,7 +438,7 @@
         <ul>
         <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>CS Color Palette</strong><em>2002cs.com</em></a></li>
         <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>Visitor Site</strong><em>fangkelianmeng.com</em></a></li>
-        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming's Daily</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>Ming’s Daily</strong><em>xuliming.com</em></a></li>
         </ul>
       </section>
     </div>
@@ -465,14 +465,14 @@
     <script src="/assets/js/sw-register.min.zsolTm4YYs.js" defer></script>
     <script src="https://api.xuyiheng.com/public/ai-widget.js" data-site="xuyihengTools" defer onerror="this.remove()"></script>
 <!-- SITE-SHELL:RUNTIME:START -->
-<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming's Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming's Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
+<script id="site-shell-config" type="application/json">{"version":"2.2.1","key":"xuyiheng-tools","mpSite":"xuyiheng-tools","domain":"xuyiheng.com","name":"Yiheng Notes","tagline":"Everyday calculations, growth tracking and practical tools","brand":"#4f46e5","type":"tool","quota":{"total":1,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/privacy.html","hub":"/sites.html","sister":[{"label":"Ming’s Daily · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"CS Color Palette · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"Visitor Site · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Images · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"Xiaoman Notes · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"Field Notes · 585.ink","url":"https://585.ink/?src=hub"},{"label":"Chronicle · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"Xiaoman Coupons · coupon.zangeng.com","url":"https://coupon.zangeng.com/?src=hub"}],"related":[{"name":"CS Color Palette","domain":"2002cs.com","tagline":"Free online color, picker and palette tools","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"Visitor Site","domain":"fangkelianmeng.com","tagline":"A collection of static, login-free online utilities","url":"https://fangkelianmeng.com/?src=hub","group":"tool"},{"name":"Ming’s Daily","domain":"xuliming.com","tagline":"AI site-building tutorials and hands-on notes","url":"https://xuliming.com/?src=hub","group":"content"}],"siteCount":9}</script>
 <script>window.MpSlotConfig={site:"xuyiheng-tools",autoTopic:false};</script>
 <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
 <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
 <script src="/assets/js/quick-nav.min.vUoFQSHCOZ.js" data-quick-nav="js" defer></script>
 
 <!-- SITE-SHELL:RUNTIME:END -->
-  <script src="/assets/js/en-phrases.core.min.3B7-FMtZxx.js" defer></script>
-  <script src="/assets/js/en-phrases.g-combo.min.EMnRofrGS1.js" defer></script>
+  <script src="/assets/js/en-phrases.core.min.yx7klqNMFM.js" defer></script>
+  <script src="/assets/js/en-phrases.g-combo.min.Wex43bB6h-.js" defer></script>
   <script src="/assets/js/site-i18n.en.min.AQ7ngqmg2w.js" defer></script>
 </body>
