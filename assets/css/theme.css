@@ -435,6 +435,8 @@ input.form-input[type="search"]::-webkit-search-decoration { -webkit-appearance:
   display: grid; gap: var(--space-5);
   grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
 }
+/* 相关工具通常 6 条：三列排成 3+3，避免出现 5+1 孤行 */
+#related .tool-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 
 .tool-card {
   position: relative; overflow: hidden; min-height: 134px;
