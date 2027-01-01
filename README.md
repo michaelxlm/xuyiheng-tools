@@ -38,13 +38,13 @@ robots.txt / llms.txt / sitemap.xml / site.webmanifest / og-cover.png  根级公
 
 ## 构建管线（`scripts/build.js` 串起全流程）
 
-1. `prerender.prepareToolsRegistry(site)` + `build-en-phrases.js` — 派生工具注册表、`site-registry.en.js` 与英文短语共享资源 `assets/js/en-phrases.js`
-2. `minify.js` — 压缩 CSS/JS（含 `en-phrases`、`site-i18n.en`、`history`、拆出的 `pages/lotto.js`）
+1. `prerender.prepareToolsRegistry(site)` + `build-en-phrases.js` — 派生工具注册表、`site-registry.en.js` 与运行期英文短语按需分包 `assets/js/en-phrases.core.js` + `en-phrases.g-<cat>.js`（只纳入运行期 JS/注册表/广告数据实际用到的短语；分类名用短别名避免撞哈希文件规则）
+2. `minify.js` — 压缩 CSS/JS（含 `en-phrases.core` / `en-phrases.g-*`、`site-i18n.en`、`history`、拆出的 `pages/lotto.js`）
 3. `fingerprint.js` — 资源内容哈希版本化，产出 manifest
 4. `prerender.js` — 逐路由生成 HTML（head SEO/OG/Twitter/canonical/JSON-LD、header/sidebar/footer/广告券位、能力条与个人区、FOUC 防护）
 5. `build-sitemap.js` / `build-llms.js` — 生成 sitemap.xml / llms.txt（llms.txt 含 `## Datasets` 开放数据 API 区块，读 `data/llms-api.json`，WO-124 DaaS 免费曝光腿）
 6. `apply-site-shell.js` → `build-en.js` — 注入统一站点外壳，再派生 `/en/` 68 页镜像并向 `sitemap.xml` 幂等追加 64 条英文 URL（`<!-- EN-SITEMAP:START/END -->` 块）
-7. `build-offline-manifest.js` — 由 `offlineEligible` 派生离线清单与 `sw.js`（含 `window.__PDF_LIB_URL__` 懒加载引擎）
+7. `build-offline-manifest.js` — 由 `offlineEligible` 派生离线清单与 `sw.js`（中文工具页 + 对应 `/en/` 英文镜像及其按需英文短语包，含 `window.__PDF_LIB_URL__` 懒加载引擎）
 8. `inject-scripts.js` → 门禁链 → `clean-orphan-assets.js` — 公共脚本注入守卫、全量门禁、末尾清理孤儿哈希产物
 
 > 构建顺序不可调换：`build-en` 必须在 `apply-site-shell` 之后、`build-offline-manifest` 之前；英文 hreflang 必须在绝对 URL 重写之后注入。`scripts/build-sitemap.js` 是 `packages/static-build-kit/src/build-sitemap.js` 的逐字节同步副本，英文 sitemap 只能由站内 `build-en.js` 派生，不得改共享单源（CI `WO-447` 会报 `DRIFT`）。CI 在 `Build` 之后还会再跑一次 `apply-site-shell.js`，该脚本对英文页使用 `configView()` / `EN_SITE_COPY` 英文化运行期配置与链接，并复跑 `check-tools-sync.js`，防止英文页回退为中文外壳。
@@ -68,11 +68,11 @@ npm run check:encoding # UTF-8 编码门禁（禁 GBK/双重乱码/BOM）
 
 ## 部署
 
-`.github/workflows/deploy.yml`（`push` 到 `main` 或手动触发）在**仓库级 self-hosted runner**（标签 `self-hosted,linux,x64,static-deploy`）上执行：单源门禁（WO-447）→ WCAG → 构建 → 统一外壳 → 单测 → sitemap lastmod → E2E smoke（非阻断、有界 5 分钟）→ SEO auto-fix → 孤儿内链注入 → `tar` 同步产物到 `39.107.225.222:/www/wwwroot/uni-web/` → 孤儿哈希清理与 nginx 403 加固。
+`.github/workflows/deploy.yml`（`push` 到 `main` 或手动触发）在**仓库级 self-hosted runner**（标签 `self-hosted,linux,x64,static-deploy`）上执行：单源门禁（WO-447）→ WCAG → 构建 → 统一外壳 → 单测 → sitemap lastmod → E2E 阻断冒烟（9 条中英关键路由，打本地 `scripts/serve.js 4173` 构建产物）+ 非阻断布局/交互/P0 回归 → SEO auto-fix → 孤儿内链注入 → `tar` 同步产物到 `39.107.225.222:/www/wwwroot/uni-web/` → 孤儿哈希清理与旧目录产物 dry-run 报告 → nginx 403 加固。
 
 > 新克隆本仓库需先在生产机注册对应仓库的 runner，否则 run 会永久 `queued`。
 >
-> **E2E 环境前提**：`packages/e2e` 按设计忽略 `package-lock.json`，故站内 `deploy.yml` 用免 lock 的 `npm install` + `timeout` 有界执行而非 `run-e2e.sh` 的 `npm ci`；runner 为 Alibaba Cloud Linux 3（无 `apt-get`，`playwright install-deps` 不可用），需在宿主用 `yum` 预装 Chromium 运行库（`atk at-spi2-atk at-spi2-core mesa-libgbm libdrm` 等，以 `ldd chrome-headless-shell` 无 `not found` 为准）。
+> **E2E 环境前提**：`packages/e2e` 按设计忽略 `package-lock.json`，故站内 `deploy.yml` 用免 lock 的 `npm install` + `timeout` 有界执行而非 `run-e2e.sh` 的 `npm ci`；runner 为 Alibaba Cloud Linux 3（无 `apt-get`，`playwright install-deps` 不可用），需在宿主用 `yum` 预装 Chromium 运行库（`atk at-spi2-atk at-spi2-core mesa-libgbm libdrm` 等，以 `ldd chrome-headless-shell` 无 `not found` 为准）。冒烟与回归均针对本地 `scripts/serve.js 4173` 的本次构建产物；`packages/e2e/tests/interaction.spec.js` 仅在 `E2E_SITE=xuyiheng-tools` 时启用，覆盖目录筛选、本地计算、英文按需短语包与敏感页分享链接。
 
 ### URL 形态与旧链接兼容
 
@@ -94,10 +94,9 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 
 > 该片段不与 `deploy/nginx.conf` / `deploy/rewrite-html_xuyiheng.com.conf` 重复定义旧 URL 的 301 逻辑，避免正则 location 抢走存在性检查。
 
-> `tar` 同步不做删除；即使服务器残留旧目录产物，nginx 也会优先 301 到 `.html`。仍建议按规范清理，避免重复内容与额外磁盘占用：
-> `cd /www/wwwroot/uni-web && rm -rf calculator/*/ calendar/*/ combo/*/`
+> `tar` 同步不做删除；即使服务器残留旧目录产物，nginx 也会优先 301 到 `.html`。CI 在同步后通过 `deploy/prune-legacy-dirs.sh` 做**默认 dry-run 报告**：逐条探测 `/calculator/tax/` 等旧 URL 必须返回 200/301/302 回退，才列入可清理清单；人工确认后在服务器执行 `PRUNE_APPLY=1 bash -s < deploy/prune-legacy-dirs.sh` 才会真正删除（仅删受控 glob 的旧目录，不碰 `.html` 与资源哈希文件）。
 >
-> 该口径的通则与「内容型过期页的删除归属」见《静态资源构建与缓存规范》§六之二：服务器上不再需要的文件由**站点侧**负责删（构建期删了 ≠ 线上删了）。若本站要从人工清理升级为脚本腿，须先确认被删 URL 有 200 回退兜底，范式见 `knowledge/10-projects/main-api/docs/50-运维部署/nginx-apply-runbook.md` §7。
+> 该口径的通则与「内容型过期页的删除归属」见《静态资源构建与缓存规范》§六之二：服务器上不再需要的文件由**站点侧**负责删（构建期删了 ≠ 线上删了）。范式见 `knowledge/10-projects/main-api/docs/50-运维部署/nginx-apply-runbook.md` §7。
 
 ## 共用基础设施
 
@@ -106,7 +105,7 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 | 埋点 | `assets/js/tracker.min.js`，`tracker_project = xuyiheng-tools`（WO-219 独立代号；由 `scripts/prerender.js` 注入 `TrackerConfig`） |
 | 广告位 | `assets/js/slot-loader.js`（由 site-sdk 单源把 `ad-slots` / `coupon-slot` 拼接而成，本站无 img-slot；经 `?v=` 版本化）+ `data-ad-slot` 标记，`ad_site_key = main-tool` |
 | 优惠券位 | 同上 `slot-loader.js` + `data-coupon-slot` 标记 |
-| 后端 API | `assets/js/http-api.js` → `https://api.xuyiheng.com`，带 `X-Source-Guard` 头 |
+| 后端 API | `assets/js/http-api.js` → `https://api.xuyiheng.com`，带 `X-Source-Guard` 头；默认 10s 超时，GET 遇网络异常/超时/HTTP 5xx/业务 `50003` 限流指数退避重试（最多 2 次），POST 非幂等不重试，统一 reject 友好 `ApiError`（保留 `code` / `status` / `cause`） |
 | 开放数据集（DaaS） | `llms.txt` 的 `## Datasets` 区块由 `scripts/build-llms.js` 读 `data/llms-api.json` 生成（事实源 = main-api `config.apiGateway.match` + `config.mcp.datasets`，本期免费接入、不含单价 · WO-124）；Key 申请走 `https://api.xuyiheng.com/public/developer.html` |
 | 结构化数据 | 构建期写入 JSON-LD（WebSite/Organization/WebApplication/BreadcrumbList/FAQPage/Person）；英文镜像由 `applyEnJsonLd` 整体替换为英文 FAQ（230 条）与英文描述，中文页互不污染 |
 
@@ -128,14 +127,14 @@ GSC 报「由于禁止访问 (403) 而被屏蔽」时，根因是裸目录 URL �
 - **分类单源**：`data/site.json.sidebar_categories` 是全站导航、首页应用方案、工具箱、搜索页与 `window.__TOOLS__` 的唯一展示清单；`data/tool-registry.json` 是工具能力（`computationMode` / `offlineEligible` / `policyDependencies`）的唯一事实源。
 - **目录枢纽**：`/tools.html` 覆盖全部 6 个分类与 55 个工具条目（54 独立工具 + 1 汇总页），支持分类 chips、关键词即时筛选（含「本地计算 / 联网查询 / 可离线」能力词）与 `?cat=` / `?q=` 联动；`/search.html` 同构支持分类筛选与能力标签。
 - **能力透明**：每个工具页在标题下由构建期注入能力条（本地计算 / 联网查询 / 本地+联网、可离线、娱乐、含政策快照），工具箱与搜索卡片同步展示；不再笼统宣称「全部纯本地运行」。
-- **门禁补强**：`scripts/check-tools-sync.js` 校验工具清单双向一致、图标契约、四处敏感页豁免名单（`tool-state` / `a11y` / `compare` / `history`）、工具说明区块，以及全部路由的 `/en/` 英文镜像、英文 FAQ/JSON-LD 与非 JSON-LD `<script>` 内嵌数据无中文残留（仅放行汉字/成语/起名/星曜等被查询对象本体）；`scripts/clean-orphan-assets.js` 在构建末尾清理未被 manifest、离线清单或页面/CSS 引用的历史哈希产物，防止部署包持续堆积。
+- **门禁补强**：`scripts/check-tools-sync.js` 校验工具清单双向一致、图标契约、四处敏感页豁免名单（`tool-state` / `a11y` / `compare` / `history`）、工具说明区块，以及全部路由的 `/en/` 英文镜像、英文可见正文与 `meta keywords`、英文 FAQ/JSON-LD 与非 JSON-LD `<script>` 内嵌数据无中文残留（仅放行「中文版」、ICP 备案号、第三方合作广告原文与汉字/成语/起名/星曜等被查询对象本体）；`scripts/clean-orphan-assets.js` 在构建末尾清理未被 manifest、离线清单或页面/CSS 引用的历史哈希产物，防止部署包持续堆积。
 
 ## 英文版与 SEO 单一事实源
 
 | 事实源 | 用途 |
 |---|---|
 | `data/i18n-en.json` | 站点与 UI 文案、导航、分类、6 个非工具页英文标题/描述、55 个工具英文映射、作者描述 |
-| `data/i18n/en-phrases/01.json`～`21.json` | 约 2500 条表单/结果/提示/FAQ 可见文案；由 `build-en-phrases.js` 派生 `assets/js/en-phrases.min.<hash>.js`，向英文页提供 `window.__EN_PHRASES__`（长短语子串）、`__EN_EXACT__`（整节点精确）、`__EN_RESERVED__`（工具名保护） |
+| `data/i18n/en-phrases/01.json`～`22.json` | 约 2700 条表单/结果/提示/FAQ 可见文案；构建期 `build-en.js` 用全量词典英文化静态 HTML，运行期 `build-en-phrases.js` 仅将 JS/注册表/广告数据实际用到的短语拆为 `en-phrases.core.min.<hash>.js` + 分类包 `en-phrases.g-<cat>.min.<hash>.js` 按需下发；`window.__EN_PHRASES__` 子串词典与 `window.__EN_EXACT__`（工具/站点名补充）由 `site-i18n.en.js` 合并查表，`__EN_RESERVED__` 为工具名保护集 |
 | `data/i18n/en-faq/01.json`～`03.json` | 57 路由 / 230 条 FAQPage 英文问答，与 `data/pages.json` 逐条对齐；`build-en.js` 的 `applyEnJsonLd()` 整体替换 JSON-LD 节点，杜绝中英混杂 |
 | `data/i18n/en-script-data.json` | 英文页 `<script>` 内嵌数据与工具输出语料的替换映射；`build-en.js` 的 `applyScriptData()` 多轮至不动点替换，覆盖政策快照、黄历、农历干支、起名语料与提示文案 |
 | `assets/js/site-i18n.en.js` | 仅 `/en/` 加载，用 `MutationObserver` 翻译运行期动态 DOM（含 `childList` 新增文本节点与 `characterData`），不改写用户输入值 |
